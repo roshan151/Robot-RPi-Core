@@ -49,10 +49,18 @@ class HeadGeometry:
     pan_axis_y_m: float = 0.0         # ToF left of the robot's centre line (negative: to the right)
     tof_pan_offset_deg: float = 0.0   # ToF sensor pan offset relative to camera (+ is left)
     tof_tilt_offset_deg: float = 0.0  # ToF sensor tilt offset relative to camera (+ is up)
+    camera_tilt_offset_deg: float = 0.0   # the camera looks this far above the head's real tilt (the ToF's own
+                                      # maths keeps the head's); pixels and ToF zones are matched with
+                                      # tof_tilt_vs_camera_deg. robot.yaml camera_tilt_offset_deg
     self_range_m: float = 0.15        # ToF returns nearer than this are the robot itself (Nov 18: the front-mounted
                                       # TF-Luna in the bottom-left zones at 8-12 cm read as a 15 cm box ahead)
     self_zones: dict = field(default_factory=dict)   # {(row, col): metres}: zones that see part of the robot
                                       # further out than self_range_m; nearer than that there is the robot
+
+    @property
+    def tof_tilt_vs_camera_deg(self) -> float:
+        """The ToF's tilt relative to the CAMERA (+ up), for matching ToF zones to pixels."""
+        return self.tof_tilt_offset_deg - self.camera_tilt_offset_deg
 
 
 def parse_self_zones(text) -> dict:
@@ -78,6 +86,7 @@ def head_geometry_from_params(p: dict) -> HeadGeometry:
         tilt_offset_deg=float(p.get("head_tilt_offset_deg", 0.0)),
         tof_pan_offset_deg=float(p.get("tof_pan_offset_deg", 0.0)),
         tof_tilt_offset_deg=float(p.get("tof_tilt_offset_deg", 0.0)),
+        camera_tilt_offset_deg=float(p.get("camera_tilt_offset_deg", 0.0)),
         pan_axis_y_m=float(p.get("tof_from_right_m", 0.125)) - float(p.get("robot_width_m", 0.25)) / 2.0,
         self_zones=parse_self_zones(p.get("tof_self_zones")),
     )
@@ -92,10 +101,11 @@ class Probe:
 
 class Head:
     def __init__(self, gimbal, lidar, camera, geom: HeadGeometry = HeadGeometry(),
-                 pitch=None, terrain_params: Optional[terrain.Params] = None) -> None:
-        """`pitch()` -> the robot's nose-up angle in degrees (the IMU's), or None for level."""
+                 pitch=None, terrain_params: Optional[terrain.Params] = None, roll=None) -> None:
+        """`pitch()` / `roll()` -> chassis IMU attitude in degrees, or None for level."""
         self.gimbal, self.lidar, self.camera, self.geom = gimbal, lidar, camera, geom
         self.pitch = pitch
+        self.roll = roll
         self.terrain = terrain_params or terrain.Params()
         self.last_level = None                        # the last floor scan's correction (terrain.level)
 

@@ -60,6 +60,9 @@ FOV_DEG = 60.0
 ZONE_DEG = FOV_DEG / SIZE
 MIN_RANGE_M, MAX_RANGE_M = 0.02, 3.5
 REG, CMD_SET_MODE, CMD_ALL_DATA = 0x55, 1, 2
+REPLY_TIMEOUT_S = 0.25      # a grid takes ~0.1 s to answer. 1.0 s here (the old wait for a reply that never came) made
+                            # the 1.0-1.2 s ToF gaps every ~10 s that stopped follow ("no ToF grid": Nov 26, 26 in 3 min);
+                            # now a missed reply costs 0.25 s and the next grid is asked for at once
 OK, FAILED = 0x53, 0x63
 CENTRE = [(r, c) for r in (3, 4) for c in (3, 4)]
 
@@ -229,7 +232,7 @@ class Tof8x8:
     def _frame(self) -> Optional[bytes]:
         self._link.write(request(CMD_ALL_DATA))
         time.sleep(min(0.1, self._period / 2))             # the module needs a moment to answer
-        return read_answer(self._link.read_byte, CMD_ALL_DATA)
+        return read_answer(self._link.read_byte, CMD_ALL_DATA, timeout=REPLY_TIMEOUT_S)
 
     def _loop(self) -> None:
         failing = mode_set = False

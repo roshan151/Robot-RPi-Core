@@ -9,12 +9,16 @@
 
 /drivetrain:
   ros__parameters:
-    # Set this to whatever the Arduino enumerates as. Write a udev rule and use
-    # a stable name (/dev/arduino) before you plug in a second USB serial
-    # device — the numbering swaps on reboot and the robot will happily send
-    # drive commands to the wrong one.
-    serial_port: "/dev/ttyUSB0"
+    # ESP32 UART2 over Pi GPIO14/15 (/dev/serial0, 1k series resistors).
+    # USB fallback for bench testing: "/dev/ttyUSB0"
+    serial_port: "/dev/serial0"
     baud: 115200
+
+    # ESP32 toggle switch & 3S LiPo monitor (firmware/esp32/esp32.ino v11+):
+    # - esp32_power_mode: read toggle at boot (Mode A -> explore + poweroff, Mode B -> voice) & show 3S LiPo on OLED
+    # - esp32_halt_enabled: run `sudo -n systemctl poweroff` on ESP32 halt (toggle OFF or low 3S LiPo)
+    esp32_power_mode: true
+    esp32_halt_enabled: true
 
     # Calibration. Both scale the TARGET, not the measurement, so neither can
     # make a move stop early — short travel is traction or a lost encoder
@@ -85,8 +89,8 @@
     velocity_max_radps: 1.0    # turn rate limit
     velocity_accel_mps2: 0.4   # smooth starts and stops
     velocity_accel_radps2: 2.0
-    velocity_pwm_min: 60.0     # MEASURE: the PWM at which a track just starts to move (dead band)
-    velocity_pwm_per_mps: 750.0   # MEASURE: extra PWM per m/s; the speed loop corrects what is left
+    velocity_pwm_min: 60.0     # RE-TUNE with calibrate_and_apply.py drive after moving DRV8871 to direct 3S LiPo (~45-50 expected)
+    velocity_pwm_per_mps: 750.0   # RE-TUNE with calibrate_and_apply.py drive after moving DRV8871 to direct 3S LiPo (~550-600 expected)
     velocity_kp: 300.0
     velocity_ki: 600.0
     velocity_i_max: 60.0
@@ -134,6 +138,7 @@
     orbit_radius_m: 0.7        # photo distance from the plant
     orbit_views: 8             # full 360: 8 views, 45 degrees apart (viewpoints may now be on floor not seen yet)
     revisit_known: true        # photograph known plants again (a new visit)
+    orbit_near_m: 1.5          # while mapping, photograph a registered plant from all sides when this close (0: after mapping only)
     orbit_after_map: true      # Phase A: map entire space cleanly; Phase B: visit/orbit detected plants on finished map
     scan_up_during_map: false  # skip upward shelf tilt during Phase A anchor scans (3x faster mapping)
     scan_tilt_deg: -10.0       # real tilt during ToF anchor scans (steeper incidence on glossy wood floor)
@@ -169,6 +174,7 @@
     tof_perpendicular: true    # ranges are distances to the sensor's face, not along each ray
                                # (calibrate.py drive says which, against its wall)
     drive_tilt_deg: -30.0      # head tilt for looking at the floor ahead; follow glances here before a drive
+    nav_bump_g: 1.5            # explore: a jolt counts as hitting something only past this (as follow_bump_g)
     h_max_m: 0.03              # MEASURE (boards of 1 to 4 cm): the highest step the tracks climb
     flat_tol_m: 0.045          # floor reads up to this high is still floor: the 8x8 ToF reads the nearest
                                # strip 2-4 cm high on flat floor (measured 2026-11-17)
@@ -186,6 +192,8 @@
                                # "not seen": driven up to, never onto, and not planned round. true: a drop
     drive_on_unknown_floor: false   # false = never drive onto floor the ToF cannot read (very dark or shiny).
                                # Follow and explore then stop there; true drives it unchecked
+    tof_floor: true            # nav's floor from the ToF (follow and explore): drive only onto floor it has seen
+                               # (slows/stops before the seen floor ends) and mark drops. false = both off
     robot_height_m: 0.20       # 2026-11-19: 20 cm. Lower than this is in its way
     stop_short_m: 0.25         # a drive cut short by something (follow) ends with the middle of the tracks this
                                # far before it: half the track length (0.14 m) plus a gap. At least 0.25
@@ -198,6 +206,8 @@
     face_camera_size: [1920, 1080]   # enroll / match / follow (was [640, 480] for the V2)
     camera_inverted: true      # mounted upside down: rotated 180 deg (ISP on the ribbon camera, software on USB)
     head_tilt_offset_deg: 21.0 # the head (camera and ToF) looks this far UP at tilt 0, its straight position
+    camera_tilt_offset_deg: 10.0   # the CAMERA looks this much further up than the head (the ToF keeps the head's);
+                               # sent to the Mac with every frame. Re-measure (0 first) after the lens calibration
     head_height_m: 0.245       # MEASURED 2026-11-18: ToF height above the floor, head level
     tof_from_right_m: 0.10     # MEASURED 2026-11-18: ToF centre from the robot's right side (centre = robot_width_m / 2)
     pan_axis_x_m: 0.0          # 2026-11-19: the gimbal pan axis is at the robot centre
@@ -206,6 +216,10 @@
                                # 0.10-0.17, (6,0) 0.20-0.25, (7,1..3) 0.06-0.11 with nothing there; they braked it
     hfov_deg: 80.0             # USB HD: measured 2026-11-10 (1 m of tape = 764 px at 1.5 m). The lens bends
                                # (fisheye-like): ~105 at the edges, but the angle maths uses the centre. V2 was 66
+    camera_calib_size: [0, 0]  # lens calibration (Monitoring-Service calibrate_and_apply.py camera); zeros: none,
+    camera_K: [0.0, 0.0, 0.0, 0.0]          # frames used as the lens gives them. Set: every frame is corrected to a
+    camera_dist: [0.0, 0.0, 0.0, 0.0, 0.0]  # pinhole at capture (robot_core/lens.py) and hfov_deg is that pinhole's
+    camera_model: "pinhole"                 # pinhole (k1 k2 p1 p2 k3) | fisheye (k1..k4)
     pwm_chip: 0                # Pi 4: 0. Pi 5: 2
     pan_channel: 1             # GPIO13
     tilt_channel: 0            # GPIO12

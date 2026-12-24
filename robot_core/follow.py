@@ -26,6 +26,7 @@ them there is no safe way to drive among obstacles, and follow says so and stops
 
 from __future__ import annotations
 
+import functools
 import logging
 import math
 import time
@@ -182,7 +183,10 @@ def follow(camera, vision: VisionClient, motion, name: str = "", head=None,
     nav.planner = _planner(vision, nav.plan_radius_m)
     if settings.NAV_GAP_HINT:
         nav.gap_check = getattr(vision, "nav_gap", None)
-    stream = FrameStream(camera, head.gimbal, nav.pose, send=getattr(vision, "nav_frame", None),
+    send = getattr(vision, "nav_frame", None)
+    if send is not None:                                 # the camera's offset and field of view ride with each frame
+        send = functools.partial(send, camera_tilt_offset_deg=head.geom.camera_tilt_offset_deg, hfov_deg=head.geom.hfov_deg)
+    stream = FrameStream(camera, head.gimbal, nav.pose, send=send,
                          tilt_offset_deg=head.geom.tilt_offset_deg, tof=head.lidar.grid).start()
     nav.start()
     nav.look(0.0, settings.FOLLOW_TILT_DEG)              # face height until locked on
@@ -209,7 +213,7 @@ def follow(camera, vision: VisionClient, motion, name: str = "", head=None,
                 rules.broke("grid_unpaired", pair_s=pair_s)   # the boxes are in this frame, the ranges from another moment
                 grid = None
             rng = range_in_box(grid, res.get("bbox"), w, h, head.geom.hfov_deg,
-                               head.geom.tof_pan_offset_deg, head.geom.tof_tilt_offset_deg) if grid else None
+                               head.geom.tof_pan_offset_deg, head.geom.tof_tilt_vs_camera_deg) if grid else None
             hint = None                                   # where they were last seen, from here (+ left)
             if last_seen and here and time.monotonic() - last_seen[1] < LAST_SEEN_S:
                 hint = round(math.degrees(_wrap(last_seen[0] - here[2])), 1)
@@ -221,7 +225,8 @@ def follow(camera, vision: VisionClient, motion, name: str = "", head=None,
                 camera_height_m=head.geom.height_m, range_m=rng,
                 tof_grid=grid.rows if grid is not None else None, hint_deg=hint, pose=here,
                 tof_pan_offset_deg=head.geom.tof_pan_offset_deg,
-                tof_tilt_offset_deg=head.geom.tof_tilt_offset_deg)
+                tof_tilt_offset_deg=head.geom.tof_tilt_offset_deg,
+                camera_tilt_offset_deg=head.geom.camera_tilt_offset_deg)
             mac_s = time.monotonic() - t_call
             if mac_s > health.MAC_SLOW_S:
                 rules.broke("mac_slow", s=round(mac_s, 2))

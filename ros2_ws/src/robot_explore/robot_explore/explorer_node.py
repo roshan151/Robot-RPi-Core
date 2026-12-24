@@ -29,6 +29,7 @@ from __future__ import annotations
 import logging
 import math
 import os
+import re
 import threading
 import time
 from typing import Optional
@@ -43,7 +44,7 @@ from std_msgs.msg import String
 from std_srvs.srv import Trigger
 from tf2_ros import TransformBroadcaster
 
-from robot_core import robot_log, status
+from robot_core import lens, robot_log, status
 from robot_core.explore import ExploreConfig, Explorer
 from robot_core.odometry import Pose2D
 from robot_core.sensors.camera import Camera
@@ -100,6 +101,10 @@ class RosBase:
 
     def _on_health(self, m: MotionHealth) -> None:
         self._health = m
+        if m.state == "bumped":       # floor vibration jolts the tracks past the drivetrain's 0.8 g: only a real hit
+            g = re.search(r"jolt of ([0-9.]+) g", m.reason or "")       # counts (Nov 26: 46 false bumps in one run)
+            if g is None or float(g.group(1)) < self.n.bump_g:
+                return
         if m.state in STUCK_STATES or m.state == "bumped":
             now = time.monotonic()
             self._stuck_at = now
@@ -195,6 +200,7 @@ class ExplorerNode(Node):
         p("orbit_views", 8)
         p("revisit_known", True)
         p("orbit_after_map", True)
+        p("orbit_near_m", 1.5)
         p("scan_up_during_map", False)
         p("scan_tilt_deg", -10.0)
         p("anchor_spacing_m", 2.5)
@@ -220,7 +226,9 @@ class ExplorerNode(Node):
         p("tof_range_scale", 1.0)
         p("tof_range_offset_m", 0.0)
         p("drive_tilt_deg", -30.0)
+        p("nav_bump_g", 1.5)                               # a jolt counts as hitting something only past this
         p("head_tilt_offset_deg", 0.0)
+        p("camera_tilt_offset_deg", 0.0)
         p("head_backlash_deg", 0.0)
         p("h_max_m", 0.03)
         p("flat_tol_m", 0.015)
@@ -233,9 +241,14 @@ class ExplorerNode(Node):
         p("floor_auto_level", False)
         p("floor_holes_are_drops", True)
         p("drive_on_unknown_floor", False)
+        p("tof_floor", True)
         p("robot_height_m", 0.30)
         p("stop_short_m", 0.25)
         p("camera_main_size", [1920, 1080])
+        p("camera_calib_size", [0, 0])                     # lens calibration (calibrate_and_apply.py camera); zeros: none
+        p("camera_K", [0.0, 0.0, 0.0, 0.0])
+        p("camera_dist", [0.0, 0.0, 0.0, 0.0, 0.0])
+        p("camera_model", "pinhole")
         p("camera_inverted", True)
         p("camera_backend", "auto")
         p("camera_index", 0)
@@ -276,18 +289,23 @@ class ExplorerNode(Node):
         else:
             self.lidar = TFLuna(v("tfluna_port"))
         self.camera = Camera(main_size=tuple(v("camera_main_size")), inverted=bool(v("camera_inverted")),
-                             backend=v("camera_backend"), index=int(v("camera_index")))
+                             backend=v("camera_backend"), index=int(v("camera_index")),
+                             calib=lens.from_params({n: v(n) for n in ("camera_calib_size", "camera_K", "camera_dist",
+                                                                       "camera_model")}))
         self.head = Head(self.gimbal, self.lidar, self.camera, head_geometry_from_params({n: v(n) for n in (
             "head_height_m", "pan_axis_x_m", "hfov_deg", "drive_tilt_deg", "tof_perpendicular",
-            "head_tilt_offset_deg", "tof_pan_offset_deg", "tof_tilt_offset_deg",
+            "head_tilt_offset_deg", "camera_tilt_offset_deg", "tof_pan_offset_deg", "tof_tilt_offset_deg",
             "tof_from_right_m", "robot_width_m", "tof_self_zones")}),
             pitch=lambda: self._pitch(),
+            roll=lambda: self._roll(),
             terrain_params=terrain.params_from({n: v(n) for n in ("h_max_m", "flat_tol_m", "min_landing_m", "max_drop_m", "robot_width_m",
                                                              "plan_clearance_m", "floor_auto_level", "floor_holes_are_drops",
                                                              "drive_on_unknown_floor", "robot_height_m", "stop_short_m", "tfluna_fitted",
-                                                             "outdoor_mode", "max_slope_deg", "roughness_tol_m")}))
+                                                             "outdoor_mode", "max_slope_deg", "roughness_tol_m",
+                                                             "tof_floor")}))
         self.vision = VisionClient(v("vision_url")) if v("vision_url") else VisionClient()
 
+        self.bump_g = float(self.get_parameter("nav_bump_g").value)
         self.base = RosBase(self)
         self._debug_upload(v)
         self._status = self.create_publisher(String, "explore/status", 10)
@@ -302,7 +320,7 @@ class ExplorerNode(Node):
             max_minutes=float(v("max_minutes")), explore_radius_m=float(v("explore_radius_m")),
             no_behind=bool(v("no_behind")), orbit_radius_m=float(v("orbit_radius_m")),
             orbit_views=int(v("orbit_views")), revisit_known=bool(v("revisit_known")),
-            orbit_after_map=bool(v("orbit_after_map")),
+            orbit_after_map=bool(v("orbit_after_map")), orbit_near_m=float(v("orbit_near_m")),
             scan_up_during_map=bool(v("scan_up_during_map")),
             scan_tilt_deg=float(v("scan_tilt_deg")),
             anchor_spacing_m=float(v("anchor_spacing_m")),
@@ -403,7 +421,8 @@ class ExplorerNode(Node):
         debug_upload.configure(
             True, self.vision.base,
             geometry={"camera_hfov_deg": float(v("hfov_deg")), "tof_fov_deg": 60.0, "tof_on": "gimbal",
-                      "head_tilt_offset_deg": float(v("head_tilt_offset_deg")), "tilt": "real"},
+                      "head_tilt_offset_deg": float(v("head_tilt_offset_deg")), "tilt": "real",
+                      "camera_tilt_offset_deg": float(v("camera_tilt_offset_deg"))},
             extras=lambda: {"pose": [round(a, 4) for a in (self.base.odom().x, self.base.odom().y, self.base.odom().theta)],
                             "pitch_deg": self._pitch()})
 
@@ -411,6 +430,11 @@ class ExplorerNode(Node):
         """The robot's nose-up angle from the IMU (via /motion_health), None without one."""
         m = getattr(getattr(self, "base", None), "_health", None)
         return m.pitch_deg if m is not None and m.imu_known else None
+
+    def _roll(self) -> Optional[float]:
+        """The robot's chassis roll angle from the IMU (via /motion_health), None without one."""
+        m = getattr(getattr(self, "base", None), "_health", None)
+        return m.roll_deg if m is not None and m.imu_known else None
 
     def destroy_node(self) -> bool:
         self._stop.set()

@@ -111,6 +111,7 @@ def _run_task(task: str, name: str) -> bool:
         return _explore(name)                # name = auto | continue (live/tools.py)
     import yaml
     from robot_core import face_tasks
+    from robot_core import lens
     from robot_core.sensors.camera import Camera
     from robot_core.sensors.gimbal import from_params
     from robot_core.sensors.head import Head, head_geometry_from_params
@@ -121,7 +122,8 @@ def _run_task(task: str, name: str) -> bool:
         p = yaml.safe_load(f)["/explorer"]["ros__parameters"]
     camera = Camera(main_size=tuple(p.get("face_camera_size", (640, 480))),
                     inverted=bool(p.get("camera_inverted", True)),
-                    backend=p.get("camera_backend", "auto"), index=int(p.get("camera_index", 0)))
+                    backend=p.get("camera_backend", "auto"), index=int(p.get("camera_index", 0)),
+                    calib=lens.from_params(p))
     gimbal = head = lidar = None
     try:
         # Tilt is limited to 0..+45 here, so it only ever looks up from its base
@@ -195,6 +197,7 @@ def main(args=None) -> None:
             True, ex.get("vision_url") or settings.VISION_SERVICE_BASE_URL,
             geometry={"camera_hfov_deg": float(ex.get("hfov_deg", 66.0)), "tof_fov_deg": 60.0,
                       "tof_on": "gimbal", "head_tilt_offset_deg": float(ex.get("head_tilt_offset_deg", 0.0)),
+                      "camera_tilt_offset_deg": float(ex.get("camera_tilt_offset_deg", 0.0)),
                       "tilt": "real"},                 # frame / gimbal tilts already include the offset
             extras=lambda: {"pose": _odom.get(POSE_STALE_S), "pitch_deg": _pitch[0]})
     connect(node)                        # after setup(): status + warnings go to the OLED

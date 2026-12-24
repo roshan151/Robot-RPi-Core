@@ -46,7 +46,10 @@ class Frame:
 class Camera:
     def __init__(self, main_size: Tuple[int, int] = (1920, 1080),
                  lores_size: Tuple[int, int] = (320, 240),
-                 inverted: bool = True, backend: str = "auto", index: int = 0) -> None:
+                 inverted: bool = True, backend: str = "auto", index: int = 0,
+                 calib: Optional[dict] = None) -> None:
+        from ..lens import Undistorter
+        self.undistort = Undistorter(calib)        # lens correction (robot_core/lens.py); None: frames as the lens gives them
         self.inverted = inverted
         self.lores_size, self.main_size = lores_size, main_size
         self._seq = 0
@@ -130,6 +133,7 @@ class Camera:
                     main = cv2.flip(main, -1)
                 small = cv2.resize(main, self.lores_size, interpolation=cv2.INTER_AREA)
                 lores = cv2.cvtColor(small, cv2.COLOR_BGR2GRAY)
+            main = self.undistort(main)
             self._seq += 1
             frame = Frame(self._seq, time.monotonic(), main, lores, pan, tilt, settled)
         debug_upload.offer_frame(frame)                 # debug mode only; a reference, no copy

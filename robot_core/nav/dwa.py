@@ -49,7 +49,10 @@ class DwaParams:
     w_heading: float = 0.4
     w_clear: float = 0.5
     w_speed: float = 0.2
-    slow_m: float = 0.4            # within this of the target, top speed falls with distance
+    brake_mps2: float = 0.2        # approaching the goal: top speed is what stops in the distance left at this rate
+                                   # (half acc_v). Was a straight-line fall over the last 0.4 m: 66 s of the Nov 26
+                                   # follow's 117 s driving crawled at ~0.1 m/s there; 0.25 m/s needs only 0.16 m
+    slow_m: float = 0.4            # a waypoint (not the goal): within this, top speed falls with distance
 
     @property
     def body_radius_m(self) -> float:
@@ -100,13 +103,17 @@ def rect_clearance(xs: np.ndarray, ys: np.ndarray, ths: np.ndarray, clearance_fn
 
 
 def plan(state: Sequence[float], target: Sequence[float], clearance_fn, p: DwaParams = DwaParams(),
-         stop_at_m: float = 0.0) -> DwaResult:
+         stop_at_m: float = 0.0, final: bool = True) -> DwaResult:
     """state: (x, y, heading, v, w) with v, w measured (or last commanded). target: (x, y).
     clearance_fn(xs, ys) -> metres to the nearest obstacle (RollingCostmap.clearance).
-    stop_at_m: the target is reached this far short of it (a person's standoff)."""
+    stop_at_m: the target is reached this far short of it (a person's standoff).
+    final: the target is where it stops (brake for it); False: a waypoint, slowed into over slow_m."""
     x, y, th, v0, w0 = state
     dist = math.hypot(target[0] - x, target[1] - y) - stop_at_m
-    vmax = p.max_v if dist >= p.slow_m else max(0.0, p.max_v * dist / p.slow_m)
+    if final:                                       # where it stops: what still stops in the distance left
+        vmax = min(p.max_v, math.sqrt(2.0 * p.brake_mps2 * max(0.0, dist)))
+    else:                                           # a waypoint: slow into it, so the turn after it is not
+        vmax = p.max_v if dist >= p.slow_m else max(0.0, p.max_v * dist / p.slow_m)   # taken at speed (trap)
     vlo, vhi = max(0.0, v0 - p.acc_v * p.window_s), min(vmax, v0 + p.acc_v * p.window_s)
     if vhi < vlo:                                   # slowing harder than the window allows: brake anyway
         vlo = vhi = max(0.0, vmax)

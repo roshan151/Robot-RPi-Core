@@ -36,7 +36,7 @@ def _flag(name, default="1"):
 
 
 # --- Arduino serial link ------------------------------------------------------
-SERIAL_PORT = _env("ROBOT_SERIAL_PORT", "/dev/ttyUSB0")        # macOS: /dev/cu.usbserial-*
+SERIAL_PORT = _env("ROBOT_SERIAL_PORT", "/dev/serial0")        # Pi UART2 (GPIO14/15); USB fallback: /dev/ttyUSB0
 BAUD_RATE = _env("ROBOT_SERIAL_BAUD", "115200", int)
 SERIAL_TIMEOUT = 0.05
 PING_INTERVAL_S = _env("ROBOT_PING_INTERVAL_S", "0.25", float)  # firmware brakes after 1 s of silence

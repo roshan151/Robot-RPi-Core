@@ -39,7 +39,7 @@ from typing import Callable, Optional, Tuple
 
 import serial  # pyserial
 
-from robot_core import robot_log, settings
+from robot_core import battery, robot_log, settings
 from .serial_protocol import (
     FrameParser,
     Message,
@@ -92,6 +92,8 @@ class ArduinoBridge:
         on_encoder: Optional[Callable[[int, int], None]] = None,
         on_error: Optional[Callable[[], None]] = None,
         on_odometry: Optional[Callable[[int, int, int], None]] = None,
+        on_power: Optional[Callable[[str, Optional[int], str], None]] = None,
+        on_halt: Optional[Callable[[str], None]] = None,
         port_wait_s: float = 15.0,
         connect_attempts: int = 3,
     ) -> None:
@@ -105,6 +107,8 @@ class ArduinoBridge:
         # firmware sends only the per-move pair and this is never called.
         self._on_odometry = on_odometry
         self._on_error = on_error
+        self._on_power = on_power
+        self._on_halt = on_halt
 
         self._parser = FrameParser()
         self._seq = 0
@@ -140,10 +144,17 @@ class ArduinoBridge:
         self._last_rx_t = 0.0
         self._last_frame_t = 0.0
         self._hangs: list = []
-        # TF-Luna on the Arduino (firmware v7 `-luna`, last field of E frames): cm, or None
+        # TF-Luna on the ESP32 (firmware v7+ `-luna`, last field of E frames): cm, or None
         # (no sensor or a weak reading), and time.monotonic() of that reading.
         self.tfluna_cm: Optional[int] = None
         self.tfluna_t = 0.0
+        # ESP32 toggle & 3S LiPo telemetry (firmware v11+ H frames: H,<mode>,<mv>,<state>).
+        self.power_mode: Optional[str] = None
+        self.vbat_mv: Optional[int] = None
+        self.pi_power_state: Optional[str] = None
+        self.power_t: float = 0.0
+        self._power_seen = threading.Event()
+        self._halt_triggered = False
 
         self._ser = self._open_port(self._port_wait_s)
         self._reader_stop = threading.Event()
@@ -223,12 +234,16 @@ class ArduinoBridge:
           dtr=False, rts=True  -> EN=LOW,  IO0=HIGH (reset held, normal boot strap)
           dtr=False, rts=False -> EN=HIGH, IO0=HIGH (released, boots user firmware)
         Never pass through (dtr=True, rts=False), which pulls IO0 LOW (bootloader).
+        No-op on Pi hardware UART (/dev/serial0) where RTS/DTR lines are absent.
         """
         with self._write_lock:
-            self._ser.dtr = False
-            self._ser.rts = True
-            time.sleep(0.15)
-            self._ser.rts = False
+            try:
+                self._ser.dtr = False
+                self._ser.rts = True
+                time.sleep(0.15)
+                self._ser.rts = False
+            except Exception:
+                pass
             try:
                 self._ser.reset_input_buffer()
             except Exception:
@@ -264,6 +279,12 @@ class ArduinoBridge:
         except Exception:
             pass
 
+    def _is_direct_uart(self) -> bool:
+        """Direct Pi hardware UART (/dev/serial*, /dev/ttyAMA*, /dev/ttyS*) has no
+        DTR/RTS reset lines — the ESP32 is already awake and streaming."""
+        p = str(self._port)
+        return any(tok in p for tok in ("/serial", "/ttyAMA", "/ttyS"))
+
     def _connect(self) -> None:
         """Reset/sync with the ESP32/Arduino and confirm two-way traffic with a ping.
 
@@ -271,6 +292,7 @@ class ArduinoBridge:
         sitting in an uncleared boot strap right after Pi startup.
         """
         port = self._port
+        direct_uart = self._is_direct_uart()
         last_exc: Optional[Exception] = None
         for attempt in range(1, self._connect_attempts + 1):
             if attempt > 1:
@@ -279,8 +301,11 @@ class ArduinoBridge:
                 if attempt == self._connect_attempts:
                     self._reopen_port()
             self._boot_seen.clear()
-            # Brief listen on attempt 1 in case the board just emitted its boot frame on open.
-            if attempt == 1 and self._boot_seen.wait(timeout=0.8):
+            if direct_uart:
+                # On direct UART2 the ESP32 is already awake (it woke the Pi);
+                # ping immediately instead of waiting on a non-existent RTS reset.
+                logger.info("Connecting on direct UART %s (skipping RTS reset)", port)
+            elif attempt == 1 and self._boot_seen.wait(timeout=0.8):
                 logger.info("Connected on %s (boot frame received)", port)
             else:
                 logger.info("Resetting board on %s via EN (RTS pulse, IO0 high)", port)
@@ -350,6 +375,29 @@ class ArduinoBridge:
     @property
     def supports_velocity(self) -> bool:
         return self._vel_confirmed or ("-vel" in (self.firmware_build or ""))
+
+    def query_power(self, timeout_s: float = 0.6) -> Optional[dict]:
+        """Ask the ESP32 (v11+ G frame) for current toggle mode & 3S LiPo voltage."""
+        self._power_seen.clear()
+        try:
+            self._transact("G", retries=1, ack_timeout=0.35, allow_recover=False)
+        except Exception:
+            return None
+        if not self._power_seen.wait(timeout=timeout_s):
+            return None
+        return {
+            "mode": self.power_mode,
+            "vbat_mv": self.vbat_mv,
+            "pi_state": self.pi_power_state,
+        }
+
+    def notify_task_done(self) -> bool:
+        """Inform ESP32 (v11+ K frame) that Mode A mapping is done and Pi is halting."""
+        try:
+            self._transact("K", retries=1, ack_timeout=0.4, allow_recover=False)
+            return True
+        except Exception:
+            return False
 
     def stop(self) -> None:
         """Send stop with a short budget — safe to call during teardown.
@@ -772,6 +820,28 @@ class ArduinoBridge:
                     self._on_error()
             return
 
+        if msg.kind == "H":
+            try:
+                if len(msg.args) >= 3:
+                    mode = msg.args[0].strip().upper()
+                    raw_mv = int(msg.args[1])
+                    vbat_mv = raw_mv if raw_mv >= 0 else None
+                    pstate = msg.args[2].strip().upper()
+                    self.power_mode = mode
+                    self.vbat_mv = vbat_mv
+                    self.pi_power_state = pstate
+                    self.power_t = time.monotonic()
+                    battery.write_esp32_state(mode, vbat_mv, pstate)
+                    self._power_seen.set()
+                    if self._on_power:
+                        try:
+                            self._on_power(mode, vbat_mv, pstate)
+                        except Exception:
+                            logger.exception("on_power callback failed")
+            except ValueError:
+                pass
+            return
+
         if msg.kind == "W":
             self.warnings_seen += 1
             code = msg.args[0] if msg.args else "?"
@@ -781,6 +851,13 @@ class ArduinoBridge:
                 logger.warning(template.format(detail=detail))
             else:
                 logger.warning("Firmware warning %s [%s]", code, detail)
+            if code == "HALT" and not self._halt_triggered:
+                self._halt_triggered = True
+                if self._on_halt:
+                    threading.Thread(
+                        target=self._on_halt, args=(detail or "ESP32",),
+                        name="esp32-halt", daemon=True,
+                    ).start()
             return
 
         logger.debug("Unhandled frame kind %r: %s", msg.kind, msg.args)

@@ -164,7 +164,8 @@ class VisionClient:
                     range_m: Optional[float] = None, tof_grid=None, tof_fov_deg: float = 60.0,
                     hint_deg: Optional[float] = None, pose=None,
                     tof_pan_offset_deg: Optional[float] = None,
-                    tof_tilt_offset_deg: Optional[float] = None) -> dict:
+                    tof_tilt_offset_deg: Optional[float] = None,
+                    camera_tilt_offset_deg: Optional[float] = None) -> dict:
         """Where the person is and how to move: turn `turn_deg` (+ right), then drive `drive_m`.
         tof_grid: the 8x8 ToF's rows (metres, None = no range; row 0 the top, column 0 the
         left, as the camera sees), for the Mac to range every person in view. hint_deg:
@@ -180,6 +181,8 @@ class VisionClient:
             data["tof_pan_offset_deg"] = float(tof_pan_offset_deg)
         if tof_tilt_offset_deg is not None:
             data["tof_tilt_offset_deg"] = float(tof_tilt_offset_deg)
+        if camera_tilt_offset_deg is not None:            # the camera looks this far above tilt_deg (robot.yaml)
+            data["camera_tilt_offset_deg"] = float(camera_tilt_offset_deg)
         if hint_deg is not None:
             data["hint_deg"] = hint_deg
         if pose is not None:                              # lets the Mac put what the camera sees on its map
@@ -192,11 +195,16 @@ class VisionClient:
 
     # ---------------------------------------------------------- navigation
 
-    def nav_frame(self, jpeg: bytes, t: float, pose, pan_deg: float, tilt_deg: float, tof=None) -> dict:
+    def nav_frame(self, jpeg: bytes, t: float, pose, pan_deg: float, tilt_deg: float, tof=None,
+                  camera_tilt_offset_deg: Optional[float] = None, hfov_deg: Optional[float] = None) -> dict:
         """One frame of the camera stream, for the Mac's visual SLAM: its capture time (the Pi's
         monotonic clock), the odometry pose then, where the head pointed, and the ToF grid nearest
         it ({"rows", "age_s"}: grid time minus capture time), whose ranges give SLAM its scale."""
         data = {"t": round(t, 4), "pan_deg": round(pan_deg, 2), "tilt_deg": round(tilt_deg, 2)}
+        if camera_tilt_offset_deg is not None:            # the camera looks this far above tilt_deg (robot.yaml)
+            data["camera_tilt_offset_deg"] = float(camera_tilt_offset_deg)
+        if hfov_deg is not None:                          # the picture's field of view (robot.yaml / lens calibration)
+            data["hfov_deg"] = float(hfov_deg)
         if tof is not None:
             data["tof"] = json.dumps(tof, separators=(",", ":"))
         if pose is not None:
@@ -375,8 +383,10 @@ class VisionClient:
         return None if res is None else res["path"]
 
     def slam_viewpoints(self, start, target, radius: float = 0.7, n: int = 4) -> list:
-        return self._call("POST", "/v1/slam/viewpoints", timeout=30.0, json={
-            "start": list(start[:2]), "target": list(target[:2]), "radius": radius, "n": n})["viewpoints"]
+        res = self._call("POST", "/v1/slam/viewpoints", timeout=30.0, json={
+            "start": list(start[:2]), "target": list(target[:2]), "radius": radius, "n": n})
+        self.last_viewpoint_rejects = res.get("rejected")      # why candidates were dropped, for the log
+        return res["viewpoints"]
 
     def slam_save(self, timeout: Optional[float] = None) -> dict:
         """The run ended (the Mac also saves after every scan)."""

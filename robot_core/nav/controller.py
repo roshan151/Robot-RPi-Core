@@ -44,6 +44,7 @@ from robot_core.nav.aim import GimbalAim
 from robot_core.nav.costmap import RollingCostmap
 from robot_core.nav.plan import local_path
 from robot_core.nav.reflex import Reflex
+from robot_core.sensors.tof8x8 import SIZE, zone_angles
 
 log = logging.getLogger(__name__)
 
@@ -84,6 +85,13 @@ TURN_HOLD_S = 1.5               # held still this long because turning would cli
 PLAN_EXTRA_M = 0.025            # extra room asked beyond DWA radius + margin (the planner adds its own 0.05, else 0.03)
 SILL_RISE_DEG = 2.5             # a drivetrain trip with the nose this far above the floor's level in the last 1 s,
 SILL_SLOW_MPS, SILL_SLOW_S = 0.10, 3.0   # and nothing seen just ahead: a door sill. Go again this slowly, this long
+# Floor speed limit (_floor_cap): drive only onto floor the ToF has seen, at what still stops before its end.
+FLOOR_BRAKE_MPS2 = 0.3          # braking assumed (the velocity loop ramps down at 0.4)
+FLOOR_LAG_S = 0.15              # a grid describes the floor ~0.1 s late, and the control tick adds up to 0.05 s
+FLOOR_GAP_M = 0.10              # stop this far short of the end of the seen floor (which floor_reach rounds up to
+#                                 5 cm past the last zone that saw it: neighbouring cells count)
+FLOOR_LOOK_M = 1.0              # floor further than this is not looked up (the ToF's drop reach, costmap.DROP_MAX_D)
+FLOOR_BAND_M = 0.08             # floor seen starting this far past the band the bottom row cannot see down into
 
 
 def _length(here, path, goal) -> float:
@@ -228,6 +236,9 @@ class LocalNav:
         self._turn_held: Optional[float] = None       # since when a turn on the spot has not turned (gyro)
         self._sill_at: Optional[Tuple[float, float]] = None   # where it last went again over a sill
         self._slow_until = 0.0                        # until when it drives at SILL_SLOW_MPS at most
+        self.floor_m: Optional[float] = None          # last _floor_cap: seen floor reaches this far ahead (robot x)
+        self.tof_floor = bool(getattr(p, "tof_floor", True))   # robot.yaml tof_floor: False turns off the floor speed
+        #                                               limit, the seen-floor memory and drop marks
         self._lock = threading.Lock()
         self._stop = threading.Event()
         self._thread: Optional[threading.Thread] = None
@@ -299,7 +310,10 @@ class LocalNav:
     def _ingest(self, now: float) -> Optional[tuple]:
         """Fold the new grids into the costmap; the latest (middle range, pan, facing) for StuckWatch."""
         ahead = None
-        for t, pose, zones, rows, pan in self.reflex.take():
+        held = self.tof_floor and abs(self.cmd[0]) < 0.03 and abs(self.cmd[1]) < 0.2   # standing: bottom-row misses
+        for t, pose, zones, rows, pan in self.reflex.take():                              # count toward drops
+            if self.tof_floor:
+                self.costmap.see_floor(pose, zones)       # all of it: the person stands on floor too
             with self._lock:
                 ign = self.ignore
             if ign is not None and pose is not None:      # leave the person out
@@ -310,7 +324,7 @@ class LocalNav:
                     if math.hypot(wx - ign[0][0], wy - ign[0][1]) > ign[1]:
                         zs.append(z)
                 zones = zs
-            self.costmap.integrate(pose, zones, self.head.sensor_xy, t=t)
+            self.costmap.integrate(pose, zones, self.head.sensor_xy, t=t, drops=held)
             if ign is not None:                           # and what was marked there before: the tracked spot
                 self.costmap.clear_near(*ign)             # lags a walking person, so their back edge was marked
             travel = max(-45.0, min(45.0, math.degrees(self.aim.k_w * self.cmd[1])))
@@ -438,16 +452,16 @@ class LocalNav:
         target = dwa.target_on_path(here, path, self.costmap.clearance, radius + PLAN_EXTRA_M + 0.025,
                                     seen_fn=self._seen_line) if path else None
         if target is None or math.dist(target, goal) < 0.1:   # the goal itself: stop keep_m short of it
-            target, stop_at = goal, keep
+            target, stop_at, final = goal, keep, True
         else:
-            stop_at = 0.0
+            stop_at, final = 0.0, False                   # a waypoint: slowed into, not braked for
         if self._via is not None:                         # another approach: through this point first
             if now > self._via[1] or math.dist(here[:2], self._via[0]) < 0.15:
                 self._via = None
             else:
-                target, stop_at = self._via[0], 0.0
+                target, stop_at, final = self._via[0], 0.0, False
         res = dwa.plan((here[0], here[1], here[2], v_meas, w_meas), target, self.costmap.clearance,
-                       self.params, stop_at_m=stop_at)
+                       self.params, stop_at_m=stop_at, final=final)
         squeeze = None
         if res.blocked and self.gap_check is not None:
             squeeze = self._try_gap(now, here, target, (here[0], here[1], here[2], v_meas, w_meas), stop_at)
@@ -524,6 +538,15 @@ class LocalNav:
         self._watch_rules(now, here, v, w)
         if self._watch_turn(now, here, v, w):
             v = w = 0.0
+        if v > 0.02 and self.tof_floor:                   # last, whichever way v was chosen
+            cap = self._floor_cap(here, v, w)
+            if cap < v - 0.01:
+                self.detail = f"{self.detail}; floor seen {self.floor_m - self.params.half_l_m:.2f} m ahead: {cap:.2f} m/s"
+                if now >= self.aim.glance_until:          # running out of seen floor: look at it (the head may be on
+                    self.aim.glance(now, math.degrees(self.aim.k_w * w))   # someone off to the side)
+            if cap < v:                                   # slower along the same arc DWA checked (w scaled with v);
+                scale = cap / v if cap >= 0.03 else 0.0   # under 0.03 m/s the tracks do not move: stand (and look)
+                v, w = v * scale, w * scale
         self._send(v, w)
         status.detail(f"nav {self.state}")
         self._watch_stuck(now, here, self.cmd[0], ahead)   # what was sent: _send zeroes v while the head settles
@@ -532,6 +555,28 @@ class LocalNav:
         if cl < 1.5:
             near = 0.5 + cl
         self.aim.update(now, v, w, focus_pan, near)
+
+    def _floor_cap(self, here: Pose, v: float, w: float) -> float:
+        """Drive only onto floor the ToF has seen (costmap.see_floor): the top speed that still stops FLOOR_GAP_M
+        before the end of the seen floor ahead, with the brake FLOOR_LAG_S late. A bottom-row
+        zone with no return on glossy wood costs nothing (the grids before saw that floor); at an edge it stops short
+        of it at any speed; with no new grids (the ToF stalled) it slows as it runs out of seen floor. The band in
+        front that the bottom row cannot see down into (it is standing at it) counts as seen when the seen floor
+        starts just past it. Replaces counting misses at speed: on Nov 26's floor that gave 1-4 false drops a minute."""
+        front = self.params.half_l_m
+        g = self.head.geom
+        tilt = self.head.gimbal.angles()[1] + g.tilt_offset_deg + getattr(g, "tof_tilt_offset_deg", 0.0)
+        down = -(zone_angles(SIZE - 1, 0)[0] + tilt)                  # the bottom row's centre below level, degrees
+        blind = g.pan_axis_x_m + g.height_m / math.tan(math.radians(down)) if down > 1.0 else FLOOR_LOOK_M
+        # Straight ahead, across the body: within the ~0.15 m it takes to stop, an arc stays inside that width.
+        first, reach = self.costmap.floor_reach(here, front, FLOOR_LOOK_M, self.params.half_w_m,
+                                                blind_m=min(blind, FLOOR_LOOK_M), band_m=FLOOR_BAND_M)
+        self.floor_m = reach if first is not None and first <= front + self.costmap.res else front
+        room = self.floor_m - front - FLOOR_GAP_M
+        if room <= 0.0:
+            return 0.0
+        a, lag = FLOOR_BRAKE_MPS2, FLOOR_LAG_S
+        return a * (math.sqrt(lag * lag + 2.0 * room / a) - lag)   # v * lag + v^2 / 2a = room
 
     # ------------------------------------------------------------- planning
 

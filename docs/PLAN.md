@@ -264,7 +264,7 @@ tracker loop — the Part 9 #3 hazard, re-entered through a different door.
 
 ```
 Robot-Computer-Vision/
-├── firmware/drivetrain/drivetrain.ino   # + cliff reflex (Phase F). Otherwise unchanged
+├── firmware/esp32/esp32.ino             # drivetrain + TF-Luna + power manager (Dec 2026: replaced firmware/drivetrain/drivetrain.ino)
 │
 ├── robot_core/                          # Layer A — pip install -e .
 │   ├── pyproject.toml
@@ -837,6 +837,13 @@ the architecture you actually built.
 
 **Done when:** the robot maps a room unattended, saves it, and returns to command
 mode by itself.
+
+> **As built (Dec 2026):** the mode is chosen at boot by the ESP32's 3-pin toggle
+> (`start_robot.sh` auto, via `python -m robot_core.power mode`). Mode A runs explore
+> and, when the explore launch ends, sends `K` to the ESP32 and powers the Pi off
+> (it does not return to command mode); Mode B is command/voice. Centre OFF or a low
+> 3S LiPo makes the ESP32 send `W,HALT` and the Pi shuts down cleanly. Explore can
+> still be ended early with `/explore/stop`.
 
 ### Phase 8 — optional, later
 

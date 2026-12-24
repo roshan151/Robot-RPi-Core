@@ -21,11 +21,11 @@ else DEFAULT_PORT=$(ls /dev/ttyUSB* /dev/ttyACM* 2>/dev/null | head -1 || true);
 PORT="${PORT:-$DEFAULT_PORT}"
 [ -n "$PORT" ] || { echo "No serial port found; set PORT=/dev/ttyUSB0" >&2; exit 1; }
 FQBN="${FQBN:-esp32:esp32:esp32}"
-SKETCH="$(dirname "$0")/firmware/drivetrain"
+SKETCH="$(dirname "$0")/firmware/esp32"
 
 echo "Compiling + uploading $SKETCH  (board=$FQBN, port=$PORT)"
 arduino-cli compile --fqbn "$FQBN" --upload --port "$PORT" "$SKETCH"
 
 echo
 echo "Done. Verify the build stamp: the next test run should print"
-echo "  Arduino firmware: drv8871-v10-esp32-vel-luna built $(date '+%b %e %Y') <time>"
+echo "  Arduino firmware: drv8871-v11-esp32-pwr-vel-luna built $(date '+%b %e %Y') <time>"

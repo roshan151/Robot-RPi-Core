@@ -148,15 +148,202 @@ class PowerMonitor:
             self._stop.wait(self.poll_s)
 
     def _battery_loop(self) -> None:
-        """PiSugar volts / amps / percent every 2 s, on its own thread so a slow
-        socket can never delay dip detection. Unreadable shows as --."""
+        """ESP32 3S LiPo (or PiSugar fallback) volts / percent every 2 s, on its own
+        thread so a slow read never delays dip detection. Unreadable shows as --."""
         while not self._stop.is_set():
             try:
                 s = self._battery()
                 status.battery(s.percent, s.volts, s.amps)
                 if not getattr(s, "ok", True) and not self._warned:
                     self._warned = True
-                    log.warning("power: PiSugar server not reachable, showing -- for volts and amps")
+                    log.warning("power: battery telemetry not reachable (ESP32 H frame / PiSugar), showing --")
             except Exception:                                  # noqa: BLE001
                 status.battery()
             self._stop.wait(2.0)
+
+
+# ---------------------------------------------------------------- ESP32 toggle mode & clean shutdown
+
+
+def _power_config(yaml_path: Optional[Path] = None) -> dict:
+    from robot_core import settings
+
+    cfg = {
+        "serial_port": settings.SERIAL_PORT,
+        "baud": settings.BAUD_RATE,
+        "esp32_power_mode": True,
+        "esp32_halt_enabled": True,
+    }
+    path = Path(yaml_path) if yaml_path else Path(settings.ROBOT_YAML)
+    try:
+        import yaml
+
+        data = yaml.safe_load(path.read_text()) or {}
+        dt = (data.get("/drivetrain") or {}).get("ros__parameters") or {}
+        for k in ("serial_port", "baud", "esp32_power_mode", "esp32_halt_enabled"):
+            if k in dt:
+                cfg[k] = dt[k]
+    except Exception:  # noqa: BLE001 — never block boot
+        pass
+    return cfg
+
+
+def _open_uart(port: str, baud: int, timeout: float = 0.05):
+    import serial
+
+    ser = serial.Serial(port=port, baudrate=int(baud), timeout=timeout)
+    try:
+        ser.dtr = False
+        ser.rts = False
+    except Exception:  # noqa: BLE001 — /dev/serial0 has no DTR/RTS lines
+        pass
+    return ser
+
+
+def probe_esp32_mode(
+    port: Optional[str] = None,
+    baud: Optional[int] = None,
+    timeout_s: float = 2.0,
+    yaml_path: Optional[Path] = None,
+) -> str:
+    """Query ESP32 toggle position at boot before ROS opens the serial port.
+
+    Returns "explore" (Mode A), "command" (Mode B or fallback), or "off" (Center OFF).
+    """
+    from robot_core import battery
+    from robot_core.drivetrain.serial_protocol import FrameParser, encode_frame, parse_body
+
+    cfg = _power_config(yaml_path)
+    if not cfg.get("esp32_power_mode", True):
+        return "command"
+
+    p, b = port or str(cfg["serial_port"]), int(baud or cfg["baud"])
+    try:
+        ser = _open_uart(p, b)
+    except Exception as exc:  # noqa: BLE001
+        log.warning("power: cannot open %s for mode probe (%s); defaulting to command", p, exc)
+        return "command"
+
+    parser = FrameParser()
+    deadline = time.monotonic() + max(0.2, float(timeout_s))
+    next_send = 0.0
+    try:
+        while time.monotonic() < deadline:
+            now = time.monotonic()
+            if now >= next_send:
+                ser.write(encode_frame("G,1"))
+                ser.flush()
+                next_send = now + 0.4
+            chunk = ser.read(256)
+            if not chunk:
+                continue
+            for body in parser.feed(chunk):
+                msg = parse_body(body)
+                if msg is None or msg.kind != "H" or len(msg.args) < 3:
+                    continue
+                mode = msg.args[0].strip().upper()
+                try:
+                    raw_mv = int(msg.args[1])
+                    vbat_mv = raw_mv if raw_mv >= 0 else None
+                except ValueError:
+                    vbat_mv = None
+                pstate = msg.args[2].strip().upper()
+                battery.write_esp32_state(mode, vbat_mv, pstate)
+                if mode == "A":
+                    return "explore"
+                if mode == "O":
+                    return "off"
+                return "command"
+    except Exception as exc:  # noqa: BLE001
+        log.warning("power: mode probe failed (%s); defaulting to command", exc)
+    finally:
+        try:
+            ser.close()
+        except Exception:  # noqa: BLE001
+            pass
+    return "command"
+
+
+def send_task_done(
+    port: Optional[str] = None,
+    baud: Optional[int] = None,
+    timeout_s: float = 1.0,
+    yaml_path: Optional[Path] = None,
+) -> bool:
+    """Send $K,1*CS to ESP32 after Mode A explore exits cleanly."""
+    from robot_core.drivetrain.serial_protocol import FrameParser, encode_frame, parse_body
+
+    cfg = _power_config(yaml_path)
+    p, b = port or str(cfg["serial_port"]), int(baud or cfg["baud"])
+    try:
+        ser = _open_uart(p, b)
+    except Exception as exc:  # noqa: BLE001
+        log.warning("power: cannot open %s to send task-done (%s)", p, exc)
+        return False
+
+    parser = FrameParser()
+    deadline = time.monotonic() + max(0.2, float(timeout_s))
+    try:
+        ser.write(encode_frame("K,1"))
+        ser.flush()
+        while time.monotonic() < deadline:
+            chunk = ser.read(128)
+            if not chunk:
+                continue
+            for body in parser.feed(chunk):
+                msg = parse_body(body)
+                if msg is not None and msg.kind == "A" and msg.seq == 1:
+                    return True
+    except Exception:  # noqa: BLE001
+        pass
+    finally:
+        try:
+            ser.close()
+        except Exception:  # noqa: BLE001
+            pass
+    return False
+
+
+def trigger_poweroff(
+    reason: str = "ESP32",
+    halt_enabled: bool = True,
+    runner: Optional[Callable[[], None]] = None,
+) -> bool:
+    """Show shutdown status on OLED, log it, and run `sudo -n systemctl poweroff`."""
+    status.task("shutting down")
+    status.detail(reason.lower().replace("_", " "))
+    if "LOW_BAT" in reason.upper():
+        status.error("B01", "low 3S LiPo")
+    robot_log.event("power.esp32_halt", logging.WARNING, reason=reason, halt_enabled=halt_enabled)
+    if not halt_enabled:
+        log.warning("power: halt requested (%s) but esp32_halt_enabled=false; staying awake", reason)
+        return False
+    try:
+        if runner is not None:
+            runner()
+        else:
+            subprocess.run(["sudo", "-n", "systemctl", "poweroff"], check=True, timeout=20)
+        return True
+    except Exception as exc:  # noqa: BLE001
+        status.error("X01", "shutdown failed")
+        robot_log.event("power.shutdown", logging.ERROR, err=str(exc), reason=reason)
+        log.error("power: poweroff failed: %s", exc)
+        return False
+
+
+if __name__ == "__main__":
+    import sys
+
+    cmd = sys.argv[1].strip().lower() if len(sys.argv) > 1 else "mode"
+    cfg = _power_config()
+    if cmd == "mode":
+        print(probe_esp32_mode())
+    elif cmd == "task-done":
+        send_task_done()
+        trigger_poweroff("MODE_A_DONE", halt_enabled=bool(cfg.get("esp32_halt_enabled", True)))
+    elif cmd == "poweroff":
+        why = sys.argv[2] if len(sys.argv) > 2 else "SWITCH_OFF"
+        trigger_poweroff(why, halt_enabled=bool(cfg.get("esp32_halt_enabled", True)))
+    else:
+        print("Usage: python -m robot_core.power [mode|task-done|poweroff]", file=sys.stderr)
+        raise SystemExit(2)

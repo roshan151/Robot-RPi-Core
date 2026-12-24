@@ -48,12 +48,15 @@ from dataclasses import dataclass, field, replace
 from types import SimpleNamespace
 from typing import Callable, List, Optional, Protocol, Sequence, Tuple
 
+from robot_core import lens
 from robot_core import debug_upload, local_plan, status as screen, terrain
 from robot_core.odometry import Pose2D, wrap
 from robot_core.sensors.camera import jpeg
 from robot_core.sensors.tof8x8 import range_in_box
 from robot_core.vision_client import VisionError
 
+STUCK_RECOVERIES = 2                         # back-off-and-rescan tries when the Mac cannot plan from the robot's spot
+BACK_OUT_M = 0.3                             # ...each backing this far along the robot's own track
 VISION_RETRIES, VISION_RETRY_S = 6, 10.0    # ~1 min of a silent Mac before explore stops (Nov 23: one 10 s timeout did)
 
 log = logging.getLogger(__name__)
@@ -89,10 +92,12 @@ class ExploreConfig:
     # ToF anchor scan: 5 overlapping 60°-wide looks per half (35° step = 25° overlap, full 200° swath).
     grid_pans: Tuple[float, ...] = (-70.0, -35.0, 0.0, 35.0, 70.0)
     scan_tilt_deg: float = -10.0                      # real tilt during ToF anchor scans: steeper floor angle on glossy wood
-    camera_pans: Tuple[float, ...] = (-70.0, 0.0, 70.0)   # 80° HFOV: 3 looks cover 220° per half
+    camera_pans: Tuple[float, ...] = (-70.0, -35.0, 0.0, 35.0, 70.0)  # all 5 grid stops: 35° step (>60% overlap for 3-D recon)
     camera_tilts: Tuple[float, ...] = (0.0, 30.0)     # ...level, then looking up (when scan_up_during_map=True)
     scan_up_during_map: bool = False                  # skip upward shelf tilt during Phase A fast mapping
     orbit_after_map: bool = True                      # Phase A: map whole space cleanly; Phase B: visit/orbit plants
+    orbit_near_m: float = 1.5                         # Phase A: photograph a registered plant from all sides at once
+                                                      # when it is this close (0: only in Phase B, after mapping)
     anchor_spacing_m: float = 2.5                     # glide this far with LocalNav + rolling frontiers between 360° anchors
     scan_stream_step_m: float = 0.35                  # fold continuous ToF scan into Mac map every 0.35 m driven
     scan_stream_turn_deg: float = 25.0                # ...or every 25° turned
@@ -161,9 +166,11 @@ class Explorer:
         self._obstacles_odom: List[Tuple[float, float]] = []
         self._low_odom: List[Tuple[float, float]] = []       # low obstacles seen by the ToF
         self._drops_odom: List[Tuple[float, float]] = []     # places where the floor falls away
+        self._trail: List[Tuple[float, float]] = []          # odom (x, y) every 5 cm driven: the way back (_back_out)
         self._hazards = local_plan.Hazards()                 # what blocked steps, for going round (local_plan)
         self._last_online_odom: Optional[Pose2D] = None      # last pose where vision server answered (for return-to-signal)
         self._recon_pool = concurrent.futures.ThreadPoolExecutor(max_workers=1, thread_name_prefix="explore-recon")
+        self._recon_futs: list = []
         self._stop = threading.Event()
 
     # ================================================================ loop
@@ -203,7 +210,7 @@ class Explorer:
         if abs(turn_rad) > math.radians(10.0):
             self.base.turn_ccw(turn_rad)
         if not self._stop.is_set():
-            self.base.drive(step)
+            self._drive(step)
 
     def _say(self, msg: str) -> None:
         log.info("explore: %s", msg)
@@ -230,6 +237,7 @@ class Explorer:
             self.head.home()
             return self.stats
         fails = 0
+        stuck = 0                                    # recoveries in a row with no plannable spot (see below)
         try:
             # --- Phase A: Map the entire reachable space cleanly ---
             while not self._stop.is_set() and time.monotonic() < deadline:
@@ -245,6 +253,7 @@ class Explorer:
                         extra["clear"] = self._kf_clear
                     if self._kf_cloud:
                         extra["cloud"] = self._kf_cloud
+                    self._flush_recon()
                     res = self.vision.slam_keyframe(
                         kf_odom.as_tuple(), rays, self.head.sensor_xy, self._obstacles_in(kf_odom), **extra)
                     for pts in (self._obstacles_odom, self._low_odom, self._drops_odom):
@@ -276,6 +285,8 @@ class Explorer:
                             self._held.extend(sightings)
                             if res.get("settled", True):
                                 self._register_held()
+                                if self._visit_near():       # it moved: the frontier goal was from the old spot
+                                    continue
                         else:
                             o0 = self.base.odom()
                             for s in self._dedupe(sightings):
@@ -289,6 +300,17 @@ class Explorer:
                     if res.get("done"):
                         self._say("mapping complete — nothing reachable left unexplored")
                         break
+                    if res.get("stuck") or res.get("goal") is None:
+                        # The Mac cannot plan from where the robot stands: not the same as done. Back off
+                        # and scan again (the next loop), twice; then stop and say so, writing nothing off.
+                        stuck += 1
+                        if stuck > STUCK_RECOVERIES:
+                            self._say("stuck: no way out of here after backing off twice — stopping (map not complete)")
+                            break
+                        self._say(f"stuck: can't plan from here — backing off and scanning again ({stuck}/{STUCK_RECOVERIES})")
+                        self._say(f"back out: {self._back_out(BACK_OUT_M)}")
+                        continue
+                    stuck = 0
 
                     goal = res["goal"]
                     leg_lim = cfg.anchor_spacing_m if self._can_continuous() else cfg.max_leg_m
@@ -322,7 +344,8 @@ class Explorer:
         except VisionError as exc:
             self._say(f"vision service unavailable, stopping: {exc}")
         finally:
-            # Stop quickly: the Mac already saved the map after every scan; this marks the run ended.
+            # Flush pending recon uploads so the final keyframe's frames arrive before slam_save.
+            self._flush_recon(timeout=3.0)
             self._recon_pool.shutdown(wait=False)
             self.head.home()
             try:
@@ -388,34 +411,58 @@ class Explorer:
         for w in waiting:
             if self._stop.is_set() or time.monotonic() >= deadline:
                 return
-            pos, label = w["position"], w["label"]
-            self._plant = label
-            z = float(pos[2]) if len(pos) > 2 and pos[2] is not None else None
-            try:
-                screen.detail(f"{label} starting photos")
-                views = self.orbit((float(pos[0]), float(pos[1])),
-                                   SimpleNamespace(z_m=z, top_m=None) if z is not None else None)
-                if not views:
-                    self._say(f"could not reach any viewpoint around {label} — skipping")
-                    continue
-                meta = {"position": [round(v, 3) for v in pos], "views": [v[1] for v in views]}
-                describe = getattr(self.vision, "describe_plant", None)
-                about = describe(views[0][0]) if describe else None
-                if about:
-                    meta["about"] = about
-                if not w.get("new"):
-                    compare = getattr(self.vision, "compare_plant_health", None)
-                    prev_photo = getattr(self.vision, "plant_photo", None)
-                    prev_jpg = prev_photo(label) if (compare and prev_photo) else None
-                    diff = compare(views[0][0], prev_jpg) if prev_jpg else None
-                    if diff:
-                        meta["health_diff"] = diff
-                res = self.vision.plant_enroll([v[0] for v in views], label, meta)
-                (self.stats.plants_new if w.get("new") else self.stats.plants_revisited).append(res["label"])
-                screen.detail(f"{res['label']} saved {res['photos_saved']} photos")
-                self._say(f"saved {res['photos_saved']} photos as {res['label']} ({res['folder']})")
-            except VisionError as exc:
-                self._say(f"plant visit skipped ({exc})")
+            self._photograph_waiting(w)
+
+    def _visit_near(self) -> bool:
+        """During mapping: photograph from all sides the waiting plants within orbit_near_m now, while the
+        robot is beside them (rather than all at the end). True if it moved."""
+        if self.cfg.orbit_near_m <= 0:
+            return False
+        try:
+            waiting = self.vision.plants_waiting()
+        except VisionError:
+            return False
+        here, moved = self.map_pose(), False
+        for w in waiting:
+            if self._stop.is_set():
+                break
+            if math.hypot(float(w["position"][0]) - here.x, float(w["position"][1]) - here.y) <= self.cfg.orbit_near_m:
+                self._say(f"{w['label']} is {math.hypot(float(w['position'][0]) - here.x, float(w['position'][1]) - here.y):.1f} m away: photographing it from all sides now")
+                moved = self._photograph_waiting(w) or moved
+        return moved
+
+    def _photograph_waiting(self, w: dict) -> bool:
+        """One waiting plant (from the Mac's list) photographed from all sides and saved. True if it moved."""
+        pos, label = w["position"], w["label"]
+        self._plant = label
+        z = float(pos[2]) if len(pos) > 2 and pos[2] is not None else None
+        try:
+            screen.detail(f"{label} starting photos")
+            views = self.orbit((float(pos[0]), float(pos[1])),
+                               SimpleNamespace(z_m=z, top_m=None) if z is not None else None)
+            if not views:
+                why = getattr(self.vision, "last_viewpoint_rejects", None)
+                self._say(f"could not reach any viewpoint around {label} — skipping" + (f" ({why})" if why else ""))
+                return False
+            meta = {"position": [round(v, 3) for v in pos], "views": [v[1] for v in views]}
+            describe = getattr(self.vision, "describe_plant", None)
+            about = describe(views[0][0]) if describe else None
+            if about:
+                meta["about"] = about
+            if not w.get("new"):
+                compare = getattr(self.vision, "compare_plant_health", None)
+                prev_photo = getattr(self.vision, "plant_photo", None)
+                prev_jpg = prev_photo(label) if (compare and prev_photo) else None
+                diff = compare(views[0][0], prev_jpg) if prev_jpg else None
+                if diff:
+                    meta["health_diff"] = diff
+            res = self.vision.plant_enroll([v[0] for v in views], label, meta)
+            (self.stats.plants_new if w.get("new") else self.stats.plants_revisited).append(res["label"])
+            screen.detail(f"{res['label']} saved {res['photos_saved']} photos")
+            self._say(f"saved {res['photos_saved']} photos as {res['label']} ({res['folder']})")
+        except VisionError as exc:
+            self._say(f"plant visit skipped ({exc})")
+        return True
 
     # ================================================================ scan
 
@@ -480,8 +527,10 @@ class Explorer:
                         if abs(tilt - cfg.scan_tilt_deg) > 1.0:   # extra look up for upper plant shelves when enabled
                             head.gimbal.move_to(pan, head.cmd_tilt(tilt), wait=True)
                             pts += head.cloud()
+                        if hasattr(head.gimbal, "wait_settled"):
+                            head.gimbal.wait_settled()
                         frame = head.camera.capture(head.gimbal)
-                        self._recon(frame, sec)       # async upload for the Mac's 3-D mesh (vision_service/recon.py)
+                        self._recon(frame, sec)       # async upload for the Mac's 3-D mesh (MapAnything / recon.py)
                         for d in self._plants_in(frame):
                             s = self._localise_grid(frame, d, sec)
                             if s is not None:
@@ -493,9 +542,16 @@ class Explorer:
         self._kf_clear, self._kf_cloud = clear, cloud
         return kf_odom, rays, sightings
 
+    def _flush_recon(self, timeout: float = 4.0) -> None:
+        """Wait for queued recon frame uploads before posting the keyframe so every frame lands
+        under its own kf_id rather than racing into the next keyframe."""
+        futs, self._recon_futs = self._recon_futs, []
+        if futs:
+            concurrent.futures.wait(futs, timeout=timeout)
+
     def _recon(self, frame, sec_odom: Pose2D) -> None:
         """Send one scan frame asynchronously to the Mac's 3-D reconstruction with everything
-        that places it. Non-blocking so HTTP latency never stalls the anchor scan."""
+        that places and calibrates it. Non-blocking during the sweep; flushed before slam_keyframe."""
         send = getattr(self.vision, "recon_frame", None)
         if send is None:
             return
@@ -503,17 +559,28 @@ class Explorer:
             head, g = self.head, self.head.geom
             grid = head.lidar.grid(newer_than=frame.t_capture, timeout=0.25)
             blob = jpeg(frame.main)
+            calib = getattr(getattr(head.camera, "undistort", None), "calib", None)
+            roll_fn = getattr(head, "roll", None)
             meta = {
                 "odom": list(sec_odom.as_tuple()), "pan_deg": frame.pan_deg,
                 "tilt_deg": head.real_tilt(frame.tilt_deg),             # real: degrees above level
-                "settled": frame.settled, "pitch_deg": head.pitch() if head.pitch else None,
+                "cmd_tilt_deg": frame.tilt_deg,
+                "settled": frame.settled,
+                "pitch_deg": head.pitch() if head.pitch else None,
+                "roll_deg": roll_fn() if roll_fn else None,
+                "t_capture": frame.t_capture,
+                "image_size": [int(frame.main.shape[1]), int(frame.main.shape[0])],
                 "tof_rows": grid.rows if grid is not None else None,
+                # the picture is already a perfect pinhole (robot_core/lens.py): the Mac must not correct it again
+                "lens_corrected": lens.same_aspect(calib, frame.main.shape[1], frame.main.shape[0]),
+                "camera_calib": calib,
                 "geom": {"height_m": g.height_m, "pan_axis_x_m": g.pan_axis_x_m, "pan_axis_y_m": g.pan_axis_y_m,
                          "tilt_offset_deg": g.tilt_offset_deg, "hfov_deg": g.hfov_deg,
                          "tof_pan_offset_deg": g.tof_pan_offset_deg, "tof_tilt_offset_deg": g.tof_tilt_offset_deg,
+                         "camera_tilt_offset_deg": g.camera_tilt_offset_deg,   # camera = tilt_deg + this
                          "tof_perpendicular": g.tof_perpendicular},
             }
-            self._recon_pool.submit(self._send_recon, send, blob, meta)
+            self._recon_futs.append(self._recon_pool.submit(self._send_recon, send, blob, meta))
         except Exception as exc:                                  # noqa: BLE001 — the mesh is optional
             log.info("recon frame skipped: %s", exc)
 
@@ -537,13 +604,13 @@ class Explorer:
 
         g = head.geom
         rng = range_in_box(head.lidar.grid(newer_than=time.monotonic()), pot(det), w, h, g.hfov_deg,
-                           g.tof_pan_offset_deg, g.tof_tilt_offset_deg)
+                           g.tof_pan_offset_deg, g.tof_tilt_vs_camera_deg)
         if rng is None:
             x1, y1, x2, y2 = det["bbox"]
             px, py = (x1 + x2) / 2.0, y1 + 0.7 * (y2 - y1)
             f_px = head.fx(w)
             ang_left = math.degrees(math.atan2(w / 2.0 - px, f_px)) - g.tof_pan_offset_deg
-            ang_up = math.degrees(math.atan2(h / 2.0 - py, f_px)) - g.tof_tilt_offset_deg
+            ang_up = math.degrees(math.atan2(h / 2.0 - py, f_px)) - g.tof_tilt_vs_camera_deg
             # Only slew & re-detect if the pot lay outside the 60 deg ToF FOV (wide 80 deg camera edge).
             # If it was already inside the ToF FOV and returned None, it is simply out of ToF range:
             # record its bearing immediately in 0 ms instead of burning ~2 s re-aiming.
@@ -558,7 +625,7 @@ class Explorer:
             det = min(dets, key=lambda d: abs((d["bbox"][0] + d["bbox"][2]) / 2 - w / 2))
             frame = f2
             rng = range_in_box(head.lidar.grid(newer_than=time.monotonic()), pot(det), w, h, g.hfov_deg,
-                               g.tof_pan_offset_deg, g.tof_tilt_offset_deg)
+                               g.tof_pan_offset_deg, g.tof_tilt_vs_camera_deg)
             if rng is None:
                 return self._bearing_only(frame, det, sec_odom)
         x1, y1, x2, y2 = det["bbox"]
@@ -566,10 +633,11 @@ class Explorer:
         left = math.atan2(w / 2.0 - (x1 + x2) / 2.0, f)           # the pot's bearing in the view, + left
         # A perpendicular range is depth along the view axis; a radial one is along the ray.
         depth = rng if head.geom.tof_perpendicular else rng * math.cos(left)
-        # Real elevation of the view: the head's tilt (it looks tilt_offset_deg up at 0) plus the robot's
-        # nose-up pitch, which tilts the view by pitch x cos(pan) (as Head.project, small angles).
+        # Real elevation of the view: the head's tilt (it looks tilt_offset_deg up at 0), the camera's own
+        # offset above it, plus the robot's nose-up pitch, which tilts the view by pitch x cos(pan) (as Head.project).
         pitch = (head.pitch() if head.pitch else None) or 0.0
-        tilt = math.radians(head.real_tilt(frame.tilt_deg) + pitch * math.cos(math.radians(frame.pan_deg)))
+        tilt = math.radians(head.real_tilt(frame.tilt_deg) + g.camera_tilt_offset_deg
+                            + pitch * math.cos(math.radians(frame.pan_deg)))
 
         def at(v):
             """Image row v at the pot's depth -> (metres ahead along the floor, height above the floor)."""
@@ -844,7 +912,8 @@ class Explorer:
         screen.detail(f"{self._plant} {'new' if not label else label}, starting photos")
         views = self.orbit(s.map_xy, s)
         if not views:
-            self._say("could not reach any viewpoint around the plant — skipping")
+            why = getattr(self.vision, "last_viewpoint_rejects", None)
+            self._say("could not reach any viewpoint around the plant — skipping" + (f" ({why})" if why else ""))
             return True
         # position: x, y on the map and, when measured, the height of the pot's base above the floor.
         meta = {"position": [round(v, 3) for v in where],
@@ -926,7 +995,7 @@ class Explorer:
                     break
                 if attempt == 0:                      # stuck on a turn or a leg: back off, re-plan once
                     self._say(f"viewpoint {i}/{len(vps)}: {st}, backing off to try again")
-                    self.base.drive(-0.15)
+                    self._drive(-0.15)
             if st != "arrived":
                 self._say(f"viewpoint {i}/{len(vps)} unreachable ({st}) — skipping")
                 continue
@@ -958,7 +1027,8 @@ class Explorer:
                 side = abs((d["bbox"][0] + d["bbox"][2]) / 2 - w / 2) / w
                 if want is None:
                     return side
-                base = head.real_tilt(frame.tilt_deg) + math.degrees(math.atan2(h / 2.0 - d["bbox"][3], f))
+                base = (head.real_tilt(frame.tilt_deg) + head.geom.camera_tilt_offset_deg
+                        + math.degrees(math.atan2(h / 2.0 - d["bbox"][3], f)))
                 return side + abs(base - want) / 30.0
 
             best = min(dets, key=off)
@@ -970,13 +1040,66 @@ class Explorer:
         meta = {"pose": [round(pose.x, 3), round(pose.y, 3), round(pose.theta, 4)],
                 "angle_deg": angle_deg, "pan_deg": round(frame.pan_deg, 1),
                 "tilt_deg": round(head.real_tilt(frame.tilt_deg), 1), "range_m": head.range_at(),   # real: degrees above level
-                "detected": bool(dets)}
+                "detected": bool(dets), "hfov_deg": head.geom.hfov_deg,
+                "image_size": [int(frame.main.shape[1]), int(frame.main.shape[0])]}
         return jpeg(frame.main, long_edge=None, quality=self.cfg.photo_quality), meta
 
     # ================================================================ motion
 
     def map_pose(self) -> Pose2D:
         return self.m2o.compose(self.base.odom())
+
+    def _drive(self, meters: float, watch=None) -> str:
+        """base.drive, with the track it drives recorded (for _back_out). Reversing does not add to the
+        track: it drops the points the robot has backed past."""
+        if meters >= 0:
+            self._trail_add()
+        st = self.base.drive(meters, watch=watch) if watch is not None else self.base.drive(meters)
+        if meters >= 0:
+            self._trail_add()
+        else:
+            o, t = self.base.odom(), self._trail
+            while len(t) >= 2 and math.hypot(o.x - t[-2][0], o.y - t[-2][1]) <= math.hypot(t[-1][0] - t[-2][0], t[-1][1] - t[-2][1]):
+                t.pop()
+        return st
+
+    def _trail_add(self) -> None:
+        o = self.base.odom()
+        if not self._trail or math.hypot(o.x - self._trail[-1][0], o.y - self._trail[-1][1]) >= 0.05:
+            self._trail.append((o.x, o.y))
+            del self._trail[:-200]
+
+    def _back_out(self, dist_m: float) -> str:
+        """Stuck: reverse along the robot's own recent track, floor it has just driven over, rather than
+        blind (a blind reverse can back off a step or into what boxed it in). Each point: turn so the
+        rear faces it, then drive back to it. The retraced part leaves the track, so a second back-out
+        goes further back."""
+        o = self.base.odom()
+        todo, run, last = [], 0.0, (o.x, o.y)
+        for i in range(len(self._trail) - 1, -1, -1):
+            p = self._trail[i]
+            d = math.hypot(p[0] - last[0], p[1] - last[1])
+            if d < 0.05:
+                continue
+            todo.append(i)
+            run, last = run + d, p
+            if run >= dist_m:
+                break
+        if not todo:
+            return "no track to back along: staying"
+        for i in todo:
+            x, y = self._trail[i]
+            o = self.base.odom()
+            d = math.hypot(x - o.x, y - o.y)
+            if d < 0.03:
+                continue
+            dth = wrap(math.atan2(o.y - y, o.x - x) - o.theta)    # the heading that puts the rear towards (x, y)
+            if abs(dth) > math.radians(5) and (st := self.base.turn_ccw(dth)) != "done":
+                return f"turn {st}"
+            if (st := self.base.drive(-d)) != "done":
+                return st
+            del self._trail[i + 1:]
+        return f"done ({run:.2f} m along the track)"
 
     def face(self, xy) -> str:
         p = self.map_pose()
@@ -1234,7 +1357,7 @@ class Explorer:
                         continue
                     room = (probe.distance_m or 0.0) - cfg.front_m - cfg.stop_short_m
                     if probe.status == "obstacle" and room > 0.1:     # close up to an obstacle; never toward a drop
-                        self.base.drive(min(room, step))
+                        self._drive(min(room, step))
                     return f"blocked ({probe.status})"
                 if cfg.ask_before_drive:
                     view = self.head.look(0.0, self.head.cmd_tilt(-10.0))
@@ -1244,24 +1367,24 @@ class Explorer:
                 if roomy and step > cfg.probe_step_m:
                     self.head.drive_pose()
                     p0 = self.base.odom()
-                    st = self.base.drive(step, watch=self._watch())
+                    st = self._drive(step, watch=self._watch())
                     p1 = self.base.odom()
                     travelled += math.hypot(p1.x - p0.x, p1.y - p0.y)
                     if st == "blocked":
                         roomy = False                 # short probed steps from here: it is seen and gone round
                         continue
                 else:
-                    st = self.base.drive(step)
+                    st = self._drive(step)
                     travelled += step
                 if st == "drop":                      # the TF-Luna guard braked: a drop just ahead
                     self.stats.drops += 1
                     self._remember_obstacles([(0.35, 0.0)], "drop")
-                    self.base.drive(-0.15)
+                    self._drive(-0.15)
                     return "drop"
                 if st == "stuck":
                     self.stats.stuck += 1
                     self._remember_obstacles([(0.25, 0.0)])
-                    self.base.drive(-0.15)
+                    self._drive(-0.15)
                     return "stuck"
                 if st != "done":
                     return st
@@ -1306,7 +1429,7 @@ class Explorer:
                 self._remember_obstacles(probe.points, "drop" if probe.status == "drop" else "obstacle")
                 self._add_hazards(probe)
                 break
-            if self.base.drive(step) != "done":
+            if self._drive(step) != "done":
                 break
             moved = True
             if step < dist - 0.02:                    # a long leg: the waypoint loop carries on from here

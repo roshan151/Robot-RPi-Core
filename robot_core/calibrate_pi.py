@@ -29,7 +29,7 @@ from robot_core import calibrate, settings
 _OUT = sys.stdout
 sys.stdout = sys.stderr                  # anything else that prints must not break the JSON lines
 REPO = Path(__file__).resolve().parent.parent
-FIRMWARE = REPO / "firmware/drivetrain/drivetrain.ino"
+FIRMWARE = REPO / "firmware/esp32/esp32.ino"
 
 
 def say(**msg) -> None:
@@ -148,7 +148,8 @@ class Rig:
         keys_ex = ("pan_center_us", "tilt_center_us", "pan_us_per_deg", "tilt_us_per_deg", "pan_invert", "tilt_invert",
                    "head_height_m", "head_tilt_offset_deg", "hfov_deg", "tof_range_scale", "tof_range_offset_m",
                    "tof_tilt", "tof_flip_rows", "tof_flip_cols", "tof_perpendicular", "tof_fitted", "head_backlash_deg",
-                   "robot_width_m", "tof_pan_offset_deg", "pan_axis_x_m", "imu_on_gimbal")
+                   "robot_width_m", "tof_pan_offset_deg", "pan_axis_x_m", "imu_on_gimbal",
+                   "camera_calib_size", "camera_K", "camera_dist", "camera_model")
         keys_dt = ("ticks_per_cm", "ticks_per_degree", "odom_swap_sides", "imu_fitted", "imu_axes",
                    "imu_on_gimbal", "imu_pitch_offset_deg", "tfluna_floor_cm", "drop_guard")
         return {"host": socket.gethostname(), "repo": str(REPO),
@@ -228,13 +229,35 @@ class Rig:
         check("camera", camera)
         return out
 
+    def cmd_photo(self, quality: int = 95) -> dict:
+        """One full-resolution frame AS THE LENS GIVES IT (no lens correction), head level: for the camera
+        calibration (calibrate_and_apply.py camera). The camera stays open between shots."""
+        from robot_core.sensors.camera import Camera, jpeg
+        if getattr(self, "_raw_cam", None) is None:
+            self.look(0.0, 0.0)
+            self._raw_cam = Camera(main_size=tuple(self.ex.get("camera_main_size", (1920, 1080))),
+                                   inverted=bool(self.ex.get("camera_inverted", True)),
+                                   backend=self.ex.get("camera_backend", "auto"), index=int(self.ex.get("camera_index", 0)))
+        f = self._raw_cam.capture()
+        return {"jpeg": base64.b64encode(jpeg(f.main, None, quality)).decode(),
+                "size": [int(f.main.shape[1]), int(f.main.shape[0])]}
+
+    def cmd_photo_done(self) -> dict:
+        cam, self._raw_cam = getattr(self, "_raw_cam", None), None
+        if cam is not None:
+            cam.close()
+        return {"closed": cam is not None}
+
     def cmd_snapshot(self) -> dict:
-        """A camera frame (JPEG, base64) and the ToF grid with the head level: for the overlay."""
+        """A camera frame (JPEG, base64) and the ToF grid with the head level: for the overlay. Lens-corrected,
+        as the robot sees at run time, so it matches hfov_deg."""
+        from robot_core import lens
         from robot_core.sensors.camera import Camera, jpeg
         self.look(0.0, 0.0)
         cam = Camera(main_size=tuple(self.ex.get("face_camera_size", (640, 480))),
                      inverted=bool(self.ex.get("camera_inverted", True)),
-                     backend=self.ex.get("camera_backend", "auto"), index=int(self.ex.get("camera_index", 0)))
+                     backend=self.ex.get("camera_backend", "auto"), index=int(self.ex.get("camera_index", 0)),
+                     calib=lens.from_params(self.ex))
         try:
             f = cam.capture()
             img = jpeg(f.main, 640)

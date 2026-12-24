@@ -44,7 +44,7 @@ from rclpy.node import Node
 from std_srvs.srv import Trigger
 from tf2_ros import TransformBroadcaster
 
-from robot_core import robot_log, settings, status, velocity
+from robot_core import power, robot_log, settings, status, velocity
 from robot_core.drivetrain import SerialDrivetrain
 from robot_core.motion_executor import CANCELLED, DONE, FAILED, MotionExecutor
 from robot_core.odometry import DiffDriveOdometry, MotionHealth, effective_wheelbase_m
@@ -84,11 +84,24 @@ class DrivetrainNode(Node):
         if self._drop is None or cm is None or time.monotonic() - t > 2.0:
             status.no_drop(15.0)
 
+    def _on_esp32_halt(self, reason: str) -> None:
+        """ESP32 requested clean shutdown (toggle OFF or low 3S LiPo)."""
+        self.get_logger().warning(f"ESP32 requested shutdown: {reason}")
+        try:
+            self._exec.cancel_all()
+            self._drivetrain.emergency_stop()
+        except Exception:                                  # noqa: BLE001
+            pass
+        halt_ok = bool(self.get_parameter("esp32_halt_enabled").value)
+        power.trigger_poweroff(reason, halt_enabled=halt_ok)
+
     def __init__(self) -> None:
         super().__init__("drivetrain")
 
         self.declare_parameter("serial_port", settings.SERIAL_PORT)
         self.declare_parameter("baud", settings.BAUD_RATE)
+        self.declare_parameter("esp32_power_mode", True)
+        self.declare_parameter("esp32_halt_enabled", True)
         self.declare_parameter("max_drive_m", settings.MAX_DRIVE_METERS)
         self.declare_parameter("move_timeout_s", settings.MOVE_TIMEOUT_S)
         self.declare_parameter("ticks_per_cm", settings.TICKS_PER_CM)
@@ -188,6 +201,8 @@ class DrivetrainNode(Node):
         self._wheel_mps = None                       # (left, right, host time) measured, for /cmd_vel
         self._last_totals = None
         self._drivetrain.add_odometry_listener(self._on_wheel_totals)
+        if self.get_parameter("esp32_power_mode").value:
+            self._drivetrain.add_halt_listener(self._on_esp32_halt)
 
         moves = MutuallyExclusiveCallbackGroup()
         safety = ReentrantCallbackGroup()

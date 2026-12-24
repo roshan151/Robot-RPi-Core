@@ -109,6 +109,8 @@ class SerialDrivetrain:
         # Odometry subscribers get the never-reset totals from v5 firmware.
         # Registered before the bridge opens so the first frame is not lost.
         self._odo_listeners: List[Callable[[int, int, int], None]] = []
+        self._power_listeners: List[Callable[[str, Optional[int], str], None]] = []
+        self._halt_listeners: List[Callable[[str], None]] = []
 
         def on_odo(total_left: int, total_right: int, fw_ms: int) -> None:
             for cb in list(self._odo_listeners):
@@ -117,12 +119,28 @@ class SerialDrivetrain:
                 except Exception:                           # noqa: BLE001
                     logger.exception("odometry listener failed")
 
+        def on_pwr(mode: str, vbat_mv: Optional[int], pstate: str) -> None:
+            for cb in list(self._power_listeners):
+                try:
+                    cb(mode, vbat_mv, pstate)
+                except Exception:                           # noqa: BLE001
+                    logger.exception("power listener failed")
+
+        def on_hlt(reason: str) -> None:
+            for cb in list(self._halt_listeners):
+                try:
+                    cb(reason)
+                except Exception:                           # noqa: BLE001
+                    logger.exception("halt listener failed")
+
         self._bridge = ArduinoBridge(
             port=port,
             baud=baud,
             on_encoder=on_enc,
             on_error=on_err,
             on_odometry=on_odo,
+            on_power=on_pwr,
+            on_halt=on_hlt,
         )
 
     def add_odometry_listener(self, cb: Callable[[int, int, int], None]) -> None:
@@ -130,6 +148,23 @@ class SerialDrivetrain:
         frame (10 Hz). Needs firmware v5 (`drv8871-v5-odo`); older firmware
         never calls it, and robot_core.odometry reports that as stale."""
         self._odo_listeners.append(cb)
+
+    def add_power_listener(self, cb: Callable[[str, Optional[int], str], None]) -> None:
+        """Call `cb(mode, vbat_mv, pi_state)` on every ESP32 H frame (1 Hz)."""
+        self._power_listeners.append(cb)
+
+    def add_halt_listener(self, cb: Callable[[str], None]) -> None:
+        """Call `cb(reason)` once if ESP32 requests a graceful shutdown (W,HALT)."""
+        self._halt_listeners.append(cb)
+
+    def power_state(self) -> tuple:
+        """Latest ESP32 (mode, vbat_mv, monotonic_t)."""
+        b = self._bridge
+        return b.power_mode, b.vbat_mv, b.power_t
+
+    def notify_task_done(self) -> bool:
+        """Tell ESP32 Mode A mapping finished and Pi is about to poweroff."""
+        return self._bridge.notify_task_done()
 
     # ------------------------------------------------------------------ #
     # Lifecycle

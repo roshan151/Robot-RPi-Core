@@ -89,7 +89,8 @@ The reboot is what applies the new groups, the PWM overlay and the serial port. 
 
 ```bash
 cd ~/Robot-RPi-Core
-./start_robot.sh                           # try it by hand first (Ctrl+C to stop)
+./start_robot.sh command                   # try it by hand first (Ctrl+C to stop); with no mode it reads the ESP32 toggle,
+                                           # and Mode A explores then powers the Pi off
 sudo systemctl enable --now robot-voice    # then start it now and at every boot
 ```
 
@@ -99,7 +100,7 @@ Stop the service before running `./start_robot.sh` by hand (`sudo systemctl stop
 
 **Mac mini (vision service).** In the `Vision-And-Planning` folder on the Mac: `make deploy` (creates the venv, installs, runs tests, starts it), then `make status`. If the robot seems blind, check `GET /healthz`. For `/v1/ask`, set `GEMINI_API_KEY` on the Mac and/or run `ollama pull qwen3-vl:8b`.
 
-**Arduino (drivetrain firmware).** Plug the Arduino into the **Mac** and run, once: `brew install arduino-cli && arduino-cli core install arduino:avr`. Then `./flash.sh` (override with `PORT=` and `FQBN=` if needed; the script header lists board types). The boot line must say `drv8871-v5-odo`. Or use the Arduino IDE on `firmware/drivetrain/drivetrain.ino`. You can test upload and serial without motors connected. Afterwards plug it into the Pi; the port is `/dev/ttyUSB0` or `/dev/ttyACM0` (set `ROBOT_SERIAL_PORT` in `/etc/robot.env` if it is the second).
+**ESP32 (drivetrain + power firmware).** Plug the ESP32 into the **Mac** over USB and do the one-time arduino-cli + `esp32:esp32` core setup listed in the header of `flash.sh`. Then `./flash.sh` (override with `PORT=` and `FQBN=` if needed; hold `BOOT` if it stalls at `Connecting....`). The boot line must say `drv8871-v11-esp32-pwr-vel-luna`. Or use the Arduino IDE on `firmware/esp32/esp32.ino`. On the robot the ESP32 talks to the Pi over UART2 (Pi GPIO14/15, `/dev/serial0`, set in robot.yaml `serial_port`; `install_pi.sh` turns the serial port on and the serial console off); `/dev/ttyUSB0` is only the USB bench fallback.
 
 ## Audio comes out of the HDMI screen, or "PortAudio error"
 

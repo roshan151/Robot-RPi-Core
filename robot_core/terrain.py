@@ -54,6 +54,8 @@ class Params:
     outdoor_mode: bool = False     # uneven ground (grass/mulch/slopes): fits local slope plane & widens roughness tol
     max_slope_deg: float = 12.0    # steepest ground slope (pitch or roll) allowed in outdoor_mode before BLOCKED
     roughness_tol_m: float = 0.04  # surface roughness (grass tufts, mulch, gravel) tolerated in outdoor_mode
+    tof_floor: bool = True         # nav's floor from the ToF: the floor speed limit and drop marks (nav/controller.py);
+                                   # False: neither (robot.yaml tof_floor)
 
 
 @dataclass(frozen=True)
@@ -271,5 +273,6 @@ def params_from(p: dict) -> Params:
                   min_landing_m=float(p.get("min_landing_m", d.min_landing_m)),
                   max_drop_m=float(p.get("max_drop_m", d.max_drop_m)),
                   drive_unknown=bool(p.get("drive_on_unknown_floor", d.drive_unknown)),
+                  tof_floor=bool(p.get("tof_floor", d.tof_floor)),
                   body_m=float(p.get("robot_height_m", d.body_m)),
                   stop_short_m=max(0.25, float(p.get("stop_short_m", d.stop_short_m))))

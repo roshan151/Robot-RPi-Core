@@ -18,10 +18,13 @@ TCP 8423), replying `key: value`.
 
 from __future__ import annotations
 
+import json
 import logging
+import os
 import socket
 import time
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Optional
 
 from robot_core import settings
@@ -29,6 +32,76 @@ from robot_core import robot_log
 from robot_core import speech
 
 logger = logging.getLogger(__name__)
+
+# Shared cache written by ArduinoBridge when ESP32 H frames arrive, so separate
+# processes (display_node / PowerMonitor / CLI) read the 3S LiPo without fighting
+# over /dev/serial0.
+ESP32_POWER_FILE = Path("/tmp/robot-esp32-power.json")
+ESP32_POWER_MAX_AGE_S = 15.0
+
+# 3S LiPo open-circuit/light-load voltage -> percent curve (9.9 V = 0%, 12.6 V = 100%).
+_LIPO_3S_CURVE = (
+    (9.90, 0.0),
+    (10.50, 5.0),
+    (10.80, 12.0),
+    (11.10, 20.0),
+    (11.34, 35.0),
+    (11.55, 50.0),
+    (11.79, 65.0),
+    (12.00, 80.0),
+    (12.30, 92.0),
+    (12.60, 100.0),
+)
+
+
+def lipo_3s_percent(volts: float) -> float:
+    """Convert 3S LiPo pack voltage to 0..100% using a piecewise discharge curve."""
+    if volts <= _LIPO_3S_CURVE[0][0]:
+        return 0.0
+    if volts >= _LIPO_3S_CURVE[-1][0]:
+        return 100.0
+    for (v0, p0), (v1, p1) in zip(_LIPO_3S_CURVE, _LIPO_3S_CURVE[1:]):
+        if v0 <= volts <= v1:
+            frac = (volts - v0) / (v1 - v0)
+            return round(p0 + frac * (p1 - p0), 1)
+    return 0.0
+
+
+def write_esp32_state(
+    mode: str,
+    vbat_mv: Optional[int],
+    pi_state: str = "RUN",
+    path: Optional[Path] = None,
+) -> None:
+    """Atomically publish the latest ESP32 H-frame telemetry for other processes."""
+    target = Path(path) if path is not None else ESP32_POWER_FILE
+    payload = {
+        "ts": time.time(),
+        "mode": mode,
+        "vbat_mv": vbat_mv,
+        "pi_state": pi_state,
+    }
+    try:
+        tmp = target.with_suffix(".tmp")
+        tmp.write_text(json.dumps(payload))
+        os.replace(tmp, target)
+    except OSError:
+        pass
+
+
+def read_esp32_state(
+    max_age_s: float = ESP32_POWER_MAX_AGE_S,
+    path: Optional[Path] = None,
+) -> Optional[dict]:
+    """Return the latest ESP32 H-frame dict if fresh, else None."""
+    target = Path(path) if path is not None else ESP32_POWER_FILE
+    try:
+        data = json.loads(target.read_text())
+        if time.time() - float(data.get("ts", 0.0)) > max_age_s:
+            return None
+        return data
+    except (OSError, ValueError, TypeError):
+        return None
 
 
 class PiSugarUnavailable(RuntimeError):
@@ -101,12 +174,20 @@ def _value(reply: str) -> str:
 
 
 def read(retries: int = 3, delay: float = 1.0) -> BatteryState:
-    """Read battery state, retrying while the server comes up.
-
-    At boot this runs seconds after the socket's owner starts, so a first
-    failure is expected rather than exceptional. Never raises: an unknown
-    battery must not stop the robot.
+    """Read battery state: prefers live ESP32 3S LiPo telemetry (H frame cache),
+    falling back to PiSugar if present. Never raises: an unknown battery must
+    not stop the robot.
     """
+    esp = read_esp32_state()
+    if esp is not None and esp.get("vbat_mv") is not None and int(esp["vbat_mv"]) > 0:
+        volts = round(int(esp["vbat_mv"]) / 1000.0, 2)
+        return BatteryState(
+            percent=lipo_3s_percent(volts),
+            volts=volts,
+            charging=False,
+            amps=None,
+        )
+
     state = BatteryState()
     for attempt in range(1, retries + 1):
         try:

@@ -12,6 +12,8 @@ Host -> robot bodies:
     I,<seq>,<dir>                  open-loop drive F/B/L/R    -> A,<seq>
     S,<seq>                        stop (active brake)        -> A,<seq>
     M,<seq>,<dir>,<pwm>,<ticks>    encoder-counted move       -> A now, D later
+    G,<seq>                        query power/mode status    -> A,<seq> + H frame
+    K,<seq>                        Mode A task done (halting) -> A,<seq>
 
 Robot -> host bodies:
     A,<seq>                        accepted
@@ -19,7 +21,8 @@ Robot -> host bodies:
     D,<seq>,<status>,<el>,<er>     move done (OK|TIMEOUT|NOISE|STOP|LINK)
     E,<el>,<er>[,<ol>,<or>,<ms>]   encoder telemetry (100 ms); v5 firmware
                                    appends never-reset odometry totals + millis
-    W,<code>[,...]                 warning (NOISE|MEMCORRUPT|RXBAD|LINK)
+    H,<mode>,<mv>,<state>          ESP32 power/mode telemetry (1000 ms; v11+)
+    W,<code>[,...]                 warning (NOISE|MEMCORRUPT|RXBAD|LINK|HALT)
     B,<hex>,<build>                boot: reset cause + firmware build stamp
 """
 
@@ -67,6 +70,7 @@ WARN_TEXT = {
                   "electrical noise on the serial line (commands unaffected)",
     "LINK":       "Firmware link watchdog stopped the motors — the host "
                   "stopped sending frames while the robot was driving",
+    "HALT":       "ESP32 requested graceful shutdown ({detail})",
 }
 
 

@@ -55,6 +55,10 @@ class RollingCostmap:
     DROP_BELOW_M = 0.25             # a bottom-row reading this far below the floor counts as a miss too (stairs
     #                                 down: the lower step is in range). Deep, as the ToF is not that accurate and
     #                                 uneven floor must not read as drops
+    #                                 Counted only while the robot stands (integrate's `drops`; the floor speed limit
+    #                                 stops it at an edge), and never marked where the floor was seen (see_floor):
+    #                                 moving, glossy wood gave 1-4 false drops a minute (no return on 3-8% of bottom-row
+    #                                 zones), and 481 readings in 9,500 grids were "below the floor": its reflections.
 
     def __init__(self, size_m: float = 4.0, res_m: float = 0.05, tau_s: float = 60.0,
                  recentre_m: float = 0.5, flat_tol_m: float = 0.03, body_m: float = 0.24) -> None:
@@ -68,6 +72,7 @@ class RollingCostmap:
         self._lock = threading.RLock()
         self._miss = [0] * 8                                  # per bottom-row column: grids in a row with no return
         self.drops: set = set()                               # world cells (ix, iy at res_m) that are drops: no-go
+        self.floor = np.zeros((self.n, self.n), bool)         # [ix, iy] the ToF saw the floor there (see_floor)
 
     # ------------------------------------------------------------------ frame
 
@@ -87,11 +92,13 @@ class RollingCostmap:
             if not dx and not dy:
                 return
             out = np.zeros_like(self.lo)
+            fl = np.zeros_like(self.floor)
             sx, sy = slice(max(0, dx), self.n + min(0, dx)), slice(max(0, dy), self.n + min(0, dy))
             tx, ty = slice(max(0, -dx), self.n + min(0, -dx)), slice(max(0, -dy), self.n + min(0, -dy))
             if abs(dx) < self.n and abs(dy) < self.n:
                 out[tx, ty] = self.lo[sx, sy]
-            self.lo = out
+                fl[tx, ty] = self.floor[sx, sy]
+            self.lo, self.floor = out, fl
             self.ox += dx * self.res
             self.oy += dy * self.res
             self._field = None
@@ -104,14 +111,15 @@ class RollingCostmap:
     # ----------------------------------------------------------------- update
 
     def integrate(self, pose: Sequence[float], zones, sensor_xy: XY = (0.0, 0.0), t: Optional[float] = None,
-                  top_m: Optional[float] = None, max_d: Optional[float] = None) -> int:
+                  top_m: Optional[float] = None, max_d: Optional[float] = None, drops: bool = True) -> int:
         """One ToF grid. `zones` as Head.project gives them: (row, col, x, y, h, d) in the robot's
         frame at `pose` (x, y, heading in the odometry frame); h None = no return where the floor
         should have been (not known: neither hit nor free). A zone standing higher than floor
         noise and lower than `top_m` (default: the robot's height) is a hit. Rays that stay at
         the robot's height or lower clear the cells they pass through (one passing overhead
         proves nothing about the floor below it). Zones `max_d` or further away (a person being
-        followed) are left out. Returns the number of hits."""
+        followed) are left out. drops: count bottom-row misses toward a drop (the robot is standing; see
+        _mark_drops). Returns the number of hits."""
         if pose is None or not zones:
             return 0
         top = (self.body if top_m is None else top_m) + 0.05
@@ -169,28 +177,33 @@ class RollingCostmap:
                 v = self.lo.reshape(-1)
                 idx = np.fromiter(hit_w, int)
                 v[idx] = np.minimum(self.TOP, v[idx] + self.HIT * np.fromiter(hit_w.values(), float))
-            self._mark_drops(pose, zones, world, sensor_xy)
+            self._mark_drops(pose, zones, world, sensor_xy, count=drops)
             self._field = None
         return len(hx)
 
-    def _mark_drops(self, pose, zones, world, sensor_xy) -> None:
+    def _mark_drops(self, pose, zones, world, sensor_xy, count: bool = True) -> None:
         """Drop guard: a bottom-row zone (row 7) whose ray should meet the floor within DROP_MAX_D and
-        returns nothing (or reads DROP_BELOW_M below the floor), DROP_FRAMES grids in a row, marks that floor
-        spot a drop: occupied, not cleared
-        by rays passing over it (they prove nothing about the floor below), only by floor seen in it."""
+        returns nothing (or reads DROP_BELOW_M below the floor), DROP_FRAMES grids in a row while the robot
+        stands (`count`), marks that floor spot a drop unless the floor was seen there or next to it: occupied,
+        not cleared by rays passing over it (they prove nothing about the floor below), only by floor seen in it."""
         key = lambda wx, wy: (int(math.floor(wx / self.res)), int(math.floor(wy / self.res)))   # noqa: E731
         bottom = {c: (x, y, h, d) for r, c, x, y, h, d in zones if r == 7}
         for col in range(len(self._miss)):
             z = bottom.get(col)
             x = y = None
-            if z and z[2] is None and z[3] <= self.DROP_MAX_D:
+            if count and z and z[2] is None and z[3] <= self.DROP_MAX_D:
                 x, y = z[0], z[1]                                       # where the ray should have met the floor
-            elif z and z[2] is not None and z[2] < -self.DROP_BELOW_M:  # met something far below the floor: mark
-                sx, sy = sensor_xy                                      # where the ray passed floor height (the edge
-                fall = math.sqrt(max(z[3] ** 2 - math.hypot(z[0] - sx, z[1] - sy) ** 2, 1e-6))   # side, not beyond)
+            elif count and z and z[2] is not None and z[2] < -self.DROP_BELOW_M:   # met something far below the
+                sx, sy = sensor_xy                                      # floor: mark where the ray passed floor height
+                fall = math.sqrt(max(z[3] ** 2 - math.hypot(z[0] - sx, z[1] - sy) ** 2, 1e-6))   # (the edge side)
                 f = min(1.0, max(0.0, (z[2] + fall) / fall))            # sensor height over its fall to the hit
                 if math.hypot(z[0] - sx, z[1] - sy) * f <= self.DROP_MAX_D:
                     x, y = sx + (z[0] - sx) * f, sy + (z[1] - sy) * f
+            if x is not None:
+                ix, iy = self._cells(*world([x], [y]))
+                ix, iy = int(ix[0]), int(iy[0])
+                if self.floor[max(0, ix - 1):ix + 2, max(0, iy - 1):iy + 2].any():
+                    x = None                                            # floor seen there: glossy, or a reflection
             self._miss[col] = self._miss[col] + 1 if x is not None else 0
             if self._miss[col] >= self.DROP_FRAMES:
                 wx, wy = world([x], [y])
@@ -222,6 +235,53 @@ class RollingCostmap:
                 if self._inside(ix, iy):
                     self.lo[ix, iy] = max(self.lo[ix, iy], strength)
             self._field = None
+
+    def see_floor(self, pose: Sequence[float], zones) -> None:
+        """Remember where the ToF saw the floor itself: a return on the floor plane (within flat_tol), not a ray
+        that passed over the spot (rays pass over a stairwell too). Fed every zone, the person's included (their
+        feet stand on floor). What the floor speed limit drives onto (floor_reach)."""
+        pts = [(x, y) for _, _, x, y, h, _ in zones if h is not None and abs(h) <= self.flat_tol]
+        if pose is None or not pts:
+            return
+        c, s = math.cos(pose[2]), math.sin(pose[2])
+        bx, by = np.array(pts).T
+        with self._lock:
+            self.follow(pose[0], pose[1])
+            ix, iy = self._cells(pose[0] + c * bx - s * by, pose[1] + s * bx + c * by)
+            ok = self._inside(ix, iy)
+            self.floor[ix[ok], iy[ok]] = True
+
+    def floor_reach(self, pose: Sequence[float], start_m: float, max_m: float,
+                    half_w: float, blind_m: Optional[float] = None,
+                    band_m: float = 0.08) -> Tuple[Optional[float], float]:
+        """Straight ahead of pose, across the body (its middle and both edges at
+        half_w): (first, reach) = where floor seen on all three lines first starts, at or past start_m, and where
+        it next stops being seen (max_m: seen all the way). first None: none seen. A spot counts as seen if its cell
+        or a neighbour was (the bottom-row zones land ~6 cm apart). blind_m: nearer than this the ToF cannot see
+        down from where the head points now; that band counts as seen when the floor is seen within band_m past it
+        (beyond a real edge the bottom row meets the lower floor, below the floor plane: not seen)."""
+        steps = np.arange(start_m, max_m + 1e-9, self.res / 2.0)
+        c, s = math.cos(pose[2]), math.sin(pose[2])
+        cx, cy = pose[0] + steps * c, pose[1] + steps * s
+        seen = np.ones(len(steps), bool)
+        with self._lock:
+            fl = self.floor
+            for off in (-half_w, 0.0, half_w):
+                ix, iy = self._cells(cx - off * s, cy + off * c)
+                near = np.zeros(len(steps), bool)
+                for i in (-1, 0, 1):
+                    for j in (-1, 0, 1):
+                        jx, jy = ix + i, iy + j
+                        ok = self._inside(jx, jy)
+                        near[ok] |= fl[jx[ok], jy[ok]]
+                seen &= near
+        if blind_m is not None and (seen & (steps >= blind_m) & (steps <= blind_m + band_m)).any():
+            seen |= steps < blind_m
+        if not seen.any():
+            return None, float(start_m)
+        i0 = int(np.argmax(seen))
+        gap = np.nonzero(~seen[i0:])[0]
+        return float(steps[i0]), float(steps[i0 + gap[0]]) if len(gap) else float(max_m)
 
     def clear_near(self, xy: XY, radius_m: float) -> None:
         """What was seen within radius_m of xy is the person being followed, not an obstacle: the floor
