@@ -779,11 +779,12 @@ void enterStandbyLightSleep() {
   uart2Disable();           // High-Z GPIO16/17 so zero back-power into halted Pi
   Serial.flush();
 
-  // Wake immediately on ANY toggle switch transition from its current level.
+  // Wake immediately on ANY toggle switch flip OR if the Pi powers on / reboots (GPIO24 -> GPIO23 HIGH).
   gpio_wakeup_enable((gpio_num_t)PIN_SW_MODE_A,
                      digitalRead(PIN_SW_MODE_A) == LOW ? GPIO_INTR_HIGH_LEVEL : GPIO_INTR_LOW_LEVEL);
   gpio_wakeup_enable((gpio_num_t)PIN_SW_MODE_B,
                      digitalRead(PIN_SW_MODE_B) == LOW ? GPIO_INTR_HIGH_LEVEL : GPIO_INTR_LOW_LEVEL);
+  gpio_wakeup_enable((gpio_num_t)PIN_PI_ALIVE, GPIO_INTR_HIGH_LEVEL);
   esp_sleep_enable_gpio_wakeup();
   esp_sleep_enable_timer_wakeup(SLEEP_CHECK_US);
 
@@ -791,6 +792,7 @@ void enterStandbyLightSleep() {
 
   gpio_wakeup_disable((gpio_num_t)PIN_SW_MODE_A);
   gpio_wakeup_disable((gpio_num_t)PIN_SW_MODE_B);
+  gpio_wakeup_disable((gpio_num_t)PIN_PI_ALIVE);
 #endif
 }
 
@@ -818,11 +820,12 @@ void servicePowerManager(unsigned long now) {
   switch (pi_state) {
     case PI_OFF: {
       if (pi_alive) {
-        // Pi was already powered on externally (e.g., bench USB-C or kill switch just turned on).
+        // Pi powered on or rebooted externally — enable UART2 immediately.
         uart2Enable();
         pi_state = PI_RUNNING;
         pi_state_since_ms = now;
         pi_alive_seen_high = true;
+        user_halted_mode_b = false;
         break;
       }
 
