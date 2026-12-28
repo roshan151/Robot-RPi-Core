@@ -203,12 +203,13 @@ def _open_uart(port: str, baud: int, timeout: float = 0.05):
 def probe_esp32_mode(
     port: Optional[str] = None,
     baud: Optional[int] = None,
-    timeout_s: float = 2.0,
+    timeout_s: float = 10.0,
     yaml_path: Optional[Path] = None,
 ) -> str:
     """Query ESP32 toggle position at boot before ROS opens the serial port.
 
-    Returns "explore" (Mode A), "command" (Mode B or fallback), or "off" (Center OFF).
+    Returns "explore" (Mode A), "command" (Mode B, or esp32_power_mode off), "off" (Center OFF),
+    or "none" (no answer: the toggle is unknown, so start nothing).
     """
     from robot_core import battery
     from robot_core.drivetrain.serial_protocol import FrameParser, encode_frame, parse_body
@@ -221,8 +222,8 @@ def probe_esp32_mode(
     try:
         ser = _open_uart(p, b)
     except Exception as exc:  # noqa: BLE001
-        log.warning("power: cannot open %s for mode probe (%s); defaulting to command", p, exc)
-        return "command"
+        log.warning("power: cannot open %s for mode probe (%s)", p, exc)
+        return "none"
 
     parser = FrameParser()
     deadline = time.monotonic() + max(0.2, float(timeout_s))
@@ -255,13 +256,13 @@ def probe_esp32_mode(
                     return "off"
                 return "command"
     except Exception as exc:  # noqa: BLE001
-        log.warning("power: mode probe failed (%s); defaulting to command", exc)
+        log.warning("power: mode probe failed (%s)", exc)
     finally:
         try:
             ser.close()
         except Exception:  # noqa: BLE001
             pass
-    return "command"
+    return "none"
 
 
 def send_task_done(
@@ -337,7 +338,11 @@ if __name__ == "__main__":
     cmd = sys.argv[1].strip().lower() if len(sys.argv) > 1 else "mode"
     cfg = _power_config()
     if cmd == "mode":
-        print(probe_esp32_mode())
+        mode = probe_esp32_mode()
+        print(mode, flush=True)
+        if mode == "none":
+            robot_log.setup()
+            log.warning("power: no toggle answer from the ESP32 - robot not started")
     elif cmd == "task-done":
         send_task_done()
         trigger_poweroff("MODE_A_DONE", halt_enabled=bool(cfg.get("esp32_halt_enabled", True)))

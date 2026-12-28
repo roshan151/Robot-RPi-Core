@@ -141,7 +141,7 @@ Hold the ESP32 `BOOT` button if upload stalls at `Connecting....`. Expected stam
 ### 4. Run, Rebuild & Service Commands
 ```bash
 ./start_robot.sh                     # auto (what systemd runs): reads the ESP32 toggle — Mode A = explore, then Pi poweroff;
-                                     #   Mode B = voice + drivetrain; centre OFF = clean poweroff; no answer = Mode B
+                                     #   Mode B = voice + drivetrain; centre OFF = clean poweroff; no answer = retry, start nothing
 ./start_robot.sh command             # force Mode B: voice + drivetrain (manual foreground run)
 ./start_robot.sh explore             # force Mode A mapping + plant photos (no poweroff afterwards)
 sudo systemctl status|restart|stop robot-voice

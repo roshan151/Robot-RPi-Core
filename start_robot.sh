@@ -40,7 +40,7 @@ cd "$REPO"
 
 AUTO_POWEROFF=0
 if [ "$MODE" = "auto" ]; then
-  DETECTED="$(python3 -m robot_core.power mode 2>/dev/null || echo command)"
+  DETECTED="$(python3 -m robot_core.power mode 2>/dev/null || echo none)"
   case "$DETECTED" in
     explore)
       echo "[start_robot] ESP32 toggle = Mode A (scheduled room mapping)"
@@ -52,9 +52,13 @@ if [ "$MODE" = "auto" ]; then
       python3 -m robot_core.power poweroff SWITCH_OFF
       exit 0
       ;;
-    *)
+    command)
       echo "[start_robot] ESP32 toggle = Mode B (always-on voice)"
       MODE=command
+      ;;
+    *)
+      echo "[start_robot] No answer from the ESP32 — starting nothing (systemd retries; force with: $0 command)" >&2
+      exit 1
       ;;
   esac
 fi

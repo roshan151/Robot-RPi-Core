@@ -156,6 +156,7 @@ class SerialDrivetrain:
     def add_halt_listener(self, cb: Callable[[str], None]) -> None:
         """Call `cb(reason)` once if ESP32 requests a graceful shutdown (W,HALT)."""
         self._halt_listeners.append(cb)
+        self._bridge._halt_triggered = False    # one sent before anyone listened: act on the resend (every 2 s)
 
     def power_state(self) -> tuple:
         """Latest ESP32 (mode, vbat_mv, monotonic_t)."""
