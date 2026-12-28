@@ -9755,3 +9755,271 @@
 {"ts":"2026-12-28T18:05:27.005Z","lvl":"info","evt":"log","msg":"Opening serial port /dev/serial0 @ 115200 baud","src":"robot_core.drivetrain.arduino_bridge"}
 {"ts":"2026-12-28T18:05:27.008Z","lvl":"info","evt":"log","msg":"Connecting on direct UART /dev/serial0 (skipping RTS reset)","src":"robot_core.drivetrain.arduino_bridge"}
 {"ts":"2026-12-28T18:05:31.437Z","lvl":"warn","evt":"log","msg":"Ping failed on /dev/serial0 (attempt 3/3): No ACK for Q within 1.4 s","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T18:05:37.131Z","lvl":"info","evt":"log","msg":"Opening serial port /dev/serial0 @ 115200 baud","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T18:05:37.134Z","lvl":"info","evt":"log","msg":"Connecting on direct UART /dev/serial0 (skipping RTS reset)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T18:05:41.565Z","lvl":"warn","evt":"log","msg":"Ping failed on /dev/serial0 (attempt 1/3): No ACK for Q within 1.4 s","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T18:05:42.065Z","lvl":"warn","evt":"log","msg":"Retrying drivetrain connect on /dev/serial0 (attempt 2/3)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T18:05:42.066Z","lvl":"info","evt":"log","msg":"Connecting on direct UART /dev/serial0 (skipping RTS reset)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T18:05:46.501Z","lvl":"warn","evt":"log","msg":"Ping failed on /dev/serial0 (attempt 2/3): No ACK for Q within 1.4 s","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T18:05:47.002Z","lvl":"warn","evt":"log","msg":"Retrying drivetrain connect on /dev/serial0 (attempt 3/3)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T18:05:47.308Z","lvl":"info","evt":"log","msg":"Opening serial port /dev/serial0 @ 115200 baud","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T18:05:47.309Z","lvl":"info","evt":"log","msg":"Connecting on direct UART /dev/serial0 (skipping RTS reset)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T18:05:51.737Z","lvl":"warn","evt":"log","msg":"Ping failed on /dev/serial0 (attempt 3/3): No ACK for Q within 1.4 s","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T18:05:57.437Z","lvl":"info","evt":"log","msg":"Opening serial port /dev/serial0 @ 115200 baud","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T18:05:57.439Z","lvl":"info","evt":"log","msg":"Connecting on direct UART /dev/serial0 (skipping RTS reset)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T18:06:01.865Z","lvl":"warn","evt":"log","msg":"Ping failed on /dev/serial0 (attempt 1/3): No ACK for Q within 1.4 s","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T18:06:02.365Z","lvl":"warn","evt":"log","msg":"Retrying drivetrain connect on /dev/serial0 (attempt 2/3)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T18:06:02.366Z","lvl":"info","evt":"log","msg":"Connecting on direct UART /dev/serial0 (skipping RTS reset)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T18:06:06.797Z","lvl":"warn","evt":"log","msg":"Ping failed on /dev/serial0 (attempt 2/3): No ACK for Q within 1.4 s","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T18:06:07.299Z","lvl":"warn","evt":"log","msg":"Retrying drivetrain connect on /dev/serial0 (attempt 3/3)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T18:06:07.614Z","lvl":"info","evt":"log","msg":"Opening serial port /dev/serial0 @ 115200 baud","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T18:06:07.616Z","lvl":"info","evt":"log","msg":"Connecting on direct UART /dev/serial0 (skipping RTS reset)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T18:06:12.041Z","lvl":"warn","evt":"log","msg":"Ping failed on /dev/serial0 (attempt 3/3): No ACK for Q within 1.4 s","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T18:06:17.756Z","lvl":"info","evt":"log","msg":"Opening serial port /dev/serial0 @ 115200 baud","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T18:06:17.758Z","lvl":"info","evt":"log","msg":"Connecting on direct UART /dev/serial0 (skipping RTS reset)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T18:06:22.185Z","lvl":"warn","evt":"log","msg":"Ping failed on /dev/serial0 (attempt 1/3): No ACK for Q within 1.4 s","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T18:06:22.685Z","lvl":"warn","evt":"log","msg":"Retrying drivetrain connect on /dev/serial0 (attempt 2/3)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T18:06:22.686Z","lvl":"info","evt":"log","msg":"Connecting on direct UART /dev/serial0 (skipping RTS reset)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T18:06:27.113Z","lvl":"warn","evt":"log","msg":"Ping failed on /dev/serial0 (attempt 2/3): No ACK for Q within 1.4 s","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T18:06:27.615Z","lvl":"warn","evt":"log","msg":"Retrying drivetrain connect on /dev/serial0 (attempt 3/3)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T18:06:27.932Z","lvl":"info","evt":"log","msg":"Opening serial port /dev/serial0 @ 115200 baud","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T18:06:27.935Z","lvl":"info","evt":"log","msg":"Connecting on direct UART /dev/serial0 (skipping RTS reset)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T18:06:32.361Z","lvl":"warn","evt":"log","msg":"Ping failed on /dev/serial0 (attempt 3/3): No ACK for Q within 1.4 s","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T18:06:38.036Z","lvl":"info","evt":"log","msg":"Opening serial port /dev/serial0 @ 115200 baud","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T18:06:38.037Z","lvl":"info","evt":"log","msg":"Connecting on direct UART /dev/serial0 (skipping RTS reset)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T18:06:42.461Z","lvl":"warn","evt":"log","msg":"Ping failed on /dev/serial0 (attempt 1/3): No ACK for Q within 1.4 s","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T18:06:42.963Z","lvl":"warn","evt":"log","msg":"Retrying drivetrain connect on /dev/serial0 (attempt 2/3)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T18:06:42.964Z","lvl":"info","evt":"log","msg":"Connecting on direct UART /dev/serial0 (skipping RTS reset)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T18:06:47.389Z","lvl":"warn","evt":"log","msg":"Ping failed on /dev/serial0 (attempt 2/3): No ACK for Q within 1.4 s","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T18:06:47.891Z","lvl":"warn","evt":"log","msg":"Retrying drivetrain connect on /dev/serial0 (attempt 3/3)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T18:06:48.218Z","lvl":"info","evt":"log","msg":"Opening serial port /dev/serial0 @ 115200 baud","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T18:06:48.221Z","lvl":"info","evt":"log","msg":"Connecting on direct UART /dev/serial0 (skipping RTS reset)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T18:06:48.649Z","lvl":"fatal","evt":"fatal","cause":"drivetrain node did not appear","fix":"start robot_bringup first, or check that the Arduino serial port is correct in robot.yaml"}
+{"ts":"2026-12-28T18:06:52.649Z","lvl":"warn","evt":"log","msg":"Ping failed on /dev/serial0 (attempt 3/3): No ACK for Q within 1.4 s","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T18:06:55.565Z","lvl":"info","evt":"session.start","mode":"ros","pid":3065,"log":"logs.json","debug":true}
+{"ts":"2026-12-28T18:06:57.461Z","lvl":"info","evt":"log","msg":"debug mode: uploading sensor data to http://roshans-mac-mini.local:8080/v1/debug/frame, session 20261228-120657","src":"robot_core.debug_upload"}
+{"ts":"2026-12-28T18:06:59.164Z","lvl":"info","evt":"log","msg":"Opening serial port /dev/serial0 @ 115200 baud","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T18:06:59.166Z","lvl":"info","evt":"log","msg":"Connecting on direct UART /dev/serial0 (skipping RTS reset)","src":"robot_core.drivetrain.arduino_bridge"}
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       {"ts":"2026-12-28T18:05:35.445Z","lvl":"info","evt":"session.start","mode":"display"}
+{"ts":"2026-12-28T18:05:37.138Z","lvl":"info","evt":"log","msg":"Opening serial port /dev/serial0 @ 115200 baud","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T18:05:37.140Z","lvl":"info","evt":"log","msg":"Connecting on direct UART /dev/serial0 (skipping RTS reset)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T18:08:15.656Z","lvl":"info","evt":"session.start","mode":"ros","pid":1662,"log":"logs.json","debug":true}
+{"ts":"2026-12-28T18:08:15.711Z","lvl":"info","evt":"log","msg":"debug mode: uploading sensor data to http://roshans-mac-mini.local:8080/v1/debug/frame, session 20261228-120815","src":"robot_core.debug_upload"}
+{"ts":"2026-12-28T18:08:16.168Z","lvl":"warn","evt":"log","msg":"Ping failed on /dev/serial0 (attempt 1/3): No ACK for Q within 1.4 s","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T18:08:16.579Z","lvl":"warn","evt":"log","msg":"power: battery telemetry not reachable (ESP32 H frame / PiSugar), showing --","src":"robot_core.power"}
+{"ts":"2026-12-28T18:08:16.668Z","lvl":"warn","evt":"log","msg":"Retrying drivetrain connect on /dev/serial0 (attempt 2/3)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T18:08:16.669Z","lvl":"info","evt":"log","msg":"Connecting on direct UART /dev/serial0 (skipping RTS reset)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T18:08:20.980Z","lvl":"warn","evt":"voice.diag","err":"no /odom for 5 s: follow has no pose (drivetrain telemetry?)"}
+{"ts":"2026-12-28T18:08:21.100Z","lvl":"warn","evt":"log","msg":"Ping failed on /dev/serial0 (attempt 2/3): No ACK for Q within 1.4 s","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T18:08:21.600Z","lvl":"warn","evt":"log","msg":"Retrying drivetrain connect on /dev/serial0 (attempt 3/3)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T18:08:21.908Z","lvl":"info","evt":"log","msg":"Opening serial port /dev/serial0 @ 115200 baud","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T18:08:21.909Z","lvl":"info","evt":"log","msg":"Connecting on direct UART /dev/serial0 (skipping RTS reset)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T18:08:26.336Z","lvl":"warn","evt":"log","msg":"Ping failed on /dev/serial0 (attempt 3/3): No ACK for Q within 1.4 s","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T18:08:32.034Z","lvl":"info","evt":"log","msg":"Opening serial port /dev/serial0 @ 115200 baud","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T18:08:32.036Z","lvl":"info","evt":"log","msg":"Connecting on direct UART /dev/serial0 (skipping RTS reset)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T18:08:36.460Z","lvl":"warn","evt":"log","msg":"Ping failed on /dev/serial0 (attempt 1/3): No ACK for Q within 1.4 s","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T18:08:36.960Z","lvl":"warn","evt":"log","msg":"Retrying drivetrain connect on /dev/serial0 (attempt 2/3)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T18:08:36.961Z","lvl":"info","evt":"log","msg":"Connecting on direct UART /dev/serial0 (skipping RTS reset)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T18:08:41.392Z","lvl":"warn","evt":"log","msg":"Ping failed on /dev/serial0 (attempt 2/3): No ACK for Q within 1.4 s","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T18:08:41.893Z","lvl":"warn","evt":"log","msg":"Retrying drivetrain connect on /dev/serial0 (attempt 3/3)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T18:08:42.209Z","lvl":"info","evt":"log","msg":"Opening serial port /dev/serial0 @ 115200 baud","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T18:08:42.222Z","lvl":"info","evt":"log","msg":"Connecting on direct UART /dev/serial0 (skipping RTS reset)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T18:08:46.652Z","lvl":"warn","evt":"log","msg":"Ping failed on /dev/serial0 (attempt 3/3): No ACK for Q within 1.4 s","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T18:08:52.431Z","lvl":"info","evt":"log","msg":"Opening serial port /dev/serial0 @ 115200 baud","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T18:08:52.434Z","lvl":"info","evt":"log","msg":"Connecting on direct UART /dev/serial0 (skipping RTS reset)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T18:08:56.860Z","lvl":"warn","evt":"log","msg":"Ping failed on /dev/serial0 (attempt 1/3): No ACK for Q within 1.4 s","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T18:08:57.360Z","lvl":"warn","evt":"log","msg":"Retrying drivetrain connect on /dev/serial0 (attempt 2/3)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T18:08:57.361Z","lvl":"info","evt":"log","msg":"Connecting on direct UART /dev/serial0 (skipping RTS reset)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T18:09:01.788Z","lvl":"warn","evt":"log","msg":"Ping failed on /dev/serial0 (attempt 2/3): No ACK for Q within 1.4 s","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T18:09:02.288Z","lvl":"warn","evt":"log","msg":"Retrying drivetrain connect on /dev/serial0 (attempt 3/3)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T18:09:02.610Z","lvl":"info","evt":"log","msg":"Opening serial port /dev/serial0 @ 115200 baud","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T18:09:02.611Z","lvl":"info","evt":"log","msg":"Connecting on direct UART /dev/serial0 (skipping RTS reset)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T18:09:07.036Z","lvl":"warn","evt":"log","msg":"Ping failed on /dev/serial0 (attempt 3/3): No ACK for Q within 1.4 s","src":"robot_core.drivetrain.arduino_bridge"}
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     {"ts":"2026-12-28T19:02:00.198Z","lvl":"info","evt":"session.start","mode":"display"}
+{"ts":"2026-12-28T19:02:00.969Z","lvl":"info","evt":"session.start","mode":"ros","pid":1653,"log":"logs.json","debug":true}
+{"ts":"2026-12-28T19:02:01.642Z","lvl":"info","evt":"log","msg":"Opening serial port /dev/serial0 @ 115200 baud","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T19:02:01.644Z","lvl":"info","evt":"log","msg":"Connecting on direct UART /dev/serial0 (skipping RTS reset)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T19:21:15.770Z","lvl":"info","evt":"log","msg":"debug mode: uploading sensor data to http://roshans-mac-mini.local:8080/v1/debug/frame, session 20261228-132115","src":"robot_core.debug_upload"}
+{"ts":"2026-12-28T19:21:16.054Z","lvl":"warn","evt":"log","msg":"power: battery telemetry not reachable (ESP32 H frame / PiSugar), showing --","src":"robot_core.power"}
+{"ts":"2026-12-28T19:21:16.255Z","lvl":"warn","evt":"log","msg":"Ping failed on /dev/serial0 (attempt 1/3): No ACK for Q within 1.4 s","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T19:21:16.756Z","lvl":"warn","evt":"log","msg":"Retrying drivetrain connect on /dev/serial0 (attempt 2/3)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T19:21:16.756Z","lvl":"info","evt":"log","msg":"Connecting on direct UART /dev/serial0 (skipping RTS reset)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T19:21:20.978Z","lvl":"warn","evt":"voice.diag","err":"no /odom for 5 s: follow has no pose (drivetrain telemetry?)"}
+{"ts":"2026-12-28T19:21:21.187Z","lvl":"warn","evt":"log","msg":"Ping failed on /dev/serial0 (attempt 2/3): No ACK for Q within 1.4 s","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T19:21:21.687Z","lvl":"warn","evt":"log","msg":"Retrying drivetrain connect on /dev/serial0 (attempt 3/3)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T19:21:21.993Z","lvl":"info","evt":"log","msg":"Opening serial port /dev/serial0 @ 115200 baud","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T19:21:21.994Z","lvl":"info","evt":"log","msg":"Connecting on direct UART /dev/serial0 (skipping RTS reset)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T19:21:26.419Z","lvl":"warn","evt":"log","msg":"Ping failed on /dev/serial0 (attempt 3/3): No ACK for Q within 1.4 s","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T19:21:32.065Z","lvl":"info","evt":"log","msg":"Opening serial port /dev/serial0 @ 115200 baud","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T19:21:32.067Z","lvl":"info","evt":"log","msg":"Connecting on direct UART /dev/serial0 (skipping RTS reset)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T19:21:36.495Z","lvl":"warn","evt":"log","msg":"Ping failed on /dev/serial0 (attempt 1/3): No ACK for Q within 1.4 s","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T19:21:36.997Z","lvl":"warn","evt":"log","msg":"Retrying drivetrain connect on /dev/serial0 (attempt 2/3)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T19:21:36.998Z","lvl":"info","evt":"log","msg":"Connecting on direct UART /dev/serial0 (skipping RTS reset)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T19:21:41.427Z","lvl":"warn","evt":"log","msg":"Ping failed on /dev/serial0 (attempt 2/3): No ACK for Q within 1.4 s","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T19:21:41.929Z","lvl":"warn","evt":"log","msg":"Retrying drivetrain connect on /dev/serial0 (attempt 3/3)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T19:21:42.243Z","lvl":"info","evt":"log","msg":"Opening serial port /dev/serial0 @ 115200 baud","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T19:21:42.245Z","lvl":"info","evt":"log","msg":"Connecting on direct UART /dev/serial0 (skipping RTS reset)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T19:21:46.683Z","lvl":"warn","evt":"log","msg":"Ping failed on /dev/serial0 (attempt 3/3): No ACK for Q within 1.4 s","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T19:21:52.396Z","lvl":"info","evt":"log","msg":"Opening serial port /dev/serial0 @ 115200 baud","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T19:21:52.398Z","lvl":"info","evt":"log","msg":"Connecting on direct UART /dev/serial0 (skipping RTS reset)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T19:21:56.823Z","lvl":"warn","evt":"log","msg":"Ping failed on /dev/serial0 (attempt 1/3): No ACK for Q within 1.4 s","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T19:21:57.325Z","lvl":"warn","evt":"log","msg":"Retrying drivetrain connect on /dev/serial0 (attempt 2/3)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T19:21:57.326Z","lvl":"info","evt":"log","msg":"Connecting on direct UART /dev/serial0 (skipping RTS reset)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T19:22:01.759Z","lvl":"warn","evt":"log","msg":"Ping failed on /dev/serial0 (attempt 2/3): No ACK for Q within 1.4 s","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T19:22:02.260Z","lvl":"warn","evt":"log","msg":"Retrying drivetrain connect on /dev/serial0 (attempt 3/3)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T19:22:02.579Z","lvl":"info","evt":"log","msg":"Opening serial port /dev/serial0 @ 115200 baud","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T19:22:02.581Z","lvl":"info","evt":"log","msg":"Connecting on direct UART /dev/serial0 (skipping RTS reset)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T19:22:07.011Z","lvl":"warn","evt":"log","msg":"Ping failed on /dev/serial0 (attempt 3/3): No ACK for Q within 1.4 s","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T19:22:12.739Z","lvl":"info","evt":"log","msg":"Opening serial port /dev/serial0 @ 115200 baud","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T19:22:12.741Z","lvl":"info","evt":"log","msg":"Connecting on direct UART /dev/serial0 (skipping RTS reset)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T19:22:17.167Z","lvl":"warn","evt":"log","msg":"Ping failed on /dev/serial0 (attempt 1/3): No ACK for Q within 1.4 s","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T19:22:17.668Z","lvl":"warn","evt":"log","msg":"Retrying drivetrain connect on /dev/serial0 (attempt 2/3)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T19:22:17.668Z","lvl":"info","evt":"log","msg":"Connecting on direct UART /dev/serial0 (skipping RTS reset)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T19:22:22.095Z","lvl":"warn","evt":"log","msg":"Ping failed on /dev/serial0 (attempt 2/3): No ACK for Q within 1.4 s","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T19:22:22.597Z","lvl":"warn","evt":"log","msg":"Retrying drivetrain connect on /dev/serial0 (attempt 3/3)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T19:22:22.915Z","lvl":"info","evt":"log","msg":"Opening serial port /dev/serial0 @ 115200 baud","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T19:22:22.918Z","lvl":"info","evt":"log","msg":"Connecting on direct UART /dev/serial0 (skipping RTS reset)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T19:22:27.343Z","lvl":"warn","evt":"log","msg":"Ping failed on /dev/serial0 (attempt 3/3): No ACK for Q within 1.4 s","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T19:27:18.451Z","lvl":"info","evt":"session.start","mode":"display"}
+{"ts":"2026-12-28T19:27:19.775Z","lvl":"info","evt":"log","msg":"Opening serial port /dev/serial0 @ 115200 baud","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T19:27:19.777Z","lvl":"info","evt":"log","msg":"Connecting on direct UART /dev/serial0 (skipping RTS reset)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T19:27:19.878Z","lvl":"info","evt":"log","msg":"Connected on /dev/serial0: velocity mode confirmed via T,0,0 probe (boot frame missed)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T19:27:19.881Z","lvl":"info","evt":"log","msg":"motion executor started","src":"robot_core.motion_executor"}
+{"ts":"2026-12-28T19:27:20.021Z","lvl":"info","evt":"session.start","mode":"explore","pid":1655}
+{"ts":"2026-12-28T19:27:20.292Z","lvl":"warn","evt":"log","msg":"gimbal: pan limited to -90..+80 deg (wanted -90..+90) by the 500-2500 us pulse window around its 1608 us centre; re-fit the horn nearer the middle of its travel, or widen servo_min_us / servo_max_us if the servo really goes further","src":"robot_core.sensors.gimbal"}
+{"ts":"2026-12-28T19:27:20.295Z","lvl":"warn","evt":"log","msg":"gimbal: servo supply OFF - head frozen, moves refused","src":"robot_core.sensors.gimbal"}
+{"ts":"2026-12-28T19:27:21.642Z","lvl":"warn","evt":"log","msg":"ESP32 requested graceful shutdown (SWITCH_OFF)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T19:27:22.209Z","lvl":"warn","evt":"log","msg":"power: battery telemetry not reachable (ESP32 H frame / PiSugar), showing --","src":"robot_core.power"}
+{"ts":"2026-12-28T19:27:23.658Z","lvl":"warn","evt":"log","msg":"ESP32 requested graceful shutdown (SWITCH_OFF)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T19:27:25.017Z","lvl":"warn","evt":"log","msg":"imu: gyro not zeroed yet (was the robot moving?); it zeroes itself the next time it stands still","src":"robot_drivetrain"}
+{"ts":"2026-12-28T19:27:25.293Z","lvl":"info","evt":"log","msg":"drivetrain ready on /dev/serial0 (limit 5.0 m, velocity on)","src":"robot_drivetrain"}
+{"ts":"2026-12-28T19:27:25.560Z","lvl":"info","evt":"log","msg":"debug mode: uploading sensor data to http://roshans-mac-mini.local:8080/v1/debug/frame, session 20261228-132725","src":"robot_core.debug_upload"}
+{"ts":"2026-12-28T19:27:25.649Z","lvl":"warn","evt":"log","msg":"ESP32 requested graceful shutdown (SWITCH_OFF)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T19:27:41.026Z","lvl":"error","evt":"log","msg":"explore: vision service unreachable at http://roshans-mac-mini.local:8080: GET /healthz: HTTPConnectionPool(host='roshans-mac-mini.local', port=8080): Max retries exceeded with url: /healthz (Caused by NameResolutionError(\"<urllib3.connection.HTTPConnection object at 0x7f57c7d590>: Failed to resolve...","src":"robot_explore"}
+{"ts":"2026-12-28T19:27:41.027Z","lvl":"warn","evt":"log","msg":"debug mode: upload failed (ConnectionError: HTTPConnectionPool(host='roshans-mac-mini.local', port=8080): Max retries exceeded with url: /v1/debug/frame (Caused by ); retrying every 5 s","src":"robot_core.debug_upload"}
+{"ts":"2026-12-28T19:27:41.052Z","lvl":"info","evt":"log","msg":"imu: auto-tared level at pitch=-1.04 deg, roll=-1.85 deg","src":"robot_core.sensors.imu"}
+{"ts":"2026-12-28T19:27:41.174Z","lvl":"warn","evt":"log","msg":"gimbal: head servos have no power - switch the servo supply on - move ignored","src":"robot_core.sensors.gimbal"}
+{"ts":"2026-12-28T19:28:14.113Z","lvl":"info","evt":"session.start","mode":"display"}
+{"ts":"2026-12-28T19:28:14.987Z","lvl":"info","evt":"session.start","mode":"ros","pid":1678,"log":"logs.json","debug":true}
+{"ts":"2026-12-28T19:38:19.345Z","lvl":"info","evt":"log","msg":"Opening serial port /dev/serial0 @ 115200 baud","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T19:38:19.347Z","lvl":"info","evt":"log","msg":"Connecting on direct UART /dev/serial0 (skipping RTS reset)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T19:38:23.305Z","lvl":"warn","evt":"log","msg":"power: battery telemetry not reachable (ESP32 H frame / PiSugar), showing --","src":"robot_core.power"}
+{"ts":"2026-12-28T19:38:23.315Z","lvl":"info","evt":"log","msg":"debug mode: uploading sensor data to http://roshans-mac-mini.local:8080/v1/debug/frame, session 20261228-133823","src":"robot_core.debug_upload"}
+{"ts":"2026-12-28T19:38:23.779Z","lvl":"warn","evt":"log","msg":"Ping failed on /dev/serial0 (attempt 1/3): No ACK for Q within 1.4 s","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T19:38:24.279Z","lvl":"warn","evt":"log","msg":"Retrying drivetrain connect on /dev/serial0 (attempt 2/3)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T19:38:24.280Z","lvl":"info","evt":"log","msg":"Connecting on direct UART /dev/serial0 (skipping RTS reset)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T19:38:28.520Z","lvl":"warn","evt":"voice.diag","err":"no /odom for 5 s: follow has no pose (drivetrain telemetry?)"}
+{"ts":"2026-12-28T19:38:28.711Z","lvl":"warn","evt":"log","msg":"Ping failed on /dev/serial0 (attempt 2/3): No ACK for Q within 1.4 s","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T19:38:29.211Z","lvl":"warn","evt":"log","msg":"Retrying drivetrain connect on /dev/serial0 (attempt 3/3)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T19:38:29.519Z","lvl":"info","evt":"log","msg":"Opening serial port /dev/serial0 @ 115200 baud","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T19:38:29.521Z","lvl":"info","evt":"log","msg":"Connecting on direct UART /dev/serial0 (skipping RTS reset)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T19:38:33.178Z","lvl":"warn","evt":"log","msg":"ESP32 requested graceful shutdown (SWITCH_OFF)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T19:38:33.946Z","lvl":"warn","evt":"log","msg":"Ping failed on /dev/serial0 (attempt 3/3): No ACK for Q within 1.4 s","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T19:38:39.604Z","lvl":"info","evt":"log","msg":"Opening serial port /dev/serial0 @ 115200 baud","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T19:38:39.606Z","lvl":"info","evt":"log","msg":"Connecting on direct UART /dev/serial0 (skipping RTS reset)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T19:38:39.706Z","lvl":"info","evt":"log","msg":"Connected on /dev/serial0: velocity mode confirmed via T,0,0 probe (boot frame missed)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T19:38:39.708Z","lvl":"info","evt":"log","msg":"motion executor started","src":"robot_core.motion_executor"}
+{"ts":"2026-12-28T19:38:41.003Z","lvl":"info","evt":"log","msg":"imu: auto-tared level at pitch=-1.12 deg, roll=-1.90 deg","src":"robot_core.sensors.imu"}
+{"ts":"2026-12-28T19:38:41.117Z","lvl":"info","evt":"log","msg":"drivetrain ready on /dev/serial0 (limit 5.0 m, velocity on)","src":"robot_drivetrain"}
+{"ts":"2026-12-28T19:38:41.168Z","lvl":"warn","evt":"log","msg":"ESP32 requested graceful shutdown (SWITCH_OFF)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T19:38:41.169Z","lvl":"warn","evt":"log","msg":"ESP32 requested shutdown: SWITCH_OFF","src":"robot_drivetrain"}
+{"ts":"2026-12-28T19:38:41.176Z","lvl":"warn","evt":"log","msg":"emergency_stop: out-of-band S sent (seq 240)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T19:38:41.177Z","lvl":"warn","evt":"estop","reason":"stop","dropped":[],"interrupted":null}
+{"ts":"2026-12-28T19:38:41.184Z","lvl":"warn","evt":"log","msg":"emergency_stop: out-of-band S sent (seq 241)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T19:38:41.186Z","lvl":"warn","evt":"power.esp32_halt","reason":"SWITCH_OFF","halt_enabled":true,"_unregistered":true}
+{"ts":"2026-12-28T19:38:41.797Z","lvl":"warn","evt":"log","msg":"emergency_stop: out-of-band S sent (seq 242)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T19:38:43.667Z","lvl":"warn","evt":"log","msg":"ESP32 requested graceful shutdown (SWITCH_OFF)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T19:38:43.668Z","lvl":"warn","evt":"estop","reason":"shutdown","dropped":[],"interrupted":null}
+{"ts":"2026-12-28T19:38:43.673Z","lvl":"info","evt":"log","msg":"motion executor stopped","src":"robot_core.motion_executor"}
+{"ts":"2026-12-28T19:38:45.044Z","lvl":"info","evt":"audio.route","mode":"room","source":"alsa_input.usb-Innomaker_Innomaker-U20CAM-1080p-WDR_SN0001-02.analog-stereo"}
+{"ts":"2026-12-28T19:38:47.572Z","lvl":"info","evt":"voice.connect","backend":"gemini-live","model":"gemini-3.8-live","role":"main","modality":"AUDIO","resumed":false}
+{"ts":"2026-12-28T19:38:47.572Z","lvl":"info","evt":"voice.connected","text":"Robot online. Voice session connected."}
+{"ts":"2026-12-28T19:39:26.750Z","lvl":"info","evt":"session.start","mode":"display"}
+{"ts":"2026-12-28T19:39:27.918Z","lvl":"info","evt":"log","msg":"Opening serial port /dev/serial0 @ 115200 baud","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T19:39:27.920Z","lvl":"info","evt":"log","msg":"Connecting on direct UART /dev/serial0 (skipping RTS reset)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T19:39:28.021Z","lvl":"info","evt":"log","msg":"Connected on /dev/serial0: velocity mode confirmed via T,0,0 probe (boot frame missed)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T19:39:28.023Z","lvl":"info","evt":"log","msg":"motion executor started","src":"robot_core.motion_executor"}
+{"ts":"2026-12-28T19:39:28.108Z","lvl":"info","evt":"session.start","mode":"explore","pid":1680}
+{"ts":"2026-12-28T19:39:28.340Z","lvl":"warn","evt":"log","msg":"gimbal: pan limited to -90..+80 deg (wanted -90..+90) by the 500-2500 us pulse window around its 1608 us centre; re-fit the horn nearer the middle of its travel, or widen servo_min_us / servo_max_us if the servo really goes further","src":"robot_core.sensors.gimbal"}
+{"ts":"2026-12-28T19:39:28.343Z","lvl":"warn","evt":"log","msg":"gimbal: servo supply OFF - head frozen, moves refused","src":"robot_core.sensors.gimbal"}
+{"ts":"2026-12-28T19:39:32.540Z","lvl":"warn","evt":"log","msg":"power: battery telemetry not reachable (ESP32 H frame / PiSugar), showing --","src":"robot_core.power"}
+{"ts":"2026-12-28T19:39:49.696Z","lvl":"info","evt":"log","msg":"imu: auto-tared level at pitch=-1.05 deg, roll=-1.87 deg","src":"robot_core.sensors.imu"}
+{"ts":"2026-12-28T19:41:55.252Z","lvl":"info","evt":"session.start","mode":"display"}
+{"ts":"2026-12-28T19:41:57.154Z","lvl":"info","evt":"log","msg":"Opening serial port /dev/serial0 @ 115200 baud","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T19:41:57.157Z","lvl":"info","evt":"log","msg":"Connecting on direct UART /dev/serial0 (skipping RTS reset)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T19:41:57.258Z","lvl":"info","evt":"log","msg":"Connected on /dev/serial0: velocity mode confirmed via T,0,0 probe (boot frame missed)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T19:41:57.258Z","lvl":"info","evt":"session.start","mode":"explore","pid":1675}
+{"ts":"2026-12-28T19:41:57.259Z","lvl":"info","evt":"log","msg":"motion executor started","src":"robot_core.motion_executor"}
+{"ts":"2026-12-28T19:41:57.494Z","lvl":"warn","evt":"log","msg":"gimbal: pan limited to -90..+80 deg (wanted -90..+90) by the 500-2500 us pulse window around its 1608 us centre; re-fit the horn nearer the middle of its travel, or widen servo_min_us / servo_max_us if the servo really goes further","src":"robot_core.sensors.gimbal"}
+{"ts":"2026-12-28T19:41:57.497Z","lvl":"warn","evt":"log","msg":"gimbal: servo supply OFF - head frozen, moves refused","src":"robot_core.sensors.gimbal"}
+{"ts":"2026-12-28T19:41:59.769Z","lvl":"info","evt":"log","msg":"imu: auto-tared level at pitch=-1.25 deg, roll=-1.58 deg","src":"robot_core.sensors.imu"}
+{"ts":"2026-12-28T19:42:00.007Z","lvl":"info","evt":"log","msg":"drivetrain ready on /dev/serial0 (limit 5.0 m, velocity on)","src":"robot_drivetrain"}
+{"ts":"2026-12-28T19:43:47.051Z","lvl":"warn","evt":"log","msg":"power: battery telemetry not reachable (ESP32 H frame / PiSugar), showing --","src":"robot_core.power"}
+{"ts":"2026-12-28T19:43:48.529Z","lvl":"info","evt":"log","msg":"debug mode: uploading sensor data to http://roshans-mac-mini.local:8080/v1/debug/frame, session 20261228-134348","src":"robot_core.debug_upload"}
+{"ts":"2026-12-28T19:43:53.616Z","lvl":"warn","evt":"log","msg":"debug mode: upload failed (ConnectionError: HTTPConnectionPool(host='roshans-mac-mini.local', port=8080): Max retries exceeded with url: /v1/debug/frame (Caused by ); retrying every 5 s","src":"robot_core.debug_upload"}
+{"ts":"2026-12-28T19:43:53.776Z","lvl":"error","evt":"log","msg":"explore: vision service unreachable at http://roshans-mac-mini.local:8080: GET /healthz: HTTPConnectionPool(host='roshans-mac-mini.local', port=8080): Max retries exceeded with url: /healthz (Caused by NameResolutionError(\"<urllib3.connection.HTTPConnection object at 0x7f3b71d810>: Failed to resolve...","src":"robot_explore"}
+{"ts":"2026-12-28T19:43:53.911Z","lvl":"warn","evt":"log","msg":"gimbal: head servos have no power - switch the servo supply on - move ignored","src":"robot_core.sensors.gimbal"}
+{"ts":"2026-12-28T19:43:55.163Z","lvl":"warn","evt":"log","msg":"emergency_stop: out-of-band S sent (seq 240)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T19:43:55.165Z","lvl":"warn","evt":"estop","reason":"shutdown","dropped":[],"interrupted":null}
+{"ts":"2026-12-28T19:43:55.165Z","lvl":"info","evt":"log","msg":"motion executor stopped","src":"robot_core.motion_executor"}
+{"ts":"2026-12-28T19:44:30.298Z","lvl":"info","evt":"session.start","mode":"display"}
+{"ts":"2026-12-28T19:44:31.016Z","lvl":"info","evt":"session.start","mode":"ros","pid":1671,"log":"logs.json","debug":true}
+{"ts":"2026-12-28T19:44:31.716Z","lvl":"info","evt":"log","msg":"Opening serial port /dev/serial0 @ 115200 baud","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T19:44:31.718Z","lvl":"info","evt":"log","msg":"Connecting on direct UART /dev/serial0 (skipping RTS reset)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T19:45:01.559Z","lvl":"info","evt":"log","msg":"debug mode: uploading sensor data to http://roshans-mac-mini.local:8080/v1/debug/frame, session 20261228-134501","src":"robot_core.debug_upload"}
+{"ts":"2026-12-28T19:45:01.984Z","lvl":"warn","evt":"log","msg":"Ping failed on /dev/serial0 (attempt 1/3): No ACK for Q within 1.4 s","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T19:45:02.168Z","lvl":"warn","evt":"log","msg":"power: battery telemetry not reachable (ESP32 H frame / PiSugar), showing --","src":"robot_core.power"}
+{"ts":"2026-12-28T19:45:02.485Z","lvl":"warn","evt":"log","msg":"Retrying drivetrain connect on /dev/serial0 (attempt 2/3)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T19:45:02.485Z","lvl":"info","evt":"log","msg":"Connecting on direct UART /dev/serial0 (skipping RTS reset)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T19:45:06.763Z","lvl":"warn","evt":"voice.diag","err":"no /odom for 5 s: follow has no pose (drivetrain telemetry?)"}
+{"ts":"2026-12-28T19:45:06.912Z","lvl":"warn","evt":"log","msg":"Ping failed on /dev/serial0 (attempt 2/3): No ACK for Q within 1.4 s","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T19:45:07.413Z","lvl":"warn","evt":"log","msg":"Retrying drivetrain connect on /dev/serial0 (attempt 3/3)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T19:45:07.726Z","lvl":"info","evt":"log","msg":"Opening serial port /dev/serial0 @ 115200 baud","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T19:45:07.727Z","lvl":"info","evt":"log","msg":"Connecting on direct UART /dev/serial0 (skipping RTS reset)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T19:45:12.156Z","lvl":"warn","evt":"log","msg":"Ping failed on /dev/serial0 (attempt 3/3): No ACK for Q within 1.4 s","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T19:45:19.069Z","lvl":"info","evt":"log","msg":"Opening serial port /dev/serial0 @ 115200 baud","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T19:45:19.071Z","lvl":"info","evt":"log","msg":"Connecting on direct UART /dev/serial0 (skipping RTS reset)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T19:45:19.171Z","lvl":"info","evt":"log","msg":"Connected on /dev/serial0: velocity mode confirmed via T,0,0 probe (boot frame missed)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T19:45:19.173Z","lvl":"info","evt":"log","msg":"motion executor started","src":"robot_core.motion_executor"}
+{"ts":"2026-12-28T19:45:20.468Z","lvl":"info","evt":"log","msg":"imu: auto-tared level at pitch=-1.28 deg, roll=-1.60 deg","src":"robot_core.sensors.imu"}
+{"ts":"2026-12-28T19:45:20.584Z","lvl":"info","evt":"log","msg":"drivetrain ready on /dev/serial0 (limit 5.0 m, velocity on)","src":"robot_drivetrain"}
+{"ts":"2026-12-28T19:45:20.738Z","lvl":"warn","evt":"log","msg":"ESP32 requested graceful shutdown (SWITCH_OFF)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T19:45:20.740Z","lvl":"warn","evt":"log","msg":"ESP32 requested shutdown: SWITCH_OFF","src":"robot_drivetrain"}
+{"ts":"2026-12-28T19:45:20.750Z","lvl":"warn","evt":"log","msg":"emergency_stop: out-of-band S sent (seq 240)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T19:45:20.751Z","lvl":"warn","evt":"estop","reason":"stop","dropped":[],"interrupted":null}
+{"ts":"2026-12-28T19:45:20.762Z","lvl":"warn","evt":"log","msg":"emergency_stop: out-of-band S sent (seq 241)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T19:45:20.763Z","lvl":"warn","evt":"power.esp32_halt","reason":"SWITCH_OFF","halt_enabled":true,"_unregistered":true}
+{"ts":"2026-12-28T19:45:20.804Z","lvl":"warn","evt":"log","msg":"emergency_stop: out-of-band S sent (seq 242)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T19:45:20.805Z","lvl":"warn","evt":"estop","reason":"estop service","dropped":[],"interrupted":null}
+{"ts":"2026-12-28T19:45:20.856Z","lvl":"info","evt":"audio.route","mode":"room","source":"alsa_input.usb-Innomaker_Innomaker-U20CAM-1080p-WDR_SN0001-02.analog-stereo"}
+{"ts":"2026-12-28T19:45:22.350Z","lvl":"warn","evt":"log","msg":"emergency_stop: out-of-band S sent (seq 243)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T19:45:22.450Z","lvl":"warn","evt":"estop","reason":"shutdown","dropped":[],"interrupted":null}
+{"ts":"2026-12-28T19:45:22.456Z","lvl":"info","evt":"log","msg":"motion executor stopped","src":"robot_core.motion_executor"}
+{"ts":"2026-12-28T19:45:22.692Z","lvl":"warn","evt":"log","msg":"ESP32 requested graceful shutdown (SWITCH_OFF)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T19:45:25.109Z","lvl":"info","evt":"voice.connect","backend":"gemini-live","model":"gemini-3.8-live","role":"main","modality":"AUDIO","resumed":false}
+{"ts":"2026-12-28T19:45:25.110Z","lvl":"info","evt":"voice.connected","text":"Robot online. Voice session connected."}
+{"ts":"2026-12-28T19:46:03.196Z","lvl":"info","evt":"session.start","mode":"display"}
+{"ts":"2026-12-28T19:46:03.888Z","lvl":"info","evt":"session.start","mode":"ros","pid":1672,"log":"logs.json","debug":true}
+{"ts":"2026-12-28T19:46:04.611Z","lvl":"info","evt":"log","msg":"Opening serial port /dev/serial0 @ 115200 baud","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T19:46:04.613Z","lvl":"info","evt":"log","msg":"Connecting on direct UART /dev/serial0 (skipping RTS reset)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T19:46:34.327Z","lvl":"warn","evt":"log","msg":"power: battery telemetry not reachable (ESP32 H frame / PiSugar), showing --","src":"robot_core.power"}
+{"ts":"2026-12-28T19:46:34.719Z","lvl":"info","evt":"log","msg":"debug mode: uploading sensor data to http://roshans-mac-mini.local:8080/v1/debug/frame, session 20261228-134634","src":"robot_core.debug_upload"}
+{"ts":"2026-12-28T19:46:35.159Z","lvl":"warn","evt":"log","msg":"Ping failed on /dev/serial0 (attempt 1/3): No ACK for Q within 1.4 s","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T19:46:35.659Z","lvl":"warn","evt":"log","msg":"Retrying drivetrain connect on /dev/serial0 (attempt 2/3)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T19:46:35.660Z","lvl":"info","evt":"log","msg":"Connecting on direct UART /dev/serial0 (skipping RTS reset)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T19:46:39.935Z","lvl":"warn","evt":"voice.diag","err":"no /odom for 5 s: follow has no pose (drivetrain telemetry?)"}
+{"ts":"2026-12-28T19:46:40.087Z","lvl":"warn","evt":"log","msg":"Ping failed on /dev/serial0 (attempt 2/3): No ACK for Q within 1.4 s","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T19:46:40.587Z","lvl":"warn","evt":"log","msg":"Retrying drivetrain connect on /dev/serial0 (attempt 3/3)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T19:46:40.905Z","lvl":"info","evt":"log","msg":"Opening serial port /dev/serial0 @ 115200 baud","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T19:46:40.906Z","lvl":"info","evt":"log","msg":"Connecting on direct UART /dev/serial0 (skipping RTS reset)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T19:46:45.339Z","lvl":"warn","evt":"log","msg":"Ping failed on /dev/serial0 (attempt 3/3): No ACK for Q within 1.4 s","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T19:46:51.937Z","lvl":"info","evt":"log","msg":"Opening serial port /dev/serial0 @ 115200 baud","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T19:46:51.939Z","lvl":"info","evt":"log","msg":"Connecting on direct UART /dev/serial0 (skipping RTS reset)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T19:46:56.363Z","lvl":"warn","evt":"log","msg":"Ping failed on /dev/serial0 (attempt 1/3): No ACK for Q within 1.4 s","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T19:46:56.863Z","lvl":"warn","evt":"log","msg":"Retrying drivetrain connect on /dev/serial0 (attempt 2/3)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T19:46:56.864Z","lvl":"info","evt":"log","msg":"Connecting on direct UART /dev/serial0 (skipping RTS reset)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T19:47:01.299Z","lvl":"warn","evt":"log","msg":"Ping failed on /dev/serial0 (attempt 2/3): No ACK for Q within 1.4 s","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T19:47:01.800Z","lvl":"warn","evt":"log","msg":"Retrying drivetrain connect on /dev/serial0 (attempt 3/3)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T19:47:02.116Z","lvl":"info","evt":"log","msg":"Opening serial port /dev/serial0 @ 115200 baud","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T19:47:02.119Z","lvl":"info","evt":"log","msg":"Connecting on direct UART /dev/serial0 (skipping RTS reset)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-28T19:47:06.547Z","lvl":"warn","evt":"log","msg":"Ping failed on /dev/serial0 (attempt 3/3): No ACK for Q within 1.4 s","src":"robot_core.drivetrain.arduino_bridge"}
