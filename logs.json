@@ -10699,3 +10699,152 @@
 {"ts":"2026-12-29T18:03:29.999Z","lvl":"info","evt":"audio.route","mode":"room","source":"alsa_input.usb-Innomaker_Innomaker-U20CAM-1080p-WDR_SN0001-02.analog-stereo"}
 {"ts":"2026-12-29T18:03:32.601Z","lvl":"info","evt":"voice.connect","backend":"gemini-live","model":"gemini-3.8-live","role":"main","modality":"AUDIO","resumed":false}
 {"ts":"2026-12-29T18:03:32.602Z","lvl":"info","evt":"voice.connected","text":"Robot online. Voice session connected."}
+{"ts":"2026-12-29T18:08:18.276Z","lvl":"warn","evt":"audio.error","stage":"mic-queue","err":"uplink behind, dropping audio","dropped":1}
+{"ts":"2026-12-29T18:08:20.728Z","lvl":"error","evt":"voice.drop","err":"LiveAgentError: uplink stuck: send took >5.0s"}
+{"ts":"2026-12-29T18:08:20.731Z","lvl":"info","evt":"voice.error","text":"Voice session failed. live agent error. Check the log.","detail":"live agent error"}
+{"ts":"2026-12-29T18:08:20.745Z","lvl":"warn","evt":"log","msg":"emergency_stop: out-of-band S sent (seq 241)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-29T18:08:20.752Z","lvl":"warn","evt":"estop","reason":"estop service","dropped":[],"interrupted":null}
+{"ts":"2026-12-29T18:08:20.787Z","lvl":"info","evt":"voice.diag","wifi_dbm":-64,"wifi_power_save":"off","gateway_ping":true,"load":["0.31","0.42","0.22"],"throttled":"0x50000"}
+{"ts":"2026-12-29T18:08:22.864Z","lvl":"info","evt":"audio.route","mode":"room","source":"alsa_input.usb-Innomaker_Innomaker-U20CAM-1080p-WDR_SN0001-02.analog-stereo"}
+{"ts":"2026-12-29T18:08:25.017Z","lvl":"error","evt":"voice.drop","err":"APIError: 1008 None. BidiGenerateContent session is already connected to an existing client"}
+{"ts":"2026-12-29T18:08:25.018Z","lvl":"info","evt":"voice.error","text":"Voice session failed. api error. Check the log.","detail":"api error"}
+{"ts":"2026-12-29T18:08:25.020Z","lvl":"warn","evt":"log","msg":"emergency_stop: out-of-band S sent (seq 242)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-29T18:08:25.022Z","lvl":"warn","evt":"estop","reason":"estop service","dropped":[],"interrupted":null}
+{"ts":"2026-12-29T18:08:25.047Z","lvl":"info","evt":"voice.diag","wifi_dbm":-63,"wifi_power_save":"off","gateway_ping":true,"load":["0.37","0.43","0.22"],"throttled":"0x50000"}
+{"ts":"2026-12-29T18:08:29.118Z","lvl":"info","evt":"audio.route","mode":"room","source":"alsa_input.usb-Innomaker_Innomaker-U20CAM-1080p-WDR_SN0001-02.analog-stereo"}
+{"ts":"2026-12-29T18:08:29.506Z","lvl":"info","evt":"voice.connect","backend":"gemini-live","model":"gemini-3.8-live","role":"main","modality":"AUDIO","resumed":false}
+{"ts":"2026-12-29T18:08:29.507Z","lvl":"info","evt":"voice.connected","text":"Robot online. Voice session connected."}
+{"ts":"2026-12-29T18:09:45.337Z","lvl":"warn","evt":"log","msg":"ESP32 requested graceful shutdown (SWITCH_OFF)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-29T18:09:45.341Z","lvl":"warn","evt":"log","msg":"ESP32 requested shutdown: SWITCH_OFF","src":"robot_drivetrain"}
+{"ts":"2026-12-29T18:09:45.356Z","lvl":"warn","evt":"log","msg":"emergency_stop: out-of-band S sent (seq 243)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-29T18:09:45.360Z","lvl":"warn","evt":"estop","reason":"stop","dropped":[],"interrupted":null}
+{"ts":"2026-12-29T18:09:45.374Z","lvl":"warn","evt":"log","msg":"emergency_stop: out-of-band S sent (seq 244)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-29T18:09:45.376Z","lvl":"warn","evt":"power.esp32_halt","reason":"SWITCH_OFF","halt_enabled":true,"_unregistered":true}
+{"ts":"2026-12-29T18:09:45.618Z","lvl":"warn","evt":"log","msg":"emergency_stop: out-of-band S sent (seq 245)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-29T18:09:45.628Z","lvl":"warn","evt":"estop","reason":"shutdown","dropped":[],"interrupted":null}
+{"ts":"2026-12-29T18:09:45.635Z","lvl":"info","evt":"log","msg":"motion executor stopped","src":"robot_core.motion_executor"}
+{"ts":"2026-12-29T18:10:35.049Z","lvl":"info","evt":"session.start","mode":"display"}
+{"ts":"2026-12-29T18:10:35.829Z","lvl":"info","evt":"session.start","mode":"ros","pid":1659,"log":"logs.json","debug":true}
+{"ts":"2026-12-29T18:10:36.617Z","lvl":"info","evt":"log","msg":"Opening serial port /dev/serial0 @ 115200 baud","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-29T18:10:36.623Z","lvl":"info","evt":"log","msg":"Connecting on direct UART /dev/serial0 (skipping RTS reset)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-29T18:10:36.730Z","lvl":"info","evt":"log","msg":"Connected on /dev/serial0: velocity mode confirmed via T,0,0 probe (boot frame missed)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-29T18:10:36.739Z","lvl":"info","evt":"log","msg":"motion executor started","src":"robot_core.motion_executor"}
+{"ts":"2026-12-29T18:10:38.092Z","lvl":"info","evt":"log","msg":"imu: auto-tared level at pitch=-0.78 deg, roll=-1.81 deg","src":"robot_core.sensors.imu"}
+{"ts":"2026-12-29T18:10:38.482Z","lvl":"info","evt":"log","msg":"drivetrain ready on /dev/serial0 (limit 5.0 m, velocity on)","src":"robot_drivetrain"}
+{"ts":"2026-12-29T19:26:23.483Z","lvl":"info","evt":"log","msg":"debug mode: uploading sensor data to http://roshans-mac-mini.local:8080/v1/debug/frame, session 20261229-132623","src":"robot_core.debug_upload"}
+{"ts":"2026-12-29T19:26:23.634Z","lvl":"warn","evt":"log","msg":"emergency_stop: out-of-band S sent (seq 240)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-29T19:26:23.636Z","lvl":"warn","evt":"estop","reason":"estop service","dropped":[],"interrupted":null}
+{"ts":"2026-12-29T19:26:23.696Z","lvl":"info","evt":"audio.route","mode":"room","source":"alsa_input.usb-Innomaker_Innomaker-U20CAM-1080p-WDR_SN0001-02.analog-stereo"}
+{"ts":"2026-12-29T19:26:24.174Z","lvl":"warn","evt":"log","msg":"power: battery telemetry not reachable (ESP32 H frame / PiSugar), showing --","src":"robot_core.power"}
+{"ts":"2026-12-29T19:26:26.210Z","lvl":"info","evt":"voice.connect","backend":"gemini-live","model":"gemini-3.8-live","role":"main","modality":"AUDIO","resumed":false}
+{"ts":"2026-12-29T19:26:26.211Z","lvl":"info","evt":"voice.connected","text":"Robot online. Voice session connected."}
+{"ts":"2026-12-29T19:26:26.540Z","lvl":"warn","evt":"log","msg":"Arduino has dropped 1 corrupted frame(s) \u2014 electrical noise on the serial line (commands unaffected)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-29T19:26:47.895Z","lvl":"warn","evt":"log","msg":"emergency_stop: out-of-band S sent (seq 241)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-29T19:26:47.897Z","lvl":"warn","evt":"estop","reason":"shutdown","dropped":[],"interrupted":null}
+{"ts":"2026-12-29T19:26:47.900Z","lvl":"info","evt":"log","msg":"motion executor stopped","src":"robot_core.motion_executor"}
+{"ts":"2026-12-29T19:43:20.125Z","lvl":"info","evt":"session.start","mode":"display"}
+{"ts":"2026-12-29T19:43:20.845Z","lvl":"info","evt":"session.start","mode":"ros","pid":1656,"log":"logs.json","debug":true}
+{"ts":"2026-12-29T19:43:21.534Z","lvl":"info","evt":"log","msg":"Opening serial port /dev/serial0 @ 115200 baud","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-29T19:43:21.536Z","lvl":"info","evt":"log","msg":"Connecting on direct UART /dev/serial0 (skipping RTS reset)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-29T19:43:21.637Z","lvl":"info","evt":"log","msg":"Connected on /dev/serial0: velocity mode confirmed via T,0,0 probe (boot frame missed)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-29T19:43:21.639Z","lvl":"info","evt":"log","msg":"motion executor started","src":"robot_core.motion_executor"}
+{"ts":"2026-12-29T19:43:22.958Z","lvl":"info","evt":"log","msg":"imu: auto-tared level at pitch=-0.70 deg, roll=-1.76 deg","src":"robot_core.sensors.imu"}
+{"ts":"2026-12-29T19:43:23.245Z","lvl":"info","evt":"log","msg":"drivetrain ready on /dev/serial0 (limit 5.0 m, velocity on)","src":"robot_drivetrain"}
+{"ts":"2026-12-29T19:43:25.246Z","lvl":"warn","evt":"log","msg":"power: battery telemetry not reachable (ESP32 H frame / PiSugar), showing --","src":"robot_core.power"}
+{"ts":"2026-12-29T19:43:25.517Z","lvl":"info","evt":"log","msg":"debug mode: uploading sensor data to http://roshans-mac-mini.local:8080/v1/debug/frame, session 20261229-134325","src":"robot_core.debug_upload"}
+{"ts":"2026-12-29T19:43:25.673Z","lvl":"warn","evt":"log","msg":"emergency_stop: out-of-band S sent (seq 240)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-29T19:43:25.675Z","lvl":"warn","evt":"estop","reason":"estop service","dropped":[],"interrupted":null}
+{"ts":"2026-12-29T19:43:25.739Z","lvl":"info","evt":"audio.route","mode":"room","source":"alsa_input.usb-Innomaker_Innomaker-U20CAM-1080p-WDR_SN0001-02.analog-stereo"}
+{"ts":"2026-12-29T19:43:28.325Z","lvl":"info","evt":"voice.connect","backend":"gemini-live","model":"gemini-3.8-live","role":"main","modality":"AUDIO","resumed":false}
+{"ts":"2026-12-29T19:43:28.326Z","lvl":"info","evt":"voice.connected","text":"Robot online. Voice session connected."}
+{"ts":"2026-12-29T21:00:39.499Z","lvl":"warn","evt":"log","msg":"emergency_stop: out-of-band S sent (seq 241)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-29T21:00:39.510Z","lvl":"warn","evt":"estop","reason":"shutdown","dropped":[],"interrupted":null}
+{"ts":"2026-12-29T21:00:39.511Z","lvl":"info","evt":"log","msg":"motion executor stopped","src":"robot_core.motion_executor"}
+{"ts":"2026-12-29T21:22:04.789Z","lvl":"info","evt":"session.start","mode":"display"}
+{"ts":"2026-12-29T21:22:05.493Z","lvl":"info","evt":"session.start","mode":"ros","pid":1619,"log":"logs.json","debug":true}
+{"ts":"2026-12-29T21:22:06.155Z","lvl":"info","evt":"log","msg":"Opening serial port /dev/serial0 @ 115200 baud","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-29T21:22:06.157Z","lvl":"info","evt":"log","msg":"Connecting on direct UART /dev/serial0 (skipping RTS reset)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-29T21:22:06.258Z","lvl":"info","evt":"log","msg":"Connected on /dev/serial0: velocity mode confirmed via T,0,0 probe (boot frame missed)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-29T21:22:06.260Z","lvl":"info","evt":"log","msg":"motion executor started","src":"robot_core.motion_executor"}
+{"ts":"2026-12-29T21:22:08.773Z","lvl":"info","evt":"log","msg":"imu: auto-tared level at pitch=-0.39 deg, roll=-1.79 deg","src":"robot_core.sensors.imu"}
+{"ts":"2026-12-29T21:22:09.054Z","lvl":"info","evt":"log","msg":"drivetrain ready on /dev/serial0 (limit 5.0 m, velocity on)","src":"robot_drivetrain"}
+{"ts":"2026-12-29T21:22:09.788Z","lvl":"warn","evt":"log","msg":"power: battery telemetry not reachable (ESP32 H frame / PiSugar), showing --","src":"robot_core.power"}
+{"ts":"2026-12-29T21:22:10.187Z","lvl":"info","evt":"log","msg":"debug mode: uploading sensor data to http://roshans-mac-mini.local:8080/v1/debug/frame, session 20261229-152210","src":"robot_core.debug_upload"}
+{"ts":"2026-12-29T21:22:10.333Z","lvl":"warn","evt":"log","msg":"emergency_stop: out-of-band S sent (seq 240)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-29T21:22:10.334Z","lvl":"warn","evt":"estop","reason":"estop service","dropped":[],"interrupted":null}
+{"ts":"2026-12-29T21:22:10.398Z","lvl":"info","evt":"audio.route","mode":"room","source":"alsa_input.usb-Innomaker_Innomaker-U20CAM-1080p-WDR_SN0001-02.analog-stereo"}
+{"ts":"2026-12-29T21:49:23.636Z","lvl":"info","evt":"voice.connect","backend":"gemini-live","model":"gemini-3.8-live","role":"main","modality":"AUDIO","resumed":false}
+{"ts":"2026-12-29T21:49:23.637Z","lvl":"info","evt":"voice.connected","text":"Robot online. Voice session connected."}
+{"ts":"2026-12-29T21:49:26.995Z","lvl":"warn","evt":"audio.error","stage":"receive-loop","err":"event loop did not read the socket","stalled_s":2.87}
+{"ts":"2026-12-29T21:49:30.233Z","lvl":"info","evt":"voice.heard","text":"Raben, look right."}
+{"ts":"2026-12-29T21:49:30.361Z","lvl":"warn","evt":"log","msg":"gimbal: pan limited to -90..+80 deg (wanted -90..+90) by the 500-2500 us pulse window around its 1608 us centre; re-fit the horn nearer the middle of its travel, or widen servo_min_us / servo_max_us if the servo really goes further","src":"robot_core.sensors.gimbal"}
+{"ts":"2026-12-29T21:49:30.365Z","lvl":"info","evt":"voice.tool","name":"look_right","args":{},"ok":true,"pan":-30.0,"clamped":false,"delta":-30.0}
+{"ts":"2026-12-29T21:49:30.365Z","lvl":"info","evt":"log","msg":"tool look_right({}) -> {'ok': True, 'pan': -30.0, 'clamped': False, 'delta': -30.0} in 0.12s","src":"robot_core.live.agent"}
+{"ts":"2026-12-29T21:49:36.901Z","lvl":"info","evt":"voice.heard","text":"Raben Look Up"}
+{"ts":"2026-12-29T21:49:36.904Z","lvl":"info","evt":"voice.tool","name":"look_up","args":{},"ok":true,"tilt":30.0,"clamped":false,"delta":30.0}
+{"ts":"2026-12-29T21:49:36.904Z","lvl":"info","evt":"log","msg":"tool look_up({}) -> {'ok': True, 'tilt': 30.0, 'clamped': False, 'delta': 30.0} in 0.00s","src":"robot_core.live.agent"}
+{"ts":"2026-12-29T21:49:43.523Z","lvl":"info","evt":"voice.heard","text":"\u00bfQu\u00e9?"}
+{"ts":"2026-12-29T21:49:43.535Z","lvl":"info","evt":"voice.say","text":"<no","spoken":false}
+{"ts":"2026-12-29T21:49:43.557Z","lvl":"info","evt":"voice.say","text":"speech>{pause}","spoken":false}
+{"ts":"2026-12-29T21:49:59.887Z","lvl":"warn","evt":"audio.error","stage":"mic-queue","err":"uplink behind, dropping audio","dropped":1}
+{"ts":"2026-12-29T21:50:02.342Z","lvl":"error","evt":"voice.drop","err":"LiveAgentError: uplink stuck: send took >5.0s"}
+{"ts":"2026-12-29T21:50:02.347Z","lvl":"info","evt":"voice.error","text":"Voice session failed. live agent error. Check the log.","detail":"live agent error"}
+{"ts":"2026-12-29T21:50:02.349Z","lvl":"warn","evt":"log","msg":"emergency_stop: out-of-band S sent (seq 241)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-29T21:50:02.365Z","lvl":"warn","evt":"estop","reason":"estop service","dropped":[],"interrupted":null}
+{"ts":"2026-12-29T21:50:02.645Z","lvl":"info","evt":"voice.diag","wifi_dbm":-66,"wifi_power_save":"off","gateway_ping":true,"load":["1.34","0.50","0.18"],"throttled":"0x0"}
+{"ts":"2026-12-29T21:50:04.694Z","lvl":"info","evt":"audio.route","mode":"room","source":"alsa_input.usb-Innomaker_Innomaker-U20CAM-1080p-WDR_SN0001-02.analog-stereo"}
+{"ts":"2026-12-29T21:50:15.446Z","lvl":"error","evt":"voice.drop","err":"APIError: 1008 None. BidiGenerateContent session is already connected to an existing client"}
+{"ts":"2026-12-29T21:50:15.447Z","lvl":"info","evt":"voice.error","text":"Voice session failed. api error. Check the log.","detail":"api error"}
+{"ts":"2026-12-29T21:50:15.459Z","lvl":"warn","evt":"log","msg":"emergency_stop: out-of-band S sent (seq 242)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-29T21:50:15.461Z","lvl":"warn","evt":"estop","reason":"estop service","dropped":[],"interrupted":null}
+{"ts":"2026-12-29T21:50:15.493Z","lvl":"info","evt":"voice.diag","wifi_dbm":-66,"wifi_power_save":"off","gateway_ping":true,"load":["1.34","0.54","0.20"],"throttled":"0x0"}
+{"ts":"2026-12-29T21:50:19.532Z","lvl":"info","evt":"audio.route","mode":"room","source":"alsa_input.usb-Innomaker_Innomaker-U20CAM-1080p-WDR_SN0001-02.analog-stereo"}
+{"ts":"2026-12-29T21:50:19.991Z","lvl":"info","evt":"voice.connect","backend":"gemini-live","model":"gemini-3.8-live","role":"main","modality":"AUDIO","resumed":false}
+{"ts":"2026-12-29T21:50:19.992Z","lvl":"info","evt":"voice.connected","text":"Robot online. Voice session connected."}
+{"ts":"2026-12-29T21:50:29.095Z","lvl":"warn","evt":"audio.error","stage":"uplink-send","err":"websocket send is slower than real time","send_s":3.06,"qdepth":64}
+{"ts":"2026-12-29T21:50:29.876Z","lvl":"warn","evt":"audio.error","stage":"receive-loop","err":"event loop did not read the socket","stalled_s":9.83,"repeats":5}
+{"ts":"2026-12-29T21:50:30.470Z","lvl":"info","evt":"voice.heard","text":"Robin, look left."}
+{"ts":"2026-12-29T21:50:30.642Z","lvl":"info","evt":"voice.tool","name":"look_left","args":{},"ok":true,"pan":0.0,"clamped":false,"delta":30.0}
+{"ts":"2026-12-29T21:50:30.642Z","lvl":"info","evt":"log","msg":"tool look_left({}) -> {'ok': True, 'pan': 0.0, 'clamped': False, 'delta': 30.0} in 0.00s","src":"robot_core.live.agent"}
+{"ts":"2026-12-29T21:50:41.462Z","lvl":"warn","evt":"audio.error","stage":"mic-queue","err":"uplink behind, dropping audio","dropped":12,"repeats":72}
+{"ts":"2026-12-29T21:50:42.328Z","lvl":"info","evt":"voice.heard","text":"Robin looked down."}
+{"ts":"2026-12-29T21:50:42.331Z","lvl":"info","evt":"voice.tool","name":"look_down","args":{},"ok":true,"tilt":0.0,"clamped":false,"delta":-30.0}
+{"ts":"2026-12-29T21:50:42.332Z","lvl":"info","evt":"log","msg":"tool look_down({}) -> {'ok': True, 'tilt': 0.0, 'clamped': False, 'delta': -30.0} in 0.00s","src":"robot_core.live.agent"}
+{"ts":"2026-12-29T21:50:45.620Z","lvl":"info","evt":"voice.heard","text":"Robben look down."}
+{"ts":"2026-12-29T21:50:45.622Z","lvl":"info","evt":"voice.tool","name":"look_down","args":{},"ok":true,"tilt":-30.0,"clamped":false,"delta":-30.0}
+{"ts":"2026-12-29T21:50:45.623Z","lvl":"info","evt":"log","msg":"tool look_down({}) -> {'ok': True, 'tilt': -30.0, 'clamped': False, 'delta': -30.0} in 0.00s","src":"robot_core.live.agent"}
+{"ts":"2026-12-29T21:50:48.002Z","lvl":"info","evt":"voice.heard","text":"dead"}
+{"ts":"2026-12-29T21:50:48.006Z","lvl":"info","evt":"voice.tool","name":"look_down","args":{},"ok":true,"tilt":-45.0,"clamped":true,"delta":-15.0}
+{"ts":"2026-12-29T21:50:48.008Z","lvl":"info","evt":"log","msg":"tool look_down({}) -> {'ok': True, 'tilt': -45.0, 'clamped': True, 'delta': -15.0} in 0.00s","src":"robot_core.live.agent"}
+{"ts":"2026-12-29T21:50:52.831Z","lvl":"info","evt":"voice.heard","text":"Robin, look right."}
+{"ts":"2026-12-29T21:50:52.836Z","lvl":"info","evt":"voice.tool","name":"look_right","args":{},"ok":true,"pan":-30.0,"clamped":false,"delta":-30.0}
+{"ts":"2026-12-29T21:50:52.837Z","lvl":"info","evt":"log","msg":"tool look_right({}) -> {'ok': True, 'pan': -30.0, 'clamped': False, 'delta': -30.0} in 0.00s","src":"robot_core.live.agent"}
+{"ts":"2026-12-29T21:50:57.087Z","lvl":"info","evt":"voice.heard","text":"Ciao Vittoria."}
+{"ts":"2026-12-29T21:50:57.094Z","lvl":"info","evt":"voice.say","text":"To act, I need to","spoken":false}
+{"ts":"2026-12-29T21:50:57.171Z","lvl":"info","evt":"voice.say","text":"be addressed by my name.","spoken":false}
+{"ts":"2026-12-29T21:51:00.253Z","lvl":"warn","evt":"audio.error","stage":"receive-loop","err":"event loop did not read the socket","stalled_s":2.5,"repeats":10}
+{"ts":"2026-12-29T21:51:00.255Z","lvl":"info","evt":"voice.heard","text":"gut"}
+{"ts":"2026-12-29T21:51:04.881Z","lvl":"warn","evt":"log","msg":"ESP32 requested graceful shutdown (SWITCH_OFF)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-29T21:51:04.884Z","lvl":"warn","evt":"log","msg":"ESP32 requested shutdown: SWITCH_OFF","src":"robot_drivetrain"}
+{"ts":"2026-12-29T21:51:04.891Z","lvl":"warn","evt":"log","msg":"emergency_stop: out-of-band S sent (seq 243)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-29T21:51:04.893Z","lvl":"warn","evt":"estop","reason":"stop","dropped":[],"interrupted":null}
+{"ts":"2026-12-29T21:51:04.900Z","lvl":"warn","evt":"log","msg":"emergency_stop: out-of-band S sent (seq 244)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-29T21:51:04.902Z","lvl":"warn","evt":"power.esp32_halt","reason":"SWITCH_OFF","halt_enabled":true,"_unregistered":true}
+{"ts":"2026-12-29T21:51:05.110Z","lvl":"warn","evt":"log","msg":"emergency_stop: out-of-band S sent (seq 245)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-29T21:51:05.148Z","lvl":"warn","evt":"estop","reason":"shutdown","dropped":[],"interrupted":null}
+{"ts":"2026-12-29T21:51:05.154Z","lvl":"info","evt":"log","msg":"motion executor stopped","src":"robot_core.motion_executor"}
+{"ts":"2026-12-29T21:51:50.252Z","lvl":"info","evt":"session.start","mode":"display"}
+{"ts":"2026-12-29T21:51:50.972Z","lvl":"info","evt":"session.start","mode":"ros","pid":1675,"log":"logs.json","debug":true}
+{"ts":"2026-12-29T21:51:51.658Z","lvl":"info","evt":"log","msg":"Opening serial port /dev/serial0 @ 115200 baud","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-29T21:51:51.659Z","lvl":"info","evt":"log","msg":"Connecting on direct UART /dev/serial0 (skipping RTS reset)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-29T21:51:51.760Z","lvl":"info","evt":"log","msg":"Connected on /dev/serial0: velocity mode confirmed via T,0,0 probe (boot frame missed)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-29T21:51:51.762Z","lvl":"info","evt":"log","msg":"motion executor started","src":"robot_core.motion_executor"}
+{"ts":"2026-12-29T21:51:53.073Z","lvl":"info","evt":"log","msg":"imu: auto-tared level at pitch=-0.31 deg, roll=-1.67 deg","src":"robot_core.sensors.imu"}
+{"ts":"2026-12-29T21:51:53.357Z","lvl":"info","evt":"log","msg":"drivetrain ready on /dev/serial0 (limit 5.0 m, velocity on)","src":"robot_drivetrain"}
+{"ts":"2026-12-29T21:53:56.219Z","lvl":"info","evt":"log","msg":"debug mode: uploading sensor data to http://roshans-mac-mini.local:8080/v1/debug/frame, session 20261229-155356","src":"robot_core.debug_upload"}
+{"ts":"2026-12-29T21:53:56.366Z","lvl":"warn","evt":"log","msg":"emergency_stop: out-of-band S sent (seq 240)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-29T21:53:56.367Z","lvl":"warn","evt":"estop","reason":"estop service","dropped":[],"interrupted":null}
+{"ts":"2026-12-29T21:53:56.429Z","lvl":"info","evt":"audio.route","mode":"room","source":"alsa_input.usb-Innomaker_Innomaker-U20CAM-1080p-WDR_SN0001-02.analog-stereo"}
+{"ts":"2026-12-29T21:53:56.748Z","lvl":"warn","evt":"log","msg":"power: battery telemetry not reachable (ESP32 H frame / PiSugar), showing --","src":"robot_core.power"}
+{"ts":"2026-12-29T21:53:59.043Z","lvl":"info","evt":"voice.connect","backend":"gemini-live","model":"gemini-3.8-live","role":"main","modality":"AUDIO","resumed":false}
+{"ts":"2026-12-29T21:53:59.044Z","lvl":"info","evt":"voice.connected","text":"Robot online. Voice session connected."}
