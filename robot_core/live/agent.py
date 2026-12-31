@@ -634,7 +634,9 @@ async def _run_supervised(tools: RobotTools) -> None:
             robot_log.event("voice.diag", **await asyncio.to_thread(_drop_diagnostics))
             # Resume after a drop; but a resume that never connected (handle expired or
             # refused) is retried as a fresh session, not treated as a bad configuration.
-            handle = agent.resume_handle if agent.connected else None
+            # After a stuck uplink the server still holds the old session and refuses the resume
+            # ("already connected", 0 of 6 worked): go straight to a fresh one.
+            handle = agent.resume_handle if agent.connected and "uplink stuck" not in str(e) else None
             if agent.connected:              # it was a healthy session: do not carry old backoff into this drop
                 backoff = settings.LIVE_RECONNECT_BACKOFF_S
             if agent.resumed_from is not None and not agent.connected:

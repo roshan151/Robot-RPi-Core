@@ -228,7 +228,7 @@
     pan_us_per_deg: 11.111     # pulse change per degree (2000/180); the servo's spec; calibrate.py head checks the result
     tilt_us_per_deg: 11.111
     pan_invert: false          # +pan must turn the head LEFT
-    tilt_invert: true          # +tilt must look UP (flipped: this servo was mounted the other way up)
+    tilt_invert: false          # +tilt must look UP (flipped: this servo was mounted the other way up)
     servo_speed_dps: 60.0      # head speed, deg/s; lower = slower, below ~10 gets steppy
     servo_fast_dps: 120.0      # the most a move may ask for: follow's search sweep. Still ramped (accelerates
                                # and slows down), so not a snap; set it to servo_speed_dps to keep every move slow
