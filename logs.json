@@ -10848,3 +10848,754 @@
 {"ts":"2026-12-29T21:53:56.748Z","lvl":"warn","evt":"log","msg":"power: battery telemetry not reachable (ESP32 H frame / PiSugar), showing --","src":"robot_core.power"}
 {"ts":"2026-12-29T21:53:59.043Z","lvl":"info","evt":"voice.connect","backend":"gemini-live","model":"gemini-3.8-live","role":"main","modality":"AUDIO","resumed":false}
 {"ts":"2026-12-29T21:53:59.044Z","lvl":"info","evt":"voice.connected","text":"Robot online. Voice session connected."}
+{"ts":"2026-12-29T21:54:29.694Z","lvl":"warn","evt":"log","msg":"ESP32 requested graceful shutdown (SWITCH_OFF)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-29T21:54:29.696Z","lvl":"warn","evt":"log","msg":"ESP32 requested shutdown: SWITCH_OFF","src":"robot_drivetrain"}
+{"ts":"2026-12-29T21:54:29.704Z","lvl":"warn","evt":"log","msg":"emergency_stop: out-of-band S sent (seq 241)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-29T21:54:29.705Z","lvl":"warn","evt":"estop","reason":"stop","dropped":[],"interrupted":null}
+{"ts":"2026-12-29T21:54:29.716Z","lvl":"warn","evt":"log","msg":"emergency_stop: out-of-band S sent (seq 242)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-29T21:54:29.718Z","lvl":"warn","evt":"power.esp32_halt","reason":"SWITCH_OFF","halt_enabled":true,"_unregistered":true}
+{"ts":"2026-12-29T21:54:29.941Z","lvl":"warn","evt":"log","msg":"emergency_stop: out-of-band S sent (seq 243)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-29T21:54:30.001Z","lvl":"warn","evt":"estop","reason":"shutdown","dropped":[],"interrupted":null}
+{"ts":"2026-12-29T21:54:30.003Z","lvl":"info","evt":"log","msg":"motion executor stopped","src":"robot_core.motion_executor"}
+{"ts":"2026-12-29T21:55:18.879Z","lvl":"warn","evt":"log","msg":"power: no toggle answer from the ESP32 - robot not started","src":"__main__"}
+{"ts":"2026-12-31T19:40:51.504Z","lvl":"warn","evt":"log","msg":"power: no toggle answer from the ESP32 - robot not started","src":"__main__"}
+{"ts":"2026-12-31T19:41:11.583Z","lvl":"warn","evt":"log","msg":"power: no toggle answer from the ESP32 - robot not started","src":"__main__"}
+{"ts":"2026-12-31T19:41:31.794Z","lvl":"warn","evt":"log","msg":"power: no toggle answer from the ESP32 - robot not started","src":"__main__"}
+{"ts":"2026-12-31T19:41:52.031Z","lvl":"warn","evt":"log","msg":"power: no toggle answer from the ESP32 - robot not started","src":"__main__"}
+{"ts":"2026-12-31T19:42:41.190Z","lvl":"info","evt":"session.start","mode":"display"}
+{"ts":"2026-12-31T19:42:42.266Z","lvl":"warn","evt":"power.earlier","flags":"0x50000","temp_c":37.485}
+{"ts":"2026-12-31T19:42:42.812Z","lvl":"info","evt":"log","msg":"Opening serial port /dev/serial0 @ 115200 baud","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-31T19:42:42.814Z","lvl":"info","evt":"log","msg":"Connecting on direct UART /dev/serial0 (skipping RTS reset)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-31T19:42:42.915Z","lvl":"info","evt":"log","msg":"Connected on /dev/serial0: velocity mode confirmed via T,0,0 probe (boot frame missed)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-31T19:42:42.917Z","lvl":"info","evt":"log","msg":"motion executor started","src":"robot_core.motion_executor"}
+{"ts":"2026-12-31T19:42:44.247Z","lvl":"info","evt":"log","msg":"imu: auto-tared level at pitch=-0.19 deg, roll=-1.18 deg","src":"robot_core.sensors.imu"}
+{"ts":"2026-12-31T19:42:44.643Z","lvl":"info","evt":"log","msg":"drivetrain ready on /dev/serial0 (limit 5.0 m, velocity on)","src":"robot_drivetrain"}
+{"ts":"2026-12-31T19:42:47.236Z","lvl":"info","evt":"session.start","mode":"ros","pid":1661,"log":"logs.json","debug":true}
+{"ts":"2026-12-31T19:42:47.292Z","lvl":"info","evt":"log","msg":"debug mode: uploading sensor data to http://roshans-mac-mini.local:8080/v1/debug/frame, session 20261231-134247","src":"robot_core.debug_upload"}
+{"ts":"2026-12-31T19:42:47.442Z","lvl":"warn","evt":"log","msg":"emergency_stop: out-of-band S sent (seq 240)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-31T19:42:47.448Z","lvl":"warn","evt":"estop","reason":"estop service","dropped":[],"interrupted":null}
+{"ts":"2026-12-31T19:42:47.518Z","lvl":"info","evt":"audio.route","mode":"room","source":"alsa_input.usb-Innomaker_Innomaker-U20CAM-1080p-WDR_SN0001-02.analog-stereo"}
+{"ts":"2026-12-31T19:47:03.139Z","lvl":"info","evt":"voice.connect","backend":"gemini-live","model":"gemini-3.8-live","role":"main","modality":"AUDIO","resumed":false}
+{"ts":"2026-12-31T19:47:03.140Z","lvl":"info","evt":"voice.connected","text":"Robot online. Voice session connected."}
+{"ts":"2026-12-31T19:47:06.791Z","lvl":"warn","evt":"audio.error","stage":"receive-loop","err":"event loop did not read the socket","stalled_s":3.18}
+{"ts":"2026-12-31T19:47:09.507Z","lvl":"info","evt":"voice.heard","text":"Raben look straight."}
+{"ts":"2026-12-31T19:47:09.631Z","lvl":"warn","evt":"log","msg":"gimbal: pan limited to -90..+80 deg (wanted -90..+90) by the 500-2500 us pulse window around its 1608 us centre; re-fit the horn nearer the middle of its travel, or widen servo_min_us / servo_max_us if the servo really goes further","src":"robot_core.sensors.gimbal"}
+{"ts":"2026-12-31T19:47:09.635Z","lvl":"info","evt":"voice.tool","name":"look_straight","args":{},"ok":true,"pan":0.0,"tilt":0.0,"deltas":{"tilt":0.0,"pan":0.0}}
+{"ts":"2026-12-31T19:47:09.635Z","lvl":"info","evt":"log","msg":"tool look_straight({}) -> {'ok': True, 'pan': 0.0, 'tilt': 0.0, 'deltas': {'tilt': 0.0, 'pan': 0.0}} in 0.12s","src":"robot_core.live.agent"}
+{"ts":"2026-12-31T19:47:10.896Z","lvl":"warn","evt":"power.dip","n":1,"cause":"right after boot","task":"voice","tool":"look_straight","detail":"","battery":17.3,"volts":11.0,"amps":null,"temp_c":34.076,"flags":"0x50005","uptime_s":17}
+{"ts":"2026-12-31T19:47:10.899Z","lvl":"warn","evt":"power.flag","code":"P03","flags":"0x50005","temp_c":34.076}
+{"ts":"2026-12-31T19:47:11.168Z","lvl":"info","evt":"voice.heard","text":"Chup"}
+{"ts":"2026-12-31T19:47:11.172Z","lvl":"info","evt":"voice.say","text":"<no speech","spoken":false}
+{"ts":"2026-12-31T19:47:11.198Z","lvl":"info","evt":"voice.say","text":"detected>","spoken":false}
+{"ts":"2026-12-31T19:47:14.193Z","lvl":"info","evt":"power.clear","dips":1,"secs":3.3}
+{"ts":"2026-12-31T19:47:17.837Z","lvl":"warn","evt":"power.dip","n":2,"cause":"right after boot","task":"voice","tool":"look_straight","detail":"","battery":18.4,"volts":11.04,"amps":null,"temp_c":34.563,"flags":"0x50005","uptime_s":24}
+{"ts":"2026-12-31T19:47:17.839Z","lvl":"warn","evt":"power.flag","code":"P03","flags":"0x50005","temp_c":34.563}
+{"ts":"2026-12-31T19:47:21.120Z","lvl":"info","evt":"power.clear","dips":2,"secs":3.3}
+{"ts":"2026-12-31T19:47:38.182Z","lvl":"warn","evt":"audio.error","stage":"receive-loop","err":"event loop did not read the socket","stalled_s":26.31,"repeats":2}
+{"ts":"2026-12-31T19:47:39.344Z","lvl":"info","evt":"voice.heard","text":"Ramen"}
+{"ts":"2026-12-31T19:47:39.361Z","lvl":"info","evt":"voice.say","text":"<no speech","spoken":false}
+{"ts":"2026-12-31T19:47:39.431Z","lvl":"info","evt":"voice.say","text":"detected>","spoken":false}
+{"ts":"2026-12-31T19:47:43.102Z","lvl":"info","evt":"voice.heard","text":"Look left."}
+{"ts":"2026-12-31T19:47:43.108Z","lvl":"info","evt":"voice.say","text":"<no speech","spoken":false}
+{"ts":"2026-12-31T19:47:43.122Z","lvl":"info","evt":"voice.say","text":"detected>","spoken":false}
+{"ts":"2026-12-31T19:47:52.323Z","lvl":"info","evt":"voice.heard","text":"Rabin, look left."}
+{"ts":"2026-12-31T19:47:52.331Z","lvl":"info","evt":"voice.tool","name":"look_left","args":{},"ok":true,"pan":30.0,"clamped":false,"delta":30.0}
+{"ts":"2026-12-31T19:47:52.333Z","lvl":"info","evt":"log","msg":"tool look_left({}) -> {'ok': True, 'pan': 30.0, 'clamped': False, 'delta': 30.0} in 0.00s","src":"robot_core.live.agent"}
+{"ts":"2026-12-31T19:47:57.365Z","lvl":"info","evt":"voice.heard","text":"Raben Look Up"}
+{"ts":"2026-12-31T19:47:57.369Z","lvl":"info","evt":"voice.tool","name":"look_up","args":{},"ok":true,"tilt":30.0,"clamped":false,"delta":30.0}
+{"ts":"2026-12-31T19:47:57.370Z","lvl":"info","evt":"log","msg":"tool look_up({}) -> {'ok': True, 'tilt': 30.0, 'clamped': False, 'delta': 30.0} in 0.00s","src":"robot_core.live.agent"}
+{"ts":"2026-12-31T19:48:03.754Z","lvl":"warn","evt":"log","msg":"ESP32 requested graceful shutdown (SWITCH_OFF)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-31T19:48:03.757Z","lvl":"warn","evt":"log","msg":"ESP32 requested shutdown: SWITCH_OFF","src":"robot_drivetrain"}
+{"ts":"2026-12-31T19:48:03.770Z","lvl":"warn","evt":"log","msg":"emergency_stop: out-of-band S sent (seq 241)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-31T19:48:03.772Z","lvl":"warn","evt":"estop","reason":"stop","dropped":[],"interrupted":null}
+{"ts":"2026-12-31T19:48:03.782Z","lvl":"warn","evt":"log","msg":"emergency_stop: out-of-band S sent (seq 242)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-31T19:48:03.785Z","lvl":"warn","evt":"power.esp32_halt","reason":"SWITCH_OFF","halt_enabled":true,"_unregistered":true}
+{"ts":"2026-12-31T19:48:04.040Z","lvl":"warn","evt":"log","msg":"emergency_stop: out-of-band S sent (seq 243)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-31T19:48:04.074Z","lvl":"warn","evt":"estop","reason":"shutdown","dropped":[],"interrupted":null}
+{"ts":"2026-12-31T19:48:04.131Z","lvl":"info","evt":"log","msg":"motion executor stopped","src":"robot_core.motion_executor"}
+{"ts":"2026-12-31T19:48:49.292Z","lvl":"info","evt":"session.start","mode":"display"}
+{"ts":"2026-12-31T19:48:49.984Z","lvl":"info","evt":"session.start","mode":"ros","pid":1671,"log":"logs.json","debug":true}
+{"ts":"2026-12-31T19:48:50.220Z","lvl":"warn","evt":"power.lastdip","cause":"right after boot","task":"voice","tool":"look_straight"}
+{"ts":"2026-12-31T19:48:50.631Z","lvl":"info","evt":"log","msg":"Opening serial port /dev/serial0 @ 115200 baud","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-31T19:48:50.633Z","lvl":"info","evt":"log","msg":"Connecting on direct UART /dev/serial0 (skipping RTS reset)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-31T19:48:50.734Z","lvl":"info","evt":"log","msg":"Connected on /dev/serial0: velocity mode confirmed via T,0,0 probe (boot frame missed)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-31T19:48:50.736Z","lvl":"info","evt":"log","msg":"motion executor started","src":"robot_core.motion_executor"}
+{"ts":"2026-12-31T19:48:53.703Z","lvl":"info","evt":"log","msg":"imu: auto-tared level at pitch=-0.86 deg, roll=-1.61 deg","src":"robot_core.sensors.imu"}
+{"ts":"2026-12-31T19:48:53.982Z","lvl":"info","evt":"log","msg":"drivetrain ready on /dev/serial0 (limit 5.0 m, velocity on)","src":"robot_drivetrain"}
+{"ts":"2026-12-31T19:58:15.331Z","lvl":"info","evt":"log","msg":"debug mode: uploading sensor data to http://roshans-mac-mini.local:8080/v1/debug/frame, session 20261231-135815","src":"robot_core.debug_upload"}
+{"ts":"2026-12-31T19:58:15.479Z","lvl":"warn","evt":"log","msg":"emergency_stop: out-of-band S sent (seq 240)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-31T19:58:15.480Z","lvl":"warn","evt":"estop","reason":"estop service","dropped":[],"interrupted":null}
+{"ts":"2026-12-31T19:58:15.537Z","lvl":"info","evt":"audio.route","mode":"room","source":"alsa_input.usb-Innomaker_Innomaker-U20CAM-1080p-WDR_SN0001-02.analog-stereo"}
+{"ts":"2026-12-31T19:58:18.108Z","lvl":"info","evt":"voice.connect","backend":"gemini-live","model":"gemini-3.8-live","role":"main","modality":"AUDIO","resumed":false}
+{"ts":"2026-12-31T19:58:18.109Z","lvl":"info","evt":"voice.connected","text":"Robot online. Voice session connected."}
+{"ts":"2026-12-31T19:58:21.775Z","lvl":"warn","evt":"audio.error","stage":"receive-loop","err":"event loop did not read the socket","stalled_s":3.19}
+{"ts":"2026-12-31T19:58:24.141Z","lvl":"info","evt":"voice.heard","text":"Robin go straight."}
+{"ts":"2026-12-31T19:58:24.153Z","lvl":"info","evt":"voice.tool","name":"drive","args":{"meters":1},"ok":true,"queued":1,"op":"drive","value":1.0}
+{"ts":"2026-12-31T19:58:24.153Z","lvl":"info","evt":"log","msg":"tool drive({'meters': 1}) -> {'ok': True, 'queued': 1, 'op': 'drive', 'value': 1.0} in 0.00s","src":"robot_core.live.agent"}
+{"ts":"2026-12-31T19:58:30.411Z","lvl":"info","evt":"move.done","op":"held","val":1.0,"dur":6.25,"heading_err":-1.7,"detail":null}
+{"ts":"2026-12-31T19:58:30.419Z","lvl":"info","evt":"voice.feedback","text":"[robot] drive 1: done","_unregistered":true}
+{"ts":"2026-12-31T19:58:35.041Z","lvl":"info","evt":"voice.heard","text":"Robin, look left."}
+{"ts":"2026-12-31T19:58:35.156Z","lvl":"warn","evt":"log","msg":"gimbal: pan limited to -90..+80 deg (wanted -90..+90) by the 500-2500 us pulse window around its 1608 us centre; re-fit the horn nearer the middle of its travel, or widen servo_min_us / servo_max_us if the servo really goes further","src":"robot_core.sensors.gimbal"}
+{"ts":"2026-12-31T19:58:35.161Z","lvl":"info","evt":"voice.tool","name":"look_left","args":{},"ok":true,"pan":30.0,"clamped":false,"delta":30.0}
+{"ts":"2026-12-31T19:58:35.161Z","lvl":"info","evt":"log","msg":"tool look_left({}) -> {'ok': True, 'pan': 30.0, 'clamped': False, 'delta': 30.0} in 0.12s","src":"robot_core.live.agent"}
+{"ts":"2026-12-31T19:58:48.014Z","lvl":"warn","evt":"log","msg":"ESP32 requested graceful shutdown (SWITCH_OFF)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-31T19:58:48.017Z","lvl":"warn","evt":"log","msg":"ESP32 requested shutdown: SWITCH_OFF","src":"robot_drivetrain"}
+{"ts":"2026-12-31T19:58:48.026Z","lvl":"warn","evt":"log","msg":"emergency_stop: out-of-band S sent (seq 241)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-31T19:58:48.028Z","lvl":"warn","evt":"estop","reason":"stop","dropped":[],"interrupted":null}
+{"ts":"2026-12-31T19:58:48.038Z","lvl":"warn","evt":"log","msg":"emergency_stop: out-of-band S sent (seq 242)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-31T19:58:48.040Z","lvl":"warn","evt":"power.esp32_halt","reason":"SWITCH_OFF","halt_enabled":true,"_unregistered":true}
+{"ts":"2026-12-31T19:58:48.264Z","lvl":"warn","evt":"log","msg":"emergency_stop: out-of-band S sent (seq 243)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-31T19:58:48.270Z","lvl":"warn","evt":"estop","reason":"shutdown","dropped":[],"interrupted":null}
+{"ts":"2026-12-31T19:58:48.274Z","lvl":"info","evt":"log","msg":"motion executor stopped","src":"robot_core.motion_executor"}
+{"ts":"2026-12-31T19:59:33.150Z","lvl":"info","evt":"session.start","mode":"display"}
+{"ts":"2026-12-31T19:59:33.912Z","lvl":"info","evt":"session.start","mode":"ros","pid":1663,"log":"logs.json","debug":true}
+{"ts":"2026-12-31T19:59:34.613Z","lvl":"info","evt":"log","msg":"Opening serial port /dev/serial0 @ 115200 baud","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-31T19:59:34.615Z","lvl":"info","evt":"log","msg":"Connecting on direct UART /dev/serial0 (skipping RTS reset)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-31T19:59:34.715Z","lvl":"info","evt":"log","msg":"Connected on /dev/serial0: velocity mode confirmed via T,0,0 probe (boot frame missed)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-31T19:59:34.717Z","lvl":"info","evt":"log","msg":"motion executor started","src":"robot_core.motion_executor"}
+{"ts":"2026-12-31T19:59:36.034Z","lvl":"info","evt":"log","msg":"imu: auto-tared level at pitch=-0.67 deg, roll=-0.91 deg","src":"robot_core.sensors.imu"}
+{"ts":"2026-12-31T19:59:36.322Z","lvl":"info","evt":"log","msg":"drivetrain ready on /dev/serial0 (limit 5.0 m, velocity on)","src":"robot_drivetrain"}
+{"ts":"2026-12-31T19:59:38.654Z","lvl":"info","evt":"log","msg":"debug mode: uploading sensor data to http://roshans-mac-mini.local:8080/v1/debug/frame, session 20261231-135938","src":"robot_core.debug_upload"}
+{"ts":"2026-12-31T19:59:38.808Z","lvl":"warn","evt":"log","msg":"emergency_stop: out-of-band S sent (seq 240)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-31T19:59:38.811Z","lvl":"warn","evt":"estop","reason":"estop service","dropped":[],"interrupted":null}
+{"ts":"2026-12-31T19:59:38.866Z","lvl":"info","evt":"audio.route","mode":"room","source":"alsa_input.usb-Innomaker_Innomaker-U20CAM-1080p-WDR_SN0001-02.analog-stereo"}
+{"ts":"2026-12-31T20:05:31.769Z","lvl":"info","evt":"voice.connect","backend":"gemini-live","model":"gemini-3.8-live","role":"main","modality":"AUDIO","resumed":false}
+{"ts":"2026-12-31T20:05:31.770Z","lvl":"info","evt":"voice.connected","text":"Robot online. Voice session connected."}
+{"ts":"2026-12-31T20:05:35.659Z","lvl":"warn","evt":"log","msg":"emergency_stop: out-of-band S sent (seq 241)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-31T20:05:35.668Z","lvl":"warn","evt":"estop","reason":"shutdown","dropped":[],"interrupted":null}
+{"ts":"2026-12-31T20:05:35.669Z","lvl":"info","evt":"log","msg":"motion executor stopped","src":"robot_core.motion_executor"}
+{"ts":"2026-12-31T20:07:34.603Z","lvl":"info","evt":"session.start","mode":"display"}
+{"ts":"2026-12-31T20:07:35.345Z","lvl":"info","evt":"session.start","mode":"ros","pid":1657,"log":"logs.json","debug":true}
+{"ts":"2026-12-31T20:07:36.025Z","lvl":"info","evt":"log","msg":"Opening serial port /dev/serial0 @ 115200 baud","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-31T20:07:36.027Z","lvl":"info","evt":"log","msg":"Connecting on direct UART /dev/serial0 (skipping RTS reset)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-31T20:07:36.128Z","lvl":"info","evt":"log","msg":"Connected on /dev/serial0: velocity mode confirmed via T,0,0 probe (boot frame missed)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-31T20:07:36.130Z","lvl":"info","evt":"log","msg":"motion executor started","src":"robot_core.motion_executor"}
+{"ts":"2026-12-31T20:07:37.449Z","lvl":"info","evt":"log","msg":"imu: auto-tared level at pitch=-0.64 deg, roll=-1.09 deg","src":"robot_core.sensors.imu"}
+{"ts":"2026-12-31T20:07:37.741Z","lvl":"info","evt":"log","msg":"drivetrain ready on /dev/serial0 (limit 5.0 m, velocity on)","src":"robot_drivetrain"}
+{"ts":"2026-12-31T20:07:40.118Z","lvl":"info","evt":"log","msg":"debug mode: uploading sensor data to http://roshans-mac-mini.local:8080/v1/debug/frame, session 20261231-140740","src":"robot_core.debug_upload"}
+{"ts":"2026-12-31T20:07:40.269Z","lvl":"warn","evt":"log","msg":"emergency_stop: out-of-band S sent (seq 240)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-31T20:07:40.271Z","lvl":"warn","evt":"estop","reason":"estop service","dropped":[],"interrupted":null}
+{"ts":"2026-12-31T20:07:40.326Z","lvl":"info","evt":"audio.route","mode":"room","source":"alsa_input.usb-Innomaker_Innomaker-U20CAM-1080p-WDR_SN0001-02.analog-stereo"}
+{"ts":"2026-12-31T20:15:11.974Z","lvl":"info","evt":"voice.connect","backend":"gemini-live","model":"gemini-3.8-live","role":"main","modality":"AUDIO","resumed":false}
+{"ts":"2026-12-31T20:15:11.975Z","lvl":"info","evt":"voice.connected","text":"Robot online. Voice session connected."}
+{"ts":"2026-12-31T20:15:13.395Z","lvl":"warn","evt":"audio.error","stage":"receive-loop","err":"event loop did not read the socket","stalled_s":0.93}
+{"ts":"2026-12-31T20:15:15.532Z","lvl":"info","evt":"voice.heard","text":"Rabin, look up."}
+{"ts":"2026-12-31T20:15:15.658Z","lvl":"warn","evt":"log","msg":"gimbal: pan limited to -90..+80 deg (wanted -90..+90) by the 500-2500 us pulse window around its 1608 us centre; re-fit the horn nearer the middle of its travel, or widen servo_min_us / servo_max_us if the servo really goes further","src":"robot_core.sensors.gimbal"}
+{"ts":"2026-12-31T20:15:15.661Z","lvl":"info","evt":"voice.tool","name":"look_up","args":{},"ok":true,"tilt":30.0,"clamped":false,"delta":30.0}
+{"ts":"2026-12-31T20:15:15.662Z","lvl":"info","evt":"log","msg":"tool look_up({}) -> {'ok': True, 'tilt': 30.0, 'clamped': False, 'delta': 30.0} in 0.12s","src":"robot_core.live.agent"}
+{"ts":"2026-12-31T20:15:21.908Z","lvl":"info","evt":"voice.heard","text":"Raben, look right."}
+{"ts":"2026-12-31T20:15:21.911Z","lvl":"info","evt":"voice.tool","name":"look_right","args":{},"ok":true,"pan":-30.0,"clamped":false,"delta":-30.0}
+{"ts":"2026-12-31T20:15:21.911Z","lvl":"info","evt":"log","msg":"tool look_right({}) -> {'ok': True, 'pan': -30.0, 'clamped': False, 'delta': -30.0} in 0.00s","src":"robot_core.live.agent"}
+{"ts":"2026-12-31T20:15:28.576Z","lvl":"info","evt":"voice.heard","text":"Rabin, Tonright"}
+{"ts":"2026-12-31T20:15:28.580Z","lvl":"info","evt":"voice.tool","name":"turn","args":{"degrees":90},"ok":true,"queued":1,"op":"turn","value":90.0}
+{"ts":"2026-12-31T20:15:28.580Z","lvl":"info","evt":"log","msg":"tool turn({'degrees': 90}) -> {'ok': True, 'queued': 1, 'op': 'turn', 'value': 90.0} in 0.00s","src":"robot_core.live.agent"}
+{"ts":"2026-12-31T20:15:33.766Z","lvl":"info","evt":"move.done","op":"held","val":-90.0,"dur":5.18,"heading_err":-1.9,"detail":null}
+{"ts":"2026-12-31T20:15:34.089Z","lvl":"info","evt":"voice.feedback","text":"[robot] turn 90: done","_unregistered":true}
+{"ts":"2026-12-31T20:15:37.014Z","lvl":"info","evt":"voice.heard","text":"Robin looked straight."}
+{"ts":"2026-12-31T20:15:37.018Z","lvl":"info","evt":"voice.tool","name":"look_straight","args":{},"ok":true,"pan":0.0,"tilt":0.0,"deltas":{"tilt":-30.0,"pan":30.0}}
+{"ts":"2026-12-31T20:15:37.019Z","lvl":"info","evt":"log","msg":"tool look_straight({}) -> {'ok': True, 'pan': 0.0, 'tilt': 0.0, 'deltas': {'tilt': -30.0, 'pan': 30.0}} in 0.00s","src":"robot_core.live.agent"}
+{"ts":"2026-12-31T20:15:45.356Z","lvl":"warn","evt":"audio.error","stage":"receive-loop","err":"event loop did not read the socket","stalled_s":8.12,"repeats":7}
+{"ts":"2026-12-31T20:15:46.472Z","lvl":"info","evt":"voice.heard","text":"turn"}
+{"ts":"2026-12-31T20:15:46.482Z","lvl":"info","evt":"voice.say","text":"<no","spoken":false}
+{"ts":"2026-12-31T20:15:46.510Z","lvl":"info","evt":"voice.say","text":"speech>{pause}","spoken":false}
+{"ts":"2026-12-31T20:15:58.025Z","lvl":"info","evt":"voice.heard","text":"Noi"}
+{"ts":"2026-12-31T20:15:58.029Z","lvl":"info","evt":"voice.say","text":"<no","spoken":false}
+{"ts":"2026-12-31T20:15:58.033Z","lvl":"info","evt":"voice.say","text":"speech>{pause}","spoken":false}
+{"ts":"2026-12-31T20:16:05.855Z","lvl":"info","evt":"voice.heard","text":"\u091c\u093e\u0924\u0940 \u0939\u094b?"}
+{"ts":"2026-12-31T20:16:05.863Z","lvl":"info","evt":"voice.say","text":"<no","spoken":false}
+{"ts":"2026-12-31T20:16:05.871Z","lvl":"info","evt":"voice.say","text":"speech>{pause}","spoken":false}
+{"ts":"2026-12-31T20:16:09.829Z","lvl":"info","evt":"voice.heard","text":"\u092c\u0928\u093e\u0908 \u0938\u094d\u091f\u094b\u0930\u0940\u0938 \u0915\u094b \u092d\u0940 \u092c\u0928\u093e \u0926\u093f\u092f\u093e\u0964"}
+{"ts":"2026-12-31T20:16:09.833Z","lvl":"info","evt":"voice.say","text":"<no","spoken":false}
+{"ts":"2026-12-31T20:16:09.839Z","lvl":"info","evt":"voice.say","text":"speech>{pause}","spoken":false}
+{"ts":"2026-12-31T20:16:12.317Z","lvl":"info","evt":"voice.heard","text":"Robin go straight."}
+{"ts":"2026-12-31T20:16:12.322Z","lvl":"info","evt":"voice.tool","name":"drive","args":{"meters":1},"ok":true,"queued":2,"op":"drive","value":1.0}
+{"ts":"2026-12-31T20:16:12.323Z","lvl":"info","evt":"log","msg":"tool drive({'meters': 1}) -> {'ok': True, 'queued': 2, 'op': 'drive', 'value': 1.0} in 0.00s","src":"robot_core.live.agent"}
+{"ts":"2026-12-31T20:16:16.926Z","lvl":"warn","evt":"audio.error","stage":"receive-loop","err":"event loop did not read the socket","stalled_s":4.39,"repeats":9}
+{"ts":"2026-12-31T20:16:18.280Z","lvl":"info","evt":"move.done","op":"held","val":1.0,"dur":5.945,"heading_err":-0.5,"detail":null}
+{"ts":"2026-12-31T20:16:18.295Z","lvl":"info","evt":"voice.feedback","text":"[robot] drive 1: done","_unregistered":true}
+{"ts":"2026-12-31T20:16:19.059Z","lvl":"info","evt":"voice.heard","text":"masculino"}
+{"ts":"2026-12-31T20:16:19.062Z","lvl":"info","evt":"voice.say","text":"<no","spoken":false}
+{"ts":"2026-12-31T20:16:19.074Z","lvl":"info","evt":"voice.say","text":"speech>{pause}","spoken":false}
+{"ts":"2026-12-31T20:16:22.228Z","lvl":"info","evt":"voice.heard","text":"Robin, look up by 60\u00b0."}
+{"ts":"2026-12-31T20:16:22.232Z","lvl":"info","evt":"voice.tool","name":"look_up","args":{"degrees":60},"ok":true,"tilt":45.0,"clamped":true,"delta":45.0}
+{"ts":"2026-12-31T20:16:22.233Z","lvl":"info","evt":"log","msg":"tool look_up({'degrees': 60}) -> {'ok': True, 'tilt': 45.0, 'clamped': True, 'delta': 45.0} in 0.00s","src":"robot_core.live.agent"}
+{"ts":"2026-12-31T20:16:27.927Z","lvl":"info","evt":"voice.heard","text":"Hi."}
+{"ts":"2026-12-31T20:16:27.931Z","lvl":"info","evt":"voice.say","text":"<no","spoken":false}
+{"ts":"2026-12-31T20:16:27.936Z","lvl":"info","evt":"voice.say","text":"speech>{pause}","spoken":false}
+{"ts":"2026-12-31T20:16:40.977Z","lvl":"info","evt":"voice.heard","text":"\u0928\u0939\u0940\u0902, \u0910\u0938\u093e \u092e\u0924 \u0915\u0930\u094b\u0964"}
+{"ts":"2026-12-31T20:16:40.980Z","lvl":"info","evt":"voice.say","text":"<no","spoken":false}
+{"ts":"2026-12-31T20:16:40.991Z","lvl":"info","evt":"voice.say","text":"speech>{pause}","spoken":false}
+{"ts":"2026-12-31T20:16:44.570Z","lvl":"info","evt":"voice.heard","text":"\u092e\u0948\u0902 \u0924\u094b \u0910\u0938\u0947 \u0939\u0940 \u0916\u094b\u0932 \u0932\u0947\u0924\u093e \u0925\u093e"}
+{"ts":"2026-12-31T20:16:44.573Z","lvl":"info","evt":"voice.say","text":"<no","spoken":false}
+{"ts":"2026-12-31T20:16:44.579Z","lvl":"info","evt":"voice.say","text":"speech>{pause}","spoken":false}
+{"ts":"2026-12-31T20:16:52.169Z","lvl":"warn","evt":"audio.error","stage":"receive-loop","err":"event loop did not read the socket","stalled_s":6.4,"repeats":8}
+{"ts":"2026-12-31T20:16:52.177Z","lvl":"info","evt":"voice.heard","text":"\u0939\u093e\u0902\u0964"}
+{"ts":"2026-12-31T20:16:52.181Z","lvl":"info","evt":"voice.say","text":"<no","spoken":false}
+{"ts":"2026-12-31T20:16:52.186Z","lvl":"info","evt":"voice.say","text":"speech>{pause}","spoken":false}
+{"ts":"2026-12-31T20:17:12.722Z","lvl":"info","evt":"voice.heard","text":"O que \u00e9 que \u00e9?"}
+{"ts":"2026-12-31T20:17:12.729Z","lvl":"info","evt":"voice.say","text":"<no","spoken":false}
+{"ts":"2026-12-31T20:17:12.741Z","lvl":"info","evt":"voice.say","text":"speech>{pause}","spoken":false}
+{"ts":"2026-12-31T20:17:18.155Z","lvl":"info","evt":"voice.heard","text":"de la"}
+{"ts":"2026-12-31T20:17:18.160Z","lvl":"info","evt":"voice.say","text":"<no","spoken":false}
+{"ts":"2026-12-31T20:17:18.166Z","lvl":"info","evt":"voice.say","text":"speech>{pause}","spoken":false}
+{"ts":"2026-12-31T20:17:20.584Z","lvl":"info","evt":"voice.heard","text":"glauben"}
+{"ts":"2026-12-31T20:17:20.587Z","lvl":"info","evt":"voice.say","text":"<no","spoken":false}
+{"ts":"2026-12-31T20:17:20.592Z","lvl":"info","evt":"voice.say","text":"speech>{pause}","spoken":false}
+{"ts":"2026-12-31T20:17:23.834Z","lvl":"warn","evt":"audio.error","stage":"receive-loop","err":"event loop did not read the socket","stalled_s":3.24,"repeats":4}
+{"ts":"2026-12-31T20:17:26.441Z","lvl":"info","evt":"voice.heard","text":"Rhein-Sieg-Verkehrsverbund"}
+{"ts":"2026-12-31T20:17:26.448Z","lvl":"info","evt":"voice.say","text":"<no","spoken":false}
+{"ts":"2026-12-31T20:17:26.479Z","lvl":"info","evt":"voice.say","text":"speech>{pause}","spoken":false}
+{"ts":"2026-12-31T20:17:32.587Z","lvl":"info","evt":"voice.heard","text":"YouTube"}
+{"ts":"2026-12-31T20:17:32.594Z","lvl":"info","evt":"voice.say","text":"<no","spoken":false}
+{"ts":"2026-12-31T20:17:32.600Z","lvl":"info","evt":"voice.say","text":"speech>{pause}","spoken":false}
+{"ts":"2026-12-31T20:17:40.187Z","lvl":"info","evt":"voice.heard","text":"not speaking to me. No sugar is very"}
+{"ts":"2026-12-31T20:17:40.192Z","lvl":"info","evt":"voice.say","text":"<no","spoken":false}
+{"ts":"2026-12-31T20:17:40.205Z","lvl":"info","evt":"voice.say","text":"speech>{pause}","spoken":false}
+{"ts":"2026-12-31T20:17:51.359Z","lvl":"info","evt":"voice.heard","text":"2000"}
+{"ts":"2026-12-31T20:17:51.363Z","lvl":"info","evt":"voice.say","text":"<no","spoken":false}
+{"ts":"2026-12-31T20:17:51.374Z","lvl":"info","evt":"voice.say","text":"speech>","spoken":false}
+{"ts":"2026-12-31T20:17:55.525Z","lvl":"warn","evt":"audio.error","stage":"receive-loop","err":"event loop did not read the socket","stalled_s":2.35,"repeats":9}
+{"ts":"2026-12-31T20:17:55.530Z","lvl":"info","evt":"voice.heard","text":"Robin following"}
+{"ts":"2026-12-31T20:17:55.534Z","lvl":"info","evt":"voice.tool","name":"run_task","args":{"task":"follow"},"ok":true,"starting":"follow","note":"session closing; it reopens when the task ends"}
+{"ts":"2026-12-31T20:17:55.535Z","lvl":"info","evt":"log","msg":"tool run_task({'task': 'follow'}) -> {'ok': True, 'starting': 'follow', 'note': 'session closing; it reopens when the task ends'} in 0.00s","src":"robot_core.live.agent"}
+{"ts":"2026-12-31T20:17:55.607Z","lvl":"info","evt":"task.start","task":"follow","name":"","_unregistered":true}
+{"ts":"2026-12-31T20:17:55.613Z","lvl":"warn","evt":"log","msg":"emergency_stop: out-of-band S sent (seq 241)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-31T20:17:55.615Z","lvl":"warn","evt":"estop","reason":"estop service","dropped":[],"interrupted":null}
+{"ts":"2026-12-31T20:17:55.710Z","lvl":"info","evt":"audio.route","mode":"room","source":"alsa_input.usb-Innomaker_Innomaker-U20CAM-1080p-WDR_SN0001-02.analog-stereo"}
+{"ts":"2026-12-31T20:17:56.215Z","lvl":"info","evt":"voice.connect","backend":"gemini-live","model":"gemini-3.8-live","role":"cancel","modality":"AUDIO","resumed":false}
+{"ts":"2026-12-31T20:17:57.365Z","lvl":"warn","evt":"log","msg":"gimbal: pan limited to -90..+80 deg (wanted -90..+90) by the 500-2500 us pulse window around its 1608 us centre; re-fit the horn nearer the middle of its travel, or widen servo_min_us / servo_max_us if the servo really goes further","src":"robot_core.sensors.gimbal"}
+{"ts":"2026-12-31T20:17:58.653Z","lvl":"info","evt":"health.preflight","checks":{"head servo power":[true,""],"ToF grids arriving":[true,"newest 0.0 s old"],"odometry pose fresh":[true,""],"Mac answering":[true,"782 ms"]}}
+{"ts":"2026-12-31T20:18:00.183Z","lvl":"info","evt":"log","msg":"follow 1: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:00.339Z","lvl":"info","evt":"log","msg":"follow 2: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:00.501Z","lvl":"info","evt":"log","msg":"follow 3: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:00.712Z","lvl":"info","evt":"log","msg":"follow 4: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:00.886Z","lvl":"info","evt":"log","msg":"follow 5: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:01.057Z","lvl":"info","evt":"log","msg":"follow 6: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:01.406Z","lvl":"info","evt":"log","msg":"follow 7: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:01.560Z","lvl":"info","evt":"log","msg":"follow 8: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:01.755Z","lvl":"info","evt":"log","msg":"follow 9: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:01.995Z","lvl":"info","evt":"log","msg":"follow 10: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:02.101Z","lvl":"warn","evt":"power.dip","n":1,"cause":"low battery","task":"follow","tool":"","detail":"searching","battery":14.7,"volts":10.9,"amps":null,"temp_c":43.329,"flags":"0x50005","uptime_s":179}
+{"ts":"2026-12-31T20:18:02.104Z","lvl":"warn","evt":"power.flag","code":"P03","flags":"0x50005","temp_c":43.329}
+{"ts":"2026-12-31T20:18:02.280Z","lvl":"info","evt":"log","msg":"follow 11: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:02.555Z","lvl":"info","evt":"log","msg":"follow 12: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:03.982Z","lvl":"info","evt":"log","msg":"follow 13: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:04.282Z","lvl":"info","evt":"log","msg":"follow 14: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:04.616Z","lvl":"info","evt":"log","msg":"follow 15: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:04.903Z","lvl":"info","evt":"log","msg":"follow 16: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:05.177Z","lvl":"info","evt":"log","msg":"follow 17: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:05.467Z","lvl":"info","evt":"power.clear","dips":1,"secs":3.4}
+{"ts":"2026-12-31T20:18:05.510Z","lvl":"info","evt":"log","msg":"follow 18: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:05.669Z","lvl":"info","evt":"log","msg":"follow 19: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:05.858Z","lvl":"info","evt":"log","msg":"follow 20: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:05.967Z","lvl":"info","evt":"voice.heard","text":"YouTube"}
+{"ts":"2026-12-31T20:18:06.046Z","lvl":"info","evt":"log","msg":"follow 21: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:06.199Z","lvl":"info","evt":"log","msg":"follow 22: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:07.332Z","lvl":"info","evt":"log","msg":"follow 23: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:07.529Z","lvl":"info","evt":"log","msg":"follow 24: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:07.703Z","lvl":"info","evt":"log","msg":"follow 25: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:07.846Z","lvl":"info","evt":"log","msg":"follow 26: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:08.059Z","lvl":"info","evt":"log","msg":"follow 27: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:08.218Z","lvl":"info","evt":"log","msg":"follow 28: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:08.436Z","lvl":"info","evt":"log","msg":"follow 29: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:08.532Z","lvl":"warn","evt":"power.dip","n":2,"cause":"low battery","task":"follow","tool":"","detail":"searching","battery":13.3,"volts":10.85,"amps":null,"temp_c":43.816,"flags":"0x50005","uptime_s":185}
+{"ts":"2026-12-31T20:18:08.534Z","lvl":"warn","evt":"power.flag","code":"P03","flags":"0x50005","temp_c":43.816}
+{"ts":"2026-12-31T20:18:08.575Z","lvl":"info","evt":"log","msg":"follow 30: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:08.745Z","lvl":"info","evt":"log","msg":"follow 31: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:08.991Z","lvl":"info","evt":"log","msg":"follow 32: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:09.396Z","lvl":"info","evt":"log","msg":"follow 33: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:09.800Z","lvl":"info","evt":"log","msg":"follow 34: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:10.064Z","lvl":"info","evt":"log","msg":"follow 35: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:10.408Z","lvl":"info","evt":"log","msg":"follow 36: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:10.864Z","lvl":"info","evt":"log","msg":"follow 37: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:11.193Z","lvl":"info","evt":"log","msg":"follow 38: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:11.865Z","lvl":"info","evt":"power.clear","dips":2,"secs":3.3}
+{"ts":"2026-12-31T20:18:12.078Z","lvl":"warn","evt":"power.dip","n":3,"cause":"low battery","task":"follow","tool":"","detail":"searching","battery":13.9,"volts":10.87,"amps":null,"temp_c":44.303,"flags":"0x50005","uptime_s":189}
+{"ts":"2026-12-31T20:18:12.080Z","lvl":"warn","evt":"power.flag","code":"P03","flags":"0x50005","temp_c":44.303}
+{"ts":"2026-12-31T20:18:12.423Z","lvl":"info","evt":"log","msg":"follow 39: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:12.651Z","lvl":"info","evt":"log","msg":"follow 40: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:13.126Z","lvl":"info","evt":"log","msg":"follow 41: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:13.471Z","lvl":"info","evt":"log","msg":"follow 42: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:13.720Z","lvl":"info","evt":"log","msg":"follow 43: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:14.173Z","lvl":"info","evt":"log","msg":"follow 44: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:15.399Z","lvl":"info","evt":"power.clear","dips":3,"secs":3.3}
+{"ts":"2026-12-31T20:18:16.433Z","lvl":"info","evt":"log","msg":"follow 45: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:16.580Z","lvl":"info","evt":"log","msg":"follow 46: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:16.807Z","lvl":"info","evt":"log","msg":"follow 47: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:16.809Z","lvl":"warn","evt":"rule","rule":"grid_unpaired","pair_s":-0.391}
+{"ts":"2026-12-31T20:18:17.029Z","lvl":"info","evt":"log","msg":"follow 48: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:17.037Z","lvl":"warn","evt":"power.dip","n":4,"cause":"low battery","task":"follow","tool":"","detail":"searching","battery":13.9,"volts":10.87,"amps":null,"temp_c":44.79,"flags":"0x50005","uptime_s":193}
+{"ts":"2026-12-31T20:18:17.041Z","lvl":"warn","evt":"power.flag","code":"P03","flags":"0x50005","temp_c":44.79}
+{"ts":"2026-12-31T20:18:17.374Z","lvl":"info","evt":"log","msg":"follow 49: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:17.589Z","lvl":"info","evt":"log","msg":"follow 50: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:17.914Z","lvl":"info","evt":"log","msg":"follow 51: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:18.217Z","lvl":"info","evt":"log","msg":"follow 52: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:18.418Z","lvl":"info","evt":"log","msg":"follow 53: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:18.636Z","lvl":"info","evt":"log","msg":"follow 54: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:20.385Z","lvl":"info","evt":"power.clear","dips":4,"secs":3.3}
+{"ts":"2026-12-31T20:18:20.726Z","lvl":"info","evt":"log","msg":"follow 55: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:20.968Z","lvl":"info","evt":"log","msg":"follow 56: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:21.233Z","lvl":"info","evt":"log","msg":"follow 57: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:21.482Z","lvl":"info","evt":"log","msg":"follow 58: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:21.682Z","lvl":"info","evt":"log","msg":"follow 59: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:21.886Z","lvl":"info","evt":"log","msg":"follow 60: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:22.069Z","lvl":"info","evt":"log","msg":"follow 61: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:22.267Z","lvl":"info","evt":"log","msg":"follow 62: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:22.408Z","lvl":"info","evt":"log","msg":"follow 63: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:22.616Z","lvl":"info","evt":"log","msg":"follow 64: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:22.805Z","lvl":"info","evt":"log","msg":"follow 65: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:23.054Z","lvl":"info","evt":"log","msg":"follow 66: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:23.468Z","lvl":"warn","evt":"power.dip","n":5,"cause":"low battery","task":"follow","tool":"","detail":"searching","battery":13.3,"volts":10.85,"amps":null,"temp_c":44.79,"flags":"0x50005","uptime_s":200}
+{"ts":"2026-12-31T20:18:23.470Z","lvl":"warn","evt":"power.flag","code":"P03","flags":"0x50005","temp_c":44.303}
+{"ts":"2026-12-31T20:18:24.428Z","lvl":"info","evt":"log","msg":"follow 67: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:24.676Z","lvl":"info","evt":"log","msg":"follow 68: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:26.069Z","lvl":"info","evt":"log","msg":"follow 69: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:26.261Z","lvl":"info","evt":"log","msg":"follow 70: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:26.774Z","lvl":"info","evt":"power.clear","dips":5,"secs":3.3}
+{"ts":"2026-12-31T20:18:27.387Z","lvl":"warn","evt":"power.dip","n":6,"cause":"low battery","task":"follow","tool":"","detail":"searching","battery":14.7,"volts":10.9,"amps":null,"temp_c":45.764,"flags":"0x50005","uptime_s":204}
+{"ts":"2026-12-31T20:18:27.390Z","lvl":"warn","evt":"power.flag","code":"P03","flags":"0x50005","temp_c":45.764}
+{"ts":"2026-12-31T20:18:27.775Z","lvl":"info","evt":"log","msg":"follow 71: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:27.833Z","lvl":"warn","evt":"audio.error","stage":"receive-loop","err":"event loop did not read the socket","stalled_s":3.41,"repeats":8}
+{"ts":"2026-12-31T20:18:28.298Z","lvl":"info","evt":"log","msg":"follow 72: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:28.601Z","lvl":"info","evt":"log","msg":"follow 73: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:29.002Z","lvl":"info","evt":"log","msg":"follow 74: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:29.368Z","lvl":"info","evt":"log","msg":"follow 75: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:29.605Z","lvl":"info","evt":"log","msg":"follow 76: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:29.873Z","lvl":"info","evt":"log","msg":"follow 77: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:30.230Z","lvl":"info","evt":"log","msg":"follow 78: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:30.489Z","lvl":"info","evt":"power.clear","dips":6,"secs":3.1}
+{"ts":"2026-12-31T20:18:30.577Z","lvl":"info","evt":"log","msg":"follow 79: searching -, bearing None, None m (None); nav arrived 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:30.726Z","lvl":"info","evt":"log","msg":"follow 80: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:30.913Z","lvl":"warn","evt":"power.dip","n":7,"cause":"low battery","task":"follow","tool":"","detail":"searching","battery":14.4,"volts":10.89,"amps":null,"temp_c":45.764,"flags":"0x50005","uptime_s":207}
+{"ts":"2026-12-31T20:18:30.915Z","lvl":"warn","evt":"power.flag","code":"P03","flags":"0x50005","temp_c":45.764}
+{"ts":"2026-12-31T20:18:30.921Z","lvl":"info","evt":"log","msg":"follow 81: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:31.328Z","lvl":"info","evt":"log","msg":"follow 82: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:32.793Z","lvl":"info","evt":"log","msg":"follow 83: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:33.198Z","lvl":"info","evt":"log","msg":"follow 84: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:34.240Z","lvl":"info","evt":"power.clear","dips":7,"secs":3.3}
+{"ts":"2026-12-31T20:18:34.654Z","lvl":"warn","evt":"power.dip","n":8,"cause":"low battery","task":"follow","tool":"","detail":"searching","battery":12.3,"volts":10.81,"amps":null,"temp_c":45.277,"flags":"0x50005","uptime_s":211}
+{"ts":"2026-12-31T20:18:34.659Z","lvl":"warn","evt":"power.flag","code":"P03","flags":"0x50005","temp_c":45.277}
+{"ts":"2026-12-31T20:18:34.728Z","lvl":"info","evt":"log","msg":"follow 85: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:34.965Z","lvl":"info","evt":"log","msg":"follow 86: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:36.036Z","lvl":"info","evt":"log","msg":"follow 87: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:36.264Z","lvl":"info","evt":"log","msg":"follow 88: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:38.568Z","lvl":"info","evt":"log","msg":"follow 89: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:39.005Z","lvl":"info","evt":"log","msg":"follow 90: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:39.310Z","lvl":"info","evt":"log","msg":"follow 91: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:39.557Z","lvl":"info","evt":"log","msg":"follow 92: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:39.835Z","lvl":"info","evt":"log","msg":"follow 93: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:40.070Z","lvl":"info","evt":"log","msg":"follow 94: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:40.361Z","lvl":"info","evt":"log","msg":"follow 95: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:40.599Z","lvl":"info","evt":"log","msg":"follow 96: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:41.315Z","lvl":"info","evt":"power.clear","dips":8,"secs":6.7}
+{"ts":"2026-12-31T20:18:41.931Z","lvl":"warn","evt":"power.dip","n":9,"cause":"low battery","task":"follow","tool":"","detail":"searching","battery":13.9,"volts":10.87,"amps":null,"temp_c":45.764,"flags":"0x50005","uptime_s":218}
+{"ts":"2026-12-31T20:18:41.935Z","lvl":"warn","evt":"power.flag","code":"P03","flags":"0x50005","temp_c":45.764}
+{"ts":"2026-12-31T20:18:42.696Z","lvl":"info","evt":"log","msg":"follow 97: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:42.982Z","lvl":"info","evt":"log","msg":"follow 98: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:43.210Z","lvl":"info","evt":"log","msg":"follow 99: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:43.505Z","lvl":"info","evt":"log","msg":"follow 100: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:43.732Z","lvl":"info","evt":"log","msg":"follow 101: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:44.029Z","lvl":"info","evt":"log","msg":"follow 102: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:44.268Z","lvl":"info","evt":"log","msg":"follow 103: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:44.561Z","lvl":"info","evt":"log","msg":"follow 104: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:44.776Z","lvl":"info","evt":"task.cancel_ignored","heard":"YouTube","_unregistered":true}
+{"ts":"2026-12-31T20:18:44.778Z","lvl":"info","evt":"log","msg":"tool cancel_task({}) -> {'ok': False, 'note': \"not cancelled: say 'Robin, cancel explore mode' or 'Robin, cancel follow mode'\"} in 0.00s","src":"robot_core.live.agent"}
+{"ts":"2026-12-31T20:18:44.825Z","lvl":"info","evt":"log","msg":"follow 105: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:45.043Z","lvl":"info","evt":"power.clear","dips":9,"secs":3.1}
+{"ts":"2026-12-31T20:18:45.075Z","lvl":"info","evt":"log","msg":"follow 106: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:45.660Z","lvl":"warn","evt":"power.dip","n":10,"cause":"low battery","task":"follow","tool":"","detail":"searching","battery":14.7,"volts":10.9,"amps":null,"temp_c":44.79,"flags":"0x50005","uptime_s":222}
+{"ts":"2026-12-31T20:18:45.685Z","lvl":"warn","evt":"power.flag","code":"P03","flags":"0x50005","temp_c":44.303}
+{"ts":"2026-12-31T20:18:46.421Z","lvl":"info","evt":"log","msg":"follow 107: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:46.788Z","lvl":"info","evt":"log","msg":"follow 108: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:47.180Z","lvl":"info","evt":"log","msg":"follow 109: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:47.425Z","lvl":"info","evt":"log","msg":"follow 110: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:47.609Z","lvl":"info","evt":"log","msg":"follow 111: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:48.062Z","lvl":"info","evt":"log","msg":"follow 112: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:48.412Z","lvl":"info","evt":"log","msg":"follow 113: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:48.471Z","lvl":"info","evt":"voice.heard","text":"dejar de regalarlo"}
+{"ts":"2026-12-31T20:18:48.791Z","lvl":"info","evt":"power.clear","dips":10,"secs":3.1}
+{"ts":"2026-12-31T20:18:49.539Z","lvl":"info","evt":"log","msg":"follow 114: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:50.020Z","lvl":"warn","evt":"power.dip","n":11,"cause":"low battery","task":"follow","tool":"","detail":"searching","battery":15.5,"volts":10.93,"amps":null,"temp_c":46.738,"flags":"0x50005","uptime_s":226}
+{"ts":"2026-12-31T20:18:50.022Z","lvl":"warn","evt":"power.flag","code":"P03","flags":"0x50005","temp_c":44.79}
+{"ts":"2026-12-31T20:18:51.201Z","lvl":"info","evt":"log","msg":"follow 115: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:51.547Z","lvl":"info","evt":"log","msg":"follow 116: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:51.782Z","lvl":"info","evt":"log","msg":"follow 117: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:52.077Z","lvl":"info","evt":"log","msg":"follow 118: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:52.693Z","lvl":"info","evt":"log","msg":"follow 119: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:52.950Z","lvl":"info","evt":"log","msg":"follow 120: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:53.355Z","lvl":"info","evt":"power.clear","dips":11,"secs":3.3}
+{"ts":"2026-12-31T20:18:53.860Z","lvl":"info","evt":"log","msg":"follow 121: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:53.968Z","lvl":"warn","evt":"power.dip","n":12,"cause":"low battery","task":"follow","tool":"","detail":"searching","battery":15.7,"volts":10.94,"amps":null,"temp_c":44.79,"flags":"0x50005","uptime_s":230}
+{"ts":"2026-12-31T20:18:53.972Z","lvl":"warn","evt":"power.flag","code":"P03","flags":"0x50005","temp_c":44.79}
+{"ts":"2026-12-31T20:18:54.161Z","lvl":"info","evt":"log","msg":"follow 122: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:55.627Z","lvl":"info","evt":"log","msg":"follow 123: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:55.957Z","lvl":"info","evt":"log","msg":"follow 124: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:56.354Z","lvl":"info","evt":"log","msg":"follow 125: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:56.373Z","lvl":"warn","evt":"rule","rule":"grid_unpaired","pair_s":-0.353}
+{"ts":"2026-12-31T20:18:56.678Z","lvl":"info","evt":"log","msg":"follow 126: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:56.982Z","lvl":"info","evt":"log","msg":"follow 127: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:57.061Z","lvl":"info","evt":"power.clear","dips":12,"secs":3.1}
+{"ts":"2026-12-31T20:18:57.200Z","lvl":"info","evt":"log","msg":"follow 128: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:57.391Z","lvl":"info","evt":"log","msg":"follow 129: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:57.552Z","lvl":"info","evt":"log","msg":"follow 130: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:57.796Z","lvl":"info","evt":"log","msg":"follow 131: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:57.991Z","lvl":"info","evt":"log","msg":"follow 132: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:58.248Z","lvl":"info","evt":"log","msg":"follow 133: searching -, bearing None, None m (None); nav arrived 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:58.510Z","lvl":"info","evt":"log","msg":"follow 134: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:58.671Z","lvl":"info","evt":"log","msg":"follow 135: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:18:58.699Z","lvl":"warn","evt":"power.dip","n":13,"cause":"low battery","task":"follow","tool":"","detail":"searching","battery":14.7,"volts":10.9,"amps":null,"temp_c":45.764,"flags":"0x50005","uptime_s":235}
+{"ts":"2026-12-31T20:18:58.703Z","lvl":"warn","evt":"power.flag","code":"P03","flags":"0x50005","temp_c":45.764}
+{"ts":"2026-12-31T20:18:58.709Z","lvl":"warn","evt":"audio.error","stage":"receive-loop","err":"event loop did not read the socket","stalled_s":2.24,"repeats":10}
+{"ts":"2026-12-31T20:18:58.713Z","lvl":"info","evt":"voice.heard","text":"."}
+{"ts":"2026-12-31T20:18:58.719Z","lvl":"info","evt":"task.cancel_ignored","heard":".","_unregistered":true}
+{"ts":"2026-12-31T20:18:58.720Z","lvl":"info","evt":"log","msg":"tool cancel_task({}) -> {'ok': False, 'note': \"not cancelled: say 'Robin, cancel explore mode' or 'Robin, cancel follow mode'\"} in 0.00s","src":"robot_core.live.agent"}
+{"ts":"2026-12-31T20:18:58.870Z","lvl":"info","evt":"log","msg":"follow 136: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:19:00.378Z","lvl":"info","evt":"log","msg":"follow 137: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:19:00.640Z","lvl":"info","evt":"log","msg":"follow 138: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:19:00.960Z","lvl":"info","evt":"log","msg":"follow 139: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:19:01.177Z","lvl":"info","evt":"log","msg":"follow 140: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:19:01.483Z","lvl":"info","evt":"log","msg":"follow 141: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:19:01.722Z","lvl":"info","evt":"log","msg":"follow 142: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:19:02.000Z","lvl":"info","evt":"log","msg":"follow 143: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:19:02.019Z","lvl":"info","evt":"power.clear","dips":13,"secs":3.3}
+{"ts":"2026-12-31T20:19:02.203Z","lvl":"info","evt":"log","msg":"follow 144: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:19:02.351Z","lvl":"info","evt":"log","msg":"follow 145: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:19:02.516Z","lvl":"info","evt":"log","msg":"follow 146: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:19:02.636Z","lvl":"warn","evt":"power.dip","n":14,"cause":"low battery","task":"follow","tool":"","detail":"searching","battery":12.8,"volts":10.83,"amps":null,"temp_c":45.277,"flags":"0x50005","uptime_s":239}
+{"ts":"2026-12-31T20:19:02.639Z","lvl":"warn","evt":"power.flag","code":"P03","flags":"0x50005","temp_c":45.277}
+{"ts":"2026-12-31T20:19:03.823Z","lvl":"info","evt":"log","msg":"follow 147: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:19:04.105Z","lvl":"info","evt":"log","msg":"follow 148: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:19:04.319Z","lvl":"info","evt":"log","msg":"follow 149: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:19:04.553Z","lvl":"info","evt":"log","msg":"follow 150: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:19:04.830Z","lvl":"info","evt":"log","msg":"follow 151: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:19:05.247Z","lvl":"info","evt":"log","msg":"follow 152: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:19:05.589Z","lvl":"info","evt":"log","msg":"follow 153: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:19:05.788Z","lvl":"info","evt":"power.clear","dips":14,"secs":3.2}
+{"ts":"2026-12-31T20:19:05.976Z","lvl":"info","evt":"log","msg":"follow 154: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:19:06.804Z","lvl":"warn","evt":"power.dip","n":15,"cause":"low battery","task":"follow","tool":"","detail":"searching","battery":13.9,"volts":10.87,"amps":null,"temp_c":46.251,"flags":"0x50005","uptime_s":243}
+{"ts":"2026-12-31T20:19:06.807Z","lvl":"warn","evt":"power.flag","code":"P03","flags":"0x50005","temp_c":46.251}
+{"ts":"2026-12-31T20:19:07.165Z","lvl":"info","evt":"log","msg":"follow 155: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:19:07.693Z","lvl":"info","evt":"voice.heard","text":"\u3067\u304b\u76db\u308a\u306f"}
+{"ts":"2026-12-31T20:19:08.391Z","lvl":"info","evt":"log","msg":"follow 156: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:19:09.908Z","lvl":"info","evt":"power.clear","dips":15,"secs":3.1}
+{"ts":"2026-12-31T20:19:10.119Z","lvl":"warn","evt":"power.dip","n":16,"cause":"low battery","task":"follow","tool":"","detail":"searching","battery":16.0,"volts":10.95,"amps":null,"temp_c":45.277,"flags":"0x50005","uptime_s":247}
+{"ts":"2026-12-31T20:19:10.122Z","lvl":"warn","evt":"power.flag","code":"P03","flags":"0x50005","temp_c":45.277}
+{"ts":"2026-12-31T20:19:10.586Z","lvl":"info","evt":"log","msg":"follow 157: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:19:10.869Z","lvl":"info","evt":"log","msg":"follow 158: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:19:11.187Z","lvl":"info","evt":"log","msg":"follow 159: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:19:11.499Z","lvl":"info","evt":"log","msg":"follow 160: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:19:11.882Z","lvl":"info","evt":"log","msg":"follow 161: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:19:12.315Z","lvl":"info","evt":"log","msg":"follow 162: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:19:12.670Z","lvl":"info","evt":"log","msg":"follow 163: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:19:12.930Z","lvl":"info","evt":"log","msg":"follow 164: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:19:13.426Z","lvl":"info","evt":"power.clear","dips":16,"secs":3.3}
+{"ts":"2026-12-31T20:19:13.841Z","lvl":"warn","evt":"power.dip","n":17,"cause":"low battery","task":"follow","tool":"","detail":"searching","battery":13.9,"volts":10.87,"amps":null,"temp_c":45.277,"flags":"0x50005","uptime_s":250}
+{"ts":"2026-12-31T20:19:13.843Z","lvl":"warn","evt":"power.flag","code":"P03","flags":"0x50005","temp_c":45.277}
+{"ts":"2026-12-31T20:19:15.168Z","lvl":"info","evt":"log","msg":"follow 165: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:19:15.418Z","lvl":"info","evt":"log","msg":"follow 166: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:19:15.637Z","lvl":"info","evt":"log","msg":"follow 167: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:19:15.922Z","lvl":"info","evt":"log","msg":"follow 168: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:19:16.155Z","lvl":"info","evt":"log","msg":"follow 169: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:19:16.404Z","lvl":"info","evt":"log","msg":"follow 170: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:19:16.688Z","lvl":"info","evt":"log","msg":"follow 171: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:19:16.924Z","lvl":"info","evt":"log","msg":"follow 172: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:19:17.124Z","lvl":"info","evt":"log","msg":"follow 173: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:19:17.174Z","lvl":"info","evt":"power.clear","dips":17,"secs":3.3}
+{"ts":"2026-12-31T20:19:17.259Z","lvl":"info","evt":"log","msg":"follow 174: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:19:17.585Z","lvl":"warn","evt":"power.dip","n":18,"cause":"low battery","task":"follow","tool":"","detail":"searching","battery":14.7,"volts":10.9,"amps":null,"temp_c":45.277,"flags":"0x50005","uptime_s":254}
+{"ts":"2026-12-31T20:19:17.588Z","lvl":"warn","evt":"power.flag","code":"P03","flags":"0x50005","temp_c":45.277}
+{"ts":"2026-12-31T20:19:18.698Z","lvl":"info","evt":"log","msg":"follow 175: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:19:18.902Z","lvl":"info","evt":"log","msg":"follow 176: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:19:19.102Z","lvl":"info","evt":"log","msg":"follow 177: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:19:19.322Z","lvl":"info","evt":"log","msg":"follow 178: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:19:20.683Z","lvl":"info","evt":"power.clear","dips":18,"secs":3.1}
+{"ts":"2026-12-31T20:19:20.793Z","lvl":"info","evt":"log","msg":"follow 179: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:19:20.971Z","lvl":"info","evt":"log","msg":"follow 180: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:19:21.130Z","lvl":"info","evt":"log","msg":"follow 181: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:19:21.318Z","lvl":"info","evt":"log","msg":"follow 182: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:19:21.504Z","lvl":"info","evt":"log","msg":"follow 183: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:19:21.666Z","lvl":"info","evt":"log","msg":"follow 184: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:19:21.926Z","lvl":"info","evt":"log","msg":"follow 185: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:19:22.084Z","lvl":"info","evt":"log","msg":"follow 186: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:19:22.217Z","lvl":"info","evt":"log","msg":"follow 187: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:19:22.435Z","lvl":"info","evt":"log","msg":"follow 188: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:19:22.599Z","lvl":"info","evt":"log","msg":"follow 189: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:19:22.796Z","lvl":"info","evt":"log","msg":"follow 190: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:19:23.537Z","lvl":"warn","evt":"power.dip","n":19,"cause":"low battery","task":"follow","tool":"","detail":"searching","battery":14.7,"volts":10.9,"amps":null,"temp_c":47.712,"flags":"0x50005","uptime_s":260}
+{"ts":"2026-12-31T20:19:23.539Z","lvl":"warn","evt":"power.flag","code":"P03","flags":"0x50005","temp_c":47.712}
+{"ts":"2026-12-31T20:19:24.317Z","lvl":"info","evt":"log","msg":"follow 191: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:19:24.604Z","lvl":"info","evt":"log","msg":"follow 192: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:19:24.830Z","lvl":"info","evt":"log","msg":"follow 193: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:19:25.178Z","lvl":"info","evt":"log","msg":"follow 194: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:19:25.420Z","lvl":"info","evt":"log","msg":"follow 195: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:19:25.876Z","lvl":"info","evt":"log","msg":"follow 196: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:19:26.215Z","lvl":"info","evt":"log","msg":"follow 197: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:19:26.429Z","lvl":"info","evt":"log","msg":"follow 198: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:19:26.677Z","lvl":"info","evt":"power.clear","dips":19,"secs":3.1}
+{"ts":"2026-12-31T20:19:26.742Z","lvl":"info","evt":"log","msg":"follow 199: searching -, bearing None, None m (None); nav arrived 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:19:27.001Z","lvl":"info","evt":"log","msg":"follow 200: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:19:27.264Z","lvl":"info","evt":"log","msg":"follow 201: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:19:27.424Z","lvl":"info","evt":"log","msg":"follow 202: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:19:27.614Z","lvl":"info","evt":"log","msg":"follow 203: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:19:27.972Z","lvl":"info","evt":"log","msg":"follow 204: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:19:28.314Z","lvl":"info","evt":"log","msg":"follow 205: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:19:28.672Z","lvl":"info","evt":"log","msg":"follow 206: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:19:28.723Z","lvl":"warn","evt":"power.dip","n":20,"cause":"low battery","task":"follow","tool":"","detail":"searching","battery":14.7,"volts":10.9,"amps":null,"temp_c":46.738,"flags":"0x50005","uptime_s":265}
+{"ts":"2026-12-31T20:19:28.734Z","lvl":"warn","evt":"power.flag","code":"P03","flags":"0x50005","temp_c":46.738}
+{"ts":"2026-12-31T20:19:28.920Z","lvl":"warn","evt":"audio.error","stage":"receive-loop","err":"event loop did not read the socket","stalled_s":5.79,"repeats":8}
+{"ts":"2026-12-31T20:19:29.017Z","lvl":"info","evt":"log","msg":"follow 207: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:19:29.376Z","lvl":"info","evt":"log","msg":"follow 208: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:19:30.888Z","lvl":"info","evt":"log","msg":"follow 209: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:19:31.145Z","lvl":"info","evt":"log","msg":"follow 210: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:19:31.409Z","lvl":"info","evt":"log","msg":"follow 211: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:19:31.636Z","lvl":"info","evt":"log","msg":"follow 212: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:19:31.864Z","lvl":"info","evt":"power.clear","dips":20,"secs":3.1}
+{"ts":"2026-12-31T20:19:31.949Z","lvl":"info","evt":"log","msg":"follow 213: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:19:32.206Z","lvl":"info","evt":"log","msg":"follow 214: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:19:32.391Z","lvl":"info","evt":"log","msg":"follow 215: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:19:32.558Z","lvl":"info","evt":"log","msg":"follow 216: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:19:32.796Z","lvl":"info","evt":"log","msg":"follow 217: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:19:32.993Z","lvl":"info","evt":"log","msg":"follow 218: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:19:33.089Z","lvl":"warn","evt":"power.dip","n":21,"cause":"low battery","task":"follow","tool":"","detail":"searching","battery":14.4,"volts":10.89,"amps":null,"temp_c":46.251,"flags":"0x50005","uptime_s":270}
+{"ts":"2026-12-31T20:19:33.091Z","lvl":"warn","evt":"power.flag","code":"P03","flags":"0x50005","temp_c":46.251}
+{"ts":"2026-12-31T20:19:34.298Z","lvl":"info","evt":"log","msg":"follow 219: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:19:34.597Z","lvl":"info","evt":"log","msg":"follow 220: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:19:34.883Z","lvl":"info","evt":"log","msg":"follow 221: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:19:35.081Z","lvl":"info","evt":"log","msg":"follow 222: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:19:36.130Z","lvl":"info","evt":"log","msg":"follow 223: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:19:36.398Z","lvl":"info","evt":"log","msg":"follow 224: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:19:36.404Z","lvl":"info","evt":"power.clear","dips":21,"secs":3.3}
+{"ts":"2026-12-31T20:19:37.020Z","lvl":"warn","evt":"power.dip","n":22,"cause":"low battery","task":"follow","tool":"","detail":"searching","battery":12.3,"volts":10.81,"amps":null,"temp_c":46.738,"flags":"0x50005","uptime_s":273}
+{"ts":"2026-12-31T20:19:37.023Z","lvl":"warn","evt":"power.flag","code":"P03","flags":"0x50005","temp_c":46.738}
+{"ts":"2026-12-31T20:19:38.802Z","lvl":"info","evt":"log","msg":"follow 225: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:19:39.100Z","lvl":"info","evt":"log","msg":"follow 226: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:19:39.372Z","lvl":"info","evt":"log","msg":"follow 227: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:19:39.626Z","lvl":"info","evt":"log","msg":"follow 228: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:19:39.863Z","lvl":"info","evt":"log","msg":"follow 229: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:19:40.166Z","lvl":"info","evt":"log","msg":"follow 230: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:19:40.329Z","lvl":"info","evt":"log","msg":"follow 231: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:19:40.336Z","lvl":"info","evt":"power.clear","dips":22,"secs":3.3}
+{"ts":"2026-12-31T20:19:40.549Z","lvl":"warn","evt":"power.dip","n":23,"cause":"low battery","task":"follow","tool":"","detail":"searching","battery":13.6,"volts":10.86,"amps":null,"temp_c":47.225,"flags":"0x50005","uptime_s":277}
+{"ts":"2026-12-31T20:19:40.554Z","lvl":"warn","evt":"power.flag","code":"P03","flags":"0x50005","temp_c":46.251}
+{"ts":"2026-12-31T20:19:40.589Z","lvl":"info","evt":"log","msg":"follow 232: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:19:40.874Z","lvl":"info","evt":"log","msg":"follow 233: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:19:41.177Z","lvl":"info","evt":"log","msg":"follow 234: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:19:42.419Z","lvl":"warn","evt":"log","msg":"ESP32 requested graceful shutdown (SWITCH_OFF)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-31T20:19:42.425Z","lvl":"warn","evt":"log","msg":"ESP32 requested shutdown: SWITCH_OFF","src":"robot_drivetrain"}
+{"ts":"2026-12-31T20:19:42.433Z","lvl":"warn","evt":"log","msg":"emergency_stop: out-of-band S sent (seq 242)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-31T20:19:42.435Z","lvl":"warn","evt":"estop","reason":"stop","dropped":[],"interrupted":null}
+{"ts":"2026-12-31T20:19:42.459Z","lvl":"warn","evt":"log","msg":"emergency_stop: out-of-band S sent (seq 243)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-31T20:19:42.469Z","lvl":"warn","evt":"power.esp32_halt","reason":"SWITCH_OFF","halt_enabled":true,"_unregistered":true}
+{"ts":"2026-12-31T20:19:42.884Z","lvl":"warn","evt":"log","msg":"emergency_stop: out-of-band S sent (seq 244)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-31T20:19:42.947Z","lvl":"warn","evt":"estop","reason":"shutdown","dropped":[],"interrupted":null}
+{"ts":"2026-12-31T20:19:42.986Z","lvl":"warn","evt":"log","msg":"nav: RCLError: Failed to publish: publisher's context is invalid, at ./src/rcl/publisher.c:423","src":"robot_core.nav.controller"}
+{"ts":"2026-12-31T20:19:42.990Z","lvl":"info","evt":"log","msg":"motion executor stopped","src":"robot_core.motion_executor"}
+{"ts":"2026-12-31T20:19:43.087Z","lvl":"fatal","evt":"fatal","cause":"thread died","thread":"nav-control","err":"RCLError: Failed to publish: publisher's context is invalid, at ./src/rcl/publisher.c:423","tb":["threading.py:1043 in _bootstrap_inner","threading.py:994 in run","controller.py:303 in _run","controller.py:308 in _send","ros_bridge.py:131 in velocity","publisher.py:70 in publish"]}
+{"ts":"2026-12-31T20:19:43.339Z","lvl":"warn","evt":"rule","rule":"grid_unpaired","pair_s":-0.606}
+{"ts":"2026-12-31T20:19:44.132Z","lvl":"warn","evt":"health.mode","mode":"degraded","was":"normal","why":["odometry 3.0 s old"]}
+{"ts":"2026-12-31T20:19:44.136Z","lvl":"info","evt":"log","msg":"follow 235: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:19:44.370Z","lvl":"warn","evt":"health.mode","mode":"stop","was":"degraded","why":["no odometry for 3 s (drivetrain telemetry stopped)"]}
+{"ts":"2026-12-31T20:19:44.370Z","lvl":"warn","evt":"log","msg":"follow ended: no odometry for 3 s (drivetrain telemetry stopped)","src":"robot_core.follow"}
+{"ts":"2026-12-31T20:19:46.660Z","lvl":"error","evt":"task.error","task":"follow","err":"RCLError: Failed to publish: publisher's context is invalid, at ./src/rcl/publisher.c:423","_unregistered":true}
+{"ts":"2026-12-31T20:19:46.677Z","lvl":"warn","evt":"log","msg":"camera stream: capture failed: OpenCV(4.10.0) ./modules/core/src/matrix_c.cpp:190: error: (-5:Bad argument) Unknown array type in function 'cvarrToMat'","src":"robot_core.nav.stream"}
+{"ts":"2026-12-31T20:19:20.283Z","lvl":"info","evt":"session.start","mode":"display"}
+{"ts":"2026-12-31T20:19:20.995Z","lvl":"info","evt":"session.start","mode":"ros","pid":1661,"log":"logs.json","debug":true}
+{"ts":"2026-12-31T20:19:21.199Z","lvl":"warn","evt":"power.lastdip","cause":"low battery","task":"follow","tool":""}
+{"ts":"2026-12-31T20:19:21.675Z","lvl":"info","evt":"log","msg":"Opening serial port /dev/serial0 @ 115200 baud","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-31T20:19:21.677Z","lvl":"info","evt":"log","msg":"Connecting on direct UART /dev/serial0 (skipping RTS reset)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-31T20:19:21.778Z","lvl":"info","evt":"log","msg":"Connected on /dev/serial0: velocity mode confirmed via T,0,0 probe (boot frame missed)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-31T20:19:21.780Z","lvl":"info","evt":"log","msg":"motion executor started","src":"robot_core.motion_executor"}
+{"ts":"2026-12-31T20:19:23.104Z","lvl":"info","evt":"log","msg":"imu: auto-tared level at pitch=-0.66 deg, roll=-1.38 deg","src":"robot_core.sensors.imu"}
+{"ts":"2026-12-31T20:19:23.385Z","lvl":"info","evt":"log","msg":"drivetrain ready on /dev/serial0 (limit 5.0 m, velocity on)","src":"robot_drivetrain"}
+{"ts":"2026-12-31T20:19:25.686Z","lvl":"info","evt":"log","msg":"debug mode: uploading sensor data to http://roshans-mac-mini.local:8080/v1/debug/frame, session 20261231-141925","src":"robot_core.debug_upload"}
+{"ts":"2026-12-31T20:19:25.834Z","lvl":"warn","evt":"log","msg":"emergency_stop: out-of-band S sent (seq 240)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-31T20:19:25.837Z","lvl":"warn","evt":"estop","reason":"estop service","dropped":[],"interrupted":null}
+{"ts":"2026-12-31T20:19:25.894Z","lvl":"info","evt":"audio.route","mode":"room","source":"alsa_input.usb-Innomaker_Innomaker-U20CAM-1080p-WDR_SN0001-02.analog-stereo"}
+{"ts":"2026-12-31T20:19:28.745Z","lvl":"info","evt":"voice.connect","backend":"gemini-live","model":"gemini-3.8-live","role":"main","modality":"AUDIO","resumed":false}
+{"ts":"2026-12-31T20:19:28.746Z","lvl":"info","evt":"voice.connected","text":"Robot online. Voice session connected."}
+{"ts":"2026-12-31T22:58:10.146Z","lvl":"warn","evt":"log","msg":"power: battery telemetry not reachable (ESP32 H frame / PiSugar), showing --","src":"robot_core.power"}
+{"ts":"2026-12-31T22:58:20.769Z","lvl":"warn","evt":"audio.error","stage":"receive-loop","err":"event loop did not read the socket","stalled_s":14.77}
+{"ts":"2026-12-31T22:58:23.231Z","lvl":"info","evt":"voice.heard","text":"Raben, look straight."}
+{"ts":"2026-12-31T22:58:23.356Z","lvl":"warn","evt":"log","msg":"gimbal: pan limited to -90..+80 deg (wanted -90..+90) by the 500-2500 us pulse window around its 1608 us centre; re-fit the horn nearer the middle of its travel, or widen servo_min_us / servo_max_us if the servo really goes further","src":"robot_core.sensors.gimbal"}
+{"ts":"2026-12-31T22:58:23.360Z","lvl":"info","evt":"voice.tool","name":"look_straight","args":{},"ok":true,"pan":0.0,"tilt":0.0,"deltas":{"tilt":0.0,"pan":0.0}}
+{"ts":"2026-12-31T22:58:23.361Z","lvl":"info","evt":"log","msg":"tool look_straight({}) -> {'ok': True, 'pan': 0.0, 'tilt': 0.0, 'deltas': {'tilt': 0.0, 'pan': 0.0}} in 0.12s","src":"robot_core.live.agent"}
+{"ts":"2026-12-31T22:58:27.179Z","lvl":"info","evt":"voice.heard","text":"Robin, follow me."}
+{"ts":"2026-12-31T22:58:27.181Z","lvl":"info","evt":"voice.tool","name":"run_task","args":{"task":"follow","name":""},"ok":true,"starting":"follow","note":"session closing; it reopens when the task ends"}
+{"ts":"2026-12-31T22:58:27.182Z","lvl":"info","evt":"log","msg":"tool run_task({'task': 'follow', 'name': ''}) -> {'ok': True, 'starting': 'follow', 'note': 'session closing; it reopens when the task ends'} in 0.00s","src":"robot_core.live.agent"}
+{"ts":"2026-12-31T22:58:27.282Z","lvl":"info","evt":"task.start","task":"follow","name":"","_unregistered":true}
+{"ts":"2026-12-31T22:58:27.287Z","lvl":"warn","evt":"log","msg":"emergency_stop: out-of-band S sent (seq 241)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-31T22:58:27.292Z","lvl":"warn","evt":"estop","reason":"estop service","dropped":[],"interrupted":null}
+{"ts":"2026-12-31T22:58:27.379Z","lvl":"info","evt":"audio.route","mode":"room","source":"alsa_input.usb-Innomaker_Innomaker-U20CAM-1080p-WDR_SN0001-02.analog-stereo"}
+{"ts":"2026-12-31T22:58:27.767Z","lvl":"info","evt":"voice.connect","backend":"gemini-live","model":"gemini-3.8-live","role":"cancel","modality":"AUDIO","resumed":false}
+{"ts":"2026-12-31T22:58:27.813Z","lvl":"warn","evt":"log","msg":"gimbal: pan limited to -90..+80 deg (wanted -90..+90) by the 500-2500 us pulse window around its 1608 us centre; re-fit the horn nearer the middle of its travel, or widen servo_min_us / servo_max_us if the servo really goes further","src":"robot_core.sensors.gimbal"}
+{"ts":"2026-12-31T22:58:29.263Z","lvl":"info","evt":"health.preflight","checks":{"head servo power":[true,""],"ToF grids arriving":[true,"newest 0.0 s old"],"odometry pose fresh":[true,""],"Mac answering":[true,"591 ms"]}}
+{"ts":"2026-12-31T22:58:30.801Z","lvl":"warn","evt":"power.dip","n":1,"cause":"right after boot","task":"follow","tool":"","detail":"","battery":14.4,"volts":10.89,"amps":null,"temp_c":29.693,"flags":"0x50005","uptime_s":34}
+{"ts":"2026-12-31T22:58:30.806Z","lvl":"warn","evt":"power.flag","code":"P03","flags":"0x50005","temp_c":29.693}
+{"ts":"2026-12-31T22:58:31.021Z","lvl":"info","evt":"log","msg":"follow 1: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T22:58:31.316Z","lvl":"info","evt":"log","msg":"follow 2: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T22:58:31.658Z","lvl":"info","evt":"log","msg":"follow 3: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T22:58:32.004Z","lvl":"info","evt":"log","msg":"follow 4: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T22:58:32.262Z","lvl":"info","evt":"log","msg":"follow 5: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T22:58:32.681Z","lvl":"info","evt":"log","msg":"follow 6: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T22:58:32.702Z","lvl":"warn","evt":"rule","rule":"grid_unpaired","pair_s":-0.471}
+{"ts":"2026-12-31T22:58:33.044Z","lvl":"info","evt":"log","msg":"follow 7: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T22:58:33.312Z","lvl":"info","evt":"log","msg":"follow 8: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T22:58:33.909Z","lvl":"info","evt":"power.clear","dips":1,"secs":3.1}
+{"ts":"2026-12-31T22:58:34.120Z","lvl":"warn","evt":"power.dip","n":2,"cause":"right after boot","task":"follow","tool":"","detail":"searching","battery":13.3,"volts":10.85,"amps":null,"temp_c":30.667,"flags":"0x50005","uptime_s":37}
+{"ts":"2026-12-31T22:58:34.127Z","lvl":"warn","evt":"power.flag","code":"P03","flags":"0x50005","temp_c":30.18}
+{"ts":"2026-12-31T22:58:35.130Z","lvl":"info","evt":"log","msg":"follow 9: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T22:58:35.434Z","lvl":"info","evt":"log","msg":"follow 10: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T22:58:35.829Z","lvl":"info","evt":"log","msg":"follow 11: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T22:58:36.199Z","lvl":"info","evt":"log","msg":"follow 12: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T22:58:36.510Z","lvl":"info","evt":"log","msg":"follow 13: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T22:58:36.879Z","lvl":"info","evt":"log","msg":"follow 14: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T22:58:37.244Z","lvl":"info","evt":"log","msg":"follow 15: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T22:58:37.417Z","lvl":"info","evt":"power.clear","dips":2,"secs":3.3}
+{"ts":"2026-12-31T22:58:37.521Z","lvl":"info","evt":"log","msg":"follow 16: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T22:58:38.030Z","lvl":"warn","evt":"power.dip","n":3,"cause":"right after boot","task":"follow","tool":"","detail":"searching","battery":14.7,"volts":10.9,"amps":null,"temp_c":31.154,"flags":"0x50005","uptime_s":41}
+{"ts":"2026-12-31T22:58:38.033Z","lvl":"warn","evt":"power.flag","code":"P03","flags":"0x50005","temp_c":31.154}
+{"ts":"2026-12-31T22:58:38.816Z","lvl":"info","evt":"log","msg":"follow 17: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T22:58:39.186Z","lvl":"info","evt":"log","msg":"follow 18: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T22:58:40.316Z","lvl":"info","evt":"log","msg":"follow 19: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T22:58:40.650Z","lvl":"info","evt":"log","msg":"follow 20: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T22:58:41.347Z","lvl":"info","evt":"power.clear","dips":3,"secs":3.3}
+{"ts":"2026-12-31T22:58:41.554Z","lvl":"warn","evt":"power.dip","n":4,"cause":"right after boot","task":"follow","tool":"","detail":"searching","battery":13.6,"volts":10.86,"amps":null,"temp_c":31.641,"flags":"0x50005","uptime_s":45}
+{"ts":"2026-12-31T22:58:41.558Z","lvl":"warn","evt":"power.flag","code":"P03","flags":"0x50005","temp_c":32.615}
+{"ts":"2026-12-31T22:58:42.961Z","lvl":"info","evt":"log","msg":"follow 21: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T22:58:43.254Z","lvl":"info","evt":"log","msg":"follow 22: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T22:58:43.552Z","lvl":"info","evt":"log","msg":"follow 23: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T22:58:43.965Z","lvl":"info","evt":"log","msg":"follow 24: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T22:58:44.302Z","lvl":"info","evt":"log","msg":"follow 25: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T22:58:44.606Z","lvl":"info","evt":"log","msg":"follow 26: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T22:58:44.869Z","lvl":"info","evt":"power.clear","dips":4,"secs":3.3}
+{"ts":"2026-12-31T22:58:44.924Z","lvl":"info","evt":"log","msg":"follow 27: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T22:58:45.135Z","lvl":"info","evt":"log","msg":"follow 28: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T22:58:45.688Z","lvl":"warn","evt":"power.dip","n":5,"cause":"right after boot","task":"follow","tool":"","detail":"searching","battery":14.1,"volts":10.88,"amps":null,"temp_c":31.641,"flags":"0x50005","uptime_s":49}
+{"ts":"2026-12-31T22:58:45.690Z","lvl":"warn","evt":"power.flag","code":"P03","flags":"0x50005","temp_c":31.641}
+{"ts":"2026-12-31T22:58:47.333Z","lvl":"info","evt":"log","msg":"follow 29: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T22:58:47.530Z","lvl":"info","evt":"log","msg":"follow 30: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T22:58:49.023Z","lvl":"info","evt":"power.clear","dips":5,"secs":3.3}
+{"ts":"2026-12-31T22:58:49.443Z","lvl":"info","evt":"log","msg":"follow 31: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T22:58:50.052Z","lvl":"info","evt":"log","msg":"follow 32: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T22:58:50.445Z","lvl":"warn","evt":"power.dip","n":6,"cause":"right after boot","task":"follow","tool":"","detail":"searching","battery":14.4,"volts":10.89,"amps":null,"temp_c":31.641,"flags":"0x50005","uptime_s":53}
+{"ts":"2026-12-31T22:58:50.447Z","lvl":"warn","evt":"power.flag","code":"P03","flags":"0x50005","temp_c":31.641}
+{"ts":"2026-12-31T22:58:52.343Z","lvl":"info","evt":"log","msg":"follow 33: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T22:58:52.695Z","lvl":"info","evt":"log","msg":"follow 34: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T22:58:53.561Z","lvl":"info","evt":"power.clear","dips":6,"secs":3.1}
+{"ts":"2026-12-31T22:58:54.599Z","lvl":"warn","evt":"power.dip","n":7,"cause":"right after boot","task":"follow","tool":"","detail":"searching","battery":14.7,"volts":10.9,"amps":null,"temp_c":31.641,"flags":"0x50005","uptime_s":58}
+{"ts":"2026-12-31T22:58:54.605Z","lvl":"warn","evt":"power.flag","code":"P03","flags":"0x50005","temp_c":32.128}
+{"ts":"2026-12-31T22:58:54.821Z","lvl":"info","evt":"log","msg":"follow 35: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T22:58:55.331Z","lvl":"info","evt":"log","msg":"follow 36: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T22:58:55.954Z","lvl":"info","evt":"log","msg":"follow 37: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T22:58:56.632Z","lvl":"info","evt":"log","msg":"follow 38: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T22:58:56.946Z","lvl":"info","evt":"log","msg":"follow 39: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T22:58:57.689Z","lvl":"info","evt":"log","msg":"follow 40: searching -, bearing None, None m (None); nav idle ","src":"robot_core.follow"}
+{"ts":"2026-12-31T22:58:57.900Z","lvl":"info","evt":"power.clear","dips":7,"secs":3.3}
+{"ts":"2026-12-31T22:58:58.094Z","lvl":"info","evt":"log","msg":"follow 41: searching -, bearing None, None m (None); nav arrived 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T22:58:58.472Z","lvl":"info","evt":"log","msg":"follow 42: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T22:58:59.085Z","lvl":"info","evt":"log","msg":"follow 43: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T22:58:59.906Z","lvl":"info","evt":"log","msg":"follow 44: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T22:59:00.315Z","lvl":"info","evt":"log","msg":"follow 45: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T22:59:00.717Z","lvl":"info","evt":"log","msg":"follow 46: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T22:59:01.753Z","lvl":"warn","evt":"power.dip","n":8,"cause":"right after boot","task":"follow","tool":"","detail":"searching","battery":13.6,"volts":10.86,"amps":null,"temp_c":33.102,"flags":"0x50005","uptime_s":65}
+{"ts":"2026-12-31T22:59:01.755Z","lvl":"warn","evt":"power.flag","code":"P03","flags":"0x50005","temp_c":33.102}
+{"ts":"2026-12-31T22:59:02.274Z","lvl":"info","evt":"log","msg":"follow 47: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T22:59:02.554Z","lvl":"info","evt":"log","msg":"follow 48: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T22:59:02.777Z","lvl":"info","evt":"log","msg":"follow 49: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T22:59:03.070Z","lvl":"info","evt":"log","msg":"follow 50: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T22:59:03.319Z","lvl":"info","evt":"log","msg":"follow 51: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T22:59:03.722Z","lvl":"info","evt":"log","msg":"follow 52: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T22:59:03.999Z","lvl":"info","evt":"log","msg":"follow 53: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T22:59:04.332Z","lvl":"info","evt":"log","msg":"follow 54: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T22:59:04.571Z","lvl":"info","evt":"log","msg":"follow 55: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T22:59:04.847Z","lvl":"info","evt":"log","msg":"follow 56: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T22:59:05.069Z","lvl":"info","evt":"log","msg":"follow 57: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T22:59:05.102Z","lvl":"info","evt":"power.clear","dips":8,"secs":3.4}
+{"ts":"2026-12-31T22:59:05.274Z","lvl":"info","evt":"log","msg":"follow 58: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T22:59:05.463Z","lvl":"info","evt":"log","msg":"follow 59: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T22:59:05.673Z","lvl":"info","evt":"log","msg":"follow 60: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T22:59:05.900Z","lvl":"info","evt":"log","msg":"follow 61: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T22:59:06.067Z","lvl":"info","evt":"log","msg":"follow 62: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T22:59:06.324Z","lvl":"info","evt":"log","msg":"follow 63: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T22:59:06.506Z","lvl":"info","evt":"log","msg":"follow 64: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T22:59:06.720Z","lvl":"info","evt":"log","msg":"follow 65: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T22:59:06.939Z","lvl":"info","evt":"log","msg":"follow 66: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T22:59:07.228Z","lvl":"info","evt":"log","msg":"follow 67: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T22:59:07.471Z","lvl":"info","evt":"log","msg":"follow 68: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T22:59:07.945Z","lvl":"warn","evt":"power.dip","n":9,"cause":"right after boot","task":"follow","tool":"","detail":"searching","battery":14.9,"volts":10.91,"amps":null,"temp_c":33.589,"flags":"0x50005","uptime_s":71}
+{"ts":"2026-12-31T22:59:07.948Z","lvl":"warn","evt":"power.flag","code":"P03","flags":"0x50005","temp_c":33.589}
+{"ts":"2026-12-31T22:59:08.416Z","lvl":"warn","evt":"audio.error","stage":"receive-loop","err":"event loop did not read the socket","stalled_s":40.56,"repeats":3}
+{"ts":"2026-12-31T22:59:08.809Z","lvl":"info","evt":"log","msg":"follow 69: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T22:59:09.095Z","lvl":"info","evt":"log","msg":"follow 70: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T22:59:09.468Z","lvl":"info","evt":"log","msg":"follow 71: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T22:59:10.040Z","lvl":"info","evt":"log","msg":"follow 72: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T22:59:10.426Z","lvl":"info","evt":"voice.heard","text":"Cancel follow mode."}
+{"ts":"2026-12-31T22:59:10.427Z","lvl":"info","evt":"task.cancel","by":"voice","_unregistered":true}
+{"ts":"2026-12-31T22:59:10.436Z","lvl":"warn","evt":"log","msg":"emergency_stop: out-of-band S sent (seq 242)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-31T22:59:10.441Z","lvl":"warn","evt":"estop","reason":"estop service","dropped":[],"interrupted":null}
+{"ts":"2026-12-31T22:59:10.517Z","lvl":"info","evt":"voice.say","text":"\u30de\u30f3\u30b7\u30e7\u30f3","spoken":false}
+{"ts":"2026-12-31T22:59:10.545Z","lvl":"info","evt":"log","msg":"follow 73: searching -, bearing None, None m (None); nav idle 1.00 m from the goal","src":"robot_core.follow"}
+{"ts":"2026-12-31T22:59:10.656Z","lvl":"info","evt":"log","msg":"follow cancelled (voice)","src":"robot_core.follow"}
+{"ts":"2026-12-31T22:59:11.109Z","lvl":"info","evt":"power.clear","dips":9,"secs":3.2}
+{"ts":"2026-12-31T22:59:13.073Z","lvl":"info","evt":"task.end","task":"follow","ok":false,"cancelled":true,"_unregistered":true}
+{"ts":"2026-12-31T22:59:13.074Z","lvl":"info","evt":"gesture","name":"yes","text_only":true}
+{"ts":"2026-12-31T22:59:13.075Z","lvl":"info","evt":"voice.tool","name":"answer","args":{"value":"yes"},"ok":true,"gestured":true,"value":"yes","jobs":[]}
+{"ts":"2026-12-31T22:59:13.114Z","lvl":"info","evt":"audio.route","mode":"room","source":"alsa_input.usb-Innomaker_Innomaker-U20CAM-1080p-WDR_SN0001-02.analog-stereo"}
+{"ts":"2026-12-31T22:59:13.656Z","lvl":"info","evt":"voice.connect","backend":"gemini-live","model":"gemini-3.8-live","role":"main","modality":"AUDIO","resumed":true}
+{"ts":"2026-12-31T22:59:13.657Z","lvl":"info","evt":"voice.connected","text":"Robot online. Voice session connected."}
+{"ts":"2026-12-31T22:59:44.575Z","lvl":"warn","evt":"audio.error","stage":"receive-loop","err":"event loop did not read the socket","stalled_s":30.86,"repeats":2}
+{"ts":"2026-12-31T22:59:45.905Z","lvl":"info","evt":"voice.heard","text":"Rollen"}
+{"ts":"2026-12-31T22:59:45.907Z","lvl":"info","evt":"voice.say","text":"<no","spoken":false}
+{"ts":"2026-12-31T22:59:45.934Z","lvl":"info","evt":"voice.say","text":"speech>{pause}","spoken":false}
+{"ts":"2026-12-31T22:59:49.509Z","lvl":"info","evt":"voice.heard","text":"record face for Roshan"}
+{"ts":"2026-12-31T22:59:49.512Z","lvl":"info","evt":"voice.say","text":"To act, please address","spoken":false}
+{"ts":"2026-12-31T22:59:49.529Z","lvl":"info","evt":"voice.say","text":"me by name.","spoken":false}
+{"ts":"2026-12-31T22:59:54.170Z","lvl":"info","evt":"voice.heard","text":"Raben"}
+{"ts":"2026-12-31T22:59:54.178Z","lvl":"info","evt":"voice.say","text":"I'm","spoken":false}
+{"ts":"2026-12-31T22:59:54.221Z","lvl":"info","evt":"voice.say","text":"listening.","spoken":false}
+{"ts":"2026-12-31T22:59:58.770Z","lvl":"info","evt":"voice.heard","text":"Save face for Roshan."}
+{"ts":"2026-12-31T22:59:58.774Z","lvl":"info","evt":"voice.tool","name":"run_task","args":{"task":"enroll_face","name":"Roshan"},"ok":true,"starting":"enroll_face","note":"session closing; it reopens when the task ends"}
+{"ts":"2026-12-31T22:59:58.775Z","lvl":"info","evt":"log","msg":"tool run_task({'task': 'enroll_face', 'name': 'Roshan'}) -> {'ok': True, 'starting': 'enroll_face', 'note': 'session closing; it reopens when the task ends'} in 0.00s","src":"robot_core.live.agent"}
+{"ts":"2026-12-31T22:59:58.998Z","lvl":"info","evt":"task.start","task":"enroll_face","name":"Roshan","_unregistered":true}
+{"ts":"2026-12-31T22:59:59.002Z","lvl":"warn","evt":"log","msg":"emergency_stop: out-of-band S sent (seq 243)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-31T22:59:59.005Z","lvl":"warn","evt":"estop","reason":"estop service","dropped":[],"interrupted":null}
+{"ts":"2026-12-31T22:59:59.119Z","lvl":"info","evt":"audio.route","mode":"room","source":"alsa_input.usb-Innomaker_Innomaker-U20CAM-1080p-WDR_SN0001-02.analog-stereo"}
+{"ts":"2026-12-31T22:59:59.183Z","lvl":"warn","evt":"log","msg":"gimbal: pan limited to -90..+80 deg (wanted -90..+90) by the 500-2500 us pulse window around its 1608 us centre; re-fit the horn nearer the middle of its travel, or widen servo_min_us / servo_max_us if the servo really goes further","src":"robot_core.sensors.gimbal"}
+{"ts":"2026-12-31T22:59:59.817Z","lvl":"info","evt":"voice.connect","backend":"gemini-live","model":"gemini-3.8-live","role":"cancel","modality":"AUDIO","resumed":false}
+{"ts":"2026-12-31T23:00:00.116Z","lvl":"warn","evt":"log","msg":"enroll failed: camera read failed","src":"robot_core.face_tasks"}
+{"ts":"2026-12-31T23:00:01.097Z","lvl":"info","evt":"task.end","task":"enroll_face","ok":false,"cancelled":false,"_unregistered":true}
+{"ts":"2026-12-31T23:00:01.098Z","lvl":"info","evt":"gesture","name":"no","text_only":true}
+{"ts":"2026-12-31T23:00:01.099Z","lvl":"info","evt":"voice.tool","name":"answer","args":{"value":"no"},"ok":true,"gestured":true,"value":"no","jobs":[]}
+{"ts":"2026-12-31T23:00:01.133Z","lvl":"info","evt":"audio.route","mode":"room","source":"alsa_input.usb-Innomaker_Innomaker-U20CAM-1080p-WDR_SN0001-02.analog-stereo"}
+{"ts":"2026-12-31T23:00:01.623Z","lvl":"info","evt":"voice.connect","backend":"gemini-live","model":"gemini-3.8-live","role":"main","modality":"AUDIO","resumed":true}
+{"ts":"2026-12-31T23:00:01.624Z","lvl":"info","evt":"voice.connected","text":"Robot online. Voice session connected."}
+{"ts":"2026-12-31T23:00:06.240Z","lvl":"info","evt":"voice.heard","text":"Robin enroll face for Roshan."}
+{"ts":"2026-12-31T23:00:06.243Z","lvl":"info","evt":"voice.tool","name":"run_task","args":{"name":"Roshan","task":"enroll_face"},"ok":true,"starting":"enroll_face","note":"session closing; it reopens when the task ends"}
+{"ts":"2026-12-31T23:00:06.244Z","lvl":"info","evt":"log","msg":"tool run_task({'name': 'Roshan', 'task': 'enroll_face'}) -> {'ok': True, 'starting': 'enroll_face', 'note': 'session closing; it reopens when the task ends'} in 0.00s","src":"robot_core.live.agent"}
+{"ts":"2026-12-31T23:00:06.372Z","lvl":"info","evt":"task.start","task":"enroll_face","name":"Roshan","_unregistered":true}
+{"ts":"2026-12-31T23:00:06.385Z","lvl":"warn","evt":"log","msg":"emergency_stop: out-of-band S sent (seq 244)","src":"robot_core.drivetrain.arduino_bridge"}
+{"ts":"2026-12-31T23:00:06.405Z","lvl":"warn","evt":"estop","reason":"estop service","dropped":[],"interrupted":null}
+{"ts":"2026-12-31T23:00:06.496Z","lvl":"info","evt":"audio.route","mode":"room","source":"alsa_input.usb-Innomaker_Innomaker-U20CAM-1080p-WDR_SN0001-02.analog-stereo"}
+{"ts":"2026-12-31T23:00:06.546Z","lvl":"warn","evt":"log","msg":"gimbal: pan limited to -90..+80 deg (wanted -90..+90) by the 500-2500 us pulse window around its 1608 us centre; re-fit the horn nearer the middle of its travel, or widen servo_min_us / servo_max_us if the servo really goes further","src":"robot_core.sensors.gimbal"}
+{"ts":"2026-12-31T23:00:06.853Z","lvl":"info","evt":"voice.connect","backend":"gemini-live","model":"gemini-3.8-live","role":"cancel","modality":"AUDIO","resumed":false}
+{"ts":"2026-12-31T23:00:08.138Z","lvl":"warn","evt":"power.dip","n":10,"cause":"low battery","task":"enroll_face","tool":"","detail":"","battery":14.9,"volts":10.91,"amps":null,"temp_c":34.563,"flags":"0x50005","uptime_s":131}
+{"ts":"2026-12-31T23:00:08.141Z","lvl":"warn","evt":"power.flag","code":"P03","flags":"0x50005","temp_c":34.563}
+{"ts":"2026-12-31T23:00:11.450Z","lvl":"info","evt":"power.clear","dips":10,"secs":3.3}
+{"ts":"2026-12-31T23:00:18.360Z","lvl":"warn","evt":"power.dip","n":11,"cause":"low battery","task":"enroll_face","tool":"","detail":"whole face not in view","battery":13.1,"volts":10.84,"amps":null,"temp_c":35.05,"flags":"0x50005","uptime_s":141}
+{"ts":"2026-12-31T23:00:18.364Z","lvl":"warn","evt":"power.flag","code":"P03","flags":"0x50005","temp_c":35.05}
+{"ts":"2026-12-31T23:00:21.480Z","lvl":"info","evt":"power.clear","dips":11,"secs":3.1}
+{"ts":"2026-12-31T23:00:24.733Z","lvl":"warn","evt":"power.dip","n":12,"cause":"low battery","task":"enroll_face","tool":"","detail":"whole face not in view","battery":11.8,"volts":10.79,"amps":null,"temp_c":35.05,"flags":"0x50005","uptime_s":148}
+{"ts":"2026-12-31T23:00:24.734Z","lvl":"warn","evt":"power.flag","code":"P03","flags":"0x50005","temp_c":35.05}
+{"ts":"2026-12-31T23:00:28.032Z","lvl":"info","evt":"power.clear","dips":12,"secs":3.3}
+{"ts":"2026-12-31T23:00:29.657Z","lvl":"warn","evt":"power.dip","n":13,"cause":"low battery","task":"enroll_face","tool":"","detail":"whole face not in view","battery":13.3,"volts":10.85,"amps":null,"temp_c":36.024,"flags":"0x50005","uptime_s":153}
+{"ts":"2026-12-31T23:00:29.661Z","lvl":"warn","evt":"power.flag","code":"P03","flags":"0x50005","temp_c":36.024}
+{"ts":"2026-12-31T23:00:31.214Z","lvl":"warn","evt":"log","msg":"debug mode: upload failed (ReadTimeout: HTTPConnectionPool(host='roshans-mac-mini.local', port=8080): Read timed out. (read timeout=1.0)); retrying every 5 s","src":"robot_core.debug_upload"}
+{"ts":"2026-12-31T23:00:32.936Z","lvl":"info","evt":"power.clear","dips":13,"secs":3.3}
+{"ts":"2026-12-31T23:00:36.293Z","lvl":"info","evt":"log","msg":"debug mode: uploads to the Mac work again","src":"robot_core.debug_upload"}
+{"ts":"2026-12-31T23:00:39.526Z","lvl":"warn","evt":"log","msg":"enroll: only 1 usable frames, nothing saved","src":"robot_core.face_tasks"}
+{"ts":"2026-12-31T23:00:40.997Z","lvl":"info","evt":"task.end","task":"enroll_face","ok":false,"cancelled":false,"_unregistered":true}
+{"ts":"2026-12-31T23:00:40.998Z","lvl":"info","evt":"gesture","name":"no","text_only":true}
+{"ts":"2026-12-31T23:00:40.999Z","lvl":"info","evt":"voice.tool","name":"answer","args":{"value":"no"},"ok":true,"gestured":true,"value":"no","jobs":[]}
+{"ts":"2026-12-31T23:00:41.032Z","lvl":"info","evt":"audio.route","mode":"room","source":"alsa_input.usb-Innomaker_Innomaker-U20CAM-1080p-WDR_SN0001-02.analog-stereo"}
+{"ts":"2026-12-31T23:00:41.459Z","lvl":"info","evt":"voice.connect","backend":"gemini-live","model":"gemini-3.8-live","role":"main","modality":"AUDIO","resumed":true}
+{"ts":"2026-12-31T23:00:41.460Z","lvl":"info","evt":"voice.connected","text":"Robot online. Voice session connected."}
