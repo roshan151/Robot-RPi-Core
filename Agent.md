@@ -2,34 +2,38 @@
 
 Maintained by the scheduled review task. Not for coding agents (see AGENTS.md).
 
-**Last run:** 2026-12-22
+**Last run:** 2026-12-31
 
 ## Reviewed
 
 | Repo | Path / scope | Date | Status |
 |---|---|---|---|
-| Robot-RPi-Core | uncommitted (agy): ESP32 firmware swap, power/toggle modes, UART2, lens correction, camera_tilt_offset, explore mission (orbit_near, stuck back-out), ToF timeout, nav_bump_g, tof_floor | 2026-12-22 | reviewed, concerns below |
-| Vision-And-Planning | uncommitted (agy): TSDF/recon build endpoints removed (MapAnything), camera_tilt_offset + hfov per frame, follow ToF preference, recon frame adoption on merge/name | 2026-12-22 | OK — contract matches Pi side |
-| Monitoring-Service | uncommitted: calibrate_and_apply camera (lens) -> robot.yaml camera_K/dist/model; new test_* scripts | 2026-12-22 | skimmed; keys match lens.py |
-| Web-App | files changed Nov 26–Dec 1 (MapAnything Build 3-D, routes, WallView) | 2026-12-22 | OK — reads maps/recon/<name>-m<i>.ply/.status.json as Vision README says |
+| Robot-RPi-Core | agy work up to Dec 22 (ESP32 swap, power/toggle modes, lens, explore mission, ToF) — now committed | 2026-12-22 | reviewed, concerns below |
+| Robot-RPi-Core | commits Dec 24–31: ESP32 wake on Pi-alive, power.py probe "none" → start nothing, tilt_invert false, camera_rotate_deg −90 (portrait 1080×1920, hfov 50.5), tof_tilt 180, enroll lost-face search, follow search-turn hold, room-mic "Robin" rule relaxed, USB camera read retry | 2026-12-31 | reviewed; geometry consistent end to end (Pi + Vision use frame width + per-frame hfov); concerns below |
+| Vision-And-Planning | uncommitted (files ≤ Dec 1): TSDF/recon removed (MapAnything), tilt offset + hfov per frame, follow ToF preference | 2026-12-22 | OK; unchanged since, still uncommitted |
+| Monitoring-Service | uncommitted (files ≤ Dec 20): calibrate_and_apply camera lens, new test_* scripts | 2026-12-22 | OK; unchanged since, still uncommitted |
+| Web-App | files changed Nov 26–Dec 1 | 2026-12-22 | OK; nothing newer on Dec 31 |
 
 ## Open concerns
 
-- **start_robot.sh Mode A loop/poweroff** (RPi-Core): any explorer exit (incl. vision service down at start) ends the launch → `task-done` → Pi powers off. If `ros2 launch` exits non-zero, `set -e` skips task-done and systemd `Restart=on-failure` reruns auto → explore again (possible relaunch loop).
-- **Lens correction CPU** (RPi-Core `sensors/camera.py`): once camera_K is set, every 1920x1080 frame is cv2.remap'ed on the Pi 4 (cost vs. "keep Pi load minimal"); `lores` is made from the *uncorrected* frame, so lores and main differ in geometry.
-- **Velocity feed-forward not re-tuned** (robot.yaml): velocity_pwm_min/per_mps still at old values after moving DRV8871s to direct 3S LiPo; run `calibrate_and_apply.py drive` before driving.
-- **orbit_near_m: 1.5 default** (explore): Phase A now photographs plants mid-mapping, a shift from the "map cleanly first, orbit in Phase B" split (`orbit_after_map`); confirm intended. Camera pans per scan half 3→5 also slows anchor scans.
-- Minor: ESP32 power state written to /tmp/robot-esp32-power.json every 1 s (SD writes if /tmp isn't tmpfs). Vision settings.py comment says camera_tilt_offset is "not for SLAM" but nav_api now feeds it to vslam.
+- **Room-mic "Robin" rule relaxed** (RPi-Core `settings.py` ROOM_MIC_RULE, Dec 31): follow-ups, face requests and sound-alikes now act without the name; recorded decision was "room mic: only acts when addressed as Robin" (stop exempt). Confirm intended; more TV/bystander false triggers possible (moving still needs the name).
+- **start_robot.sh Mode A** (RPi-Core): any explorer exit (incl. vision service down) → task-done → Pi powers off; a non-zero `ros2 launch` exit under `set -e` skips task-done and systemd reruns auto → possible explore relaunch loop. (No-ESP32-answer now exits 1 and systemd retries, intentional.)
+- **Pi CPU per frame** (RPi-Core `sensors/camera.py`): every 1080p frame is now cv2.rotate'd (−90) and, once camera_K is set, cv2.remap'ed; weigh against "keep Pi load minimal". Lens calibration must be redone in portrait (an old landscape calib is skipped with a warning).
+- **Follow search turn** (RPi-Core `follow.py`): up to 10 s (TURN_S) of frames ignored while turning; a person reappearing is not tracked until the turn ends.
+- **Portrait vs old data** (Vision): VS_CAMERA_CALIB_W/H default 1920×1080 — if fx/fy are ever set via env, vslam scales them non-uniformly onto 1080×1920 frames; saved visual-SLAM/recon data from landscape frames may not relocalise well.
+- **Velocity feed-forward not re-tuned** after DRV8871s went to direct 3S LiPo (robot.yaml velocity_pwm_*); run `calibrate_and_apply.py drive`. Battery also reported failing Dec 30.
+- **orbit_near_m: 1.5** (explore Phase A photographs mid-mapping vs. "map first, orbit in Phase B"): confirm intended.
+- Minor: robot.yaml tilt_invert comment still says "flipped"; /tmp/robot-esp32-power.json written every 1 s; Vision settings.py says camera_tilt_offset "not for SLAM" but vslam uses it.
 
 ## Docs updated
 
 | Date | File | Reason |
 |---|---|---|
-| 2026-12-22 | Robot-RPi-Core/README.md | start_robot.sh default is now auto (ESP32 toggle), not Mode B |
-| 2026-12-22 | Robot-RPi-Core/README-SETUP.md | Arduino flash section → ESP32 firmware/esp32, v11 stamp, /dev/serial0; hand-run uses `command` |
-| 2026-12-22 | Robot-RPi-Core/docs/PLAN.md | layout tree firmware path; as-built note: Mode A powers off after explore |
+| 2026-12-22 | README.md, README-SETUP.md, docs/PLAN.md | start_robot auto mode, ESP32 flashing, Mode A poweroff |
+| 2026-12-31 | docs/EXPLORE-DESIGN.md | camera upright row: USB 180° in software + camera_rotate_deg −90 → portrait frames, hfov across the picture |
+| 2026-12-31 | docs/USB-CAMERA-MIC.md | room-mic rule exceptions (follow-ups, face requests); hfov measurement note for the rotated camera |
 
 ## Next up
 
-- Commit the agy changes, then start Step-3 rotation: `robot_core/nav/controller.py` + `nav/costmap.py` (core navigation), then `robot_core/follow.py`, `robot_core/power.py`, `terrain.py`.
-- Web-App baseline for next run: changes after 2026-12-22.
+- Step-3 rotation: `robot_core/nav/controller.py` + `nav/costmap.py` (core navigation), then `robot_core/power.py` (full read), `terrain.py`.
+- Baselines for next run: RPi-Core HEAD 6848937; Web-App changes after 2026-12-31.

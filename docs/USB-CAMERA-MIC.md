@@ -10,7 +10,7 @@ Audio follows one rule:
 | Buds connected (their mic is up) | Buds not connected |
 |---|---|
 | **Buds mode** — buds for everything: their mic for voice, their speaker for the robot's voice | **Room mode** — the camera's built-in mic for voice |
-| Every command is acted on, as today | Only commands that **address the robot as "Robin"** are acted on. "Stop" always works, name or not |
+| Every command is acted on, as today | Only commands that **address the robot as "Robin"** are acted on. "Stop" always works, name or not. Since Dec 31 also without the name: a direct follow-up to what it just did, and face requests (remember/register a face, "do you know…") |
 
 Status: **implemented** (code, config, `check_audio.sh`, tests). The hardware
 and Pi setup in Part 3 are still to do.
@@ -23,7 +23,7 @@ and Pi setup in Part 3 are still to do.
 |---|---|
 | Camera | USB only, on the gimbal. `camera_backend: "opencv"` |
 | Which mic | Buds when their mic is available, else the camera mic |
-| When the robot acts | Buds: every command. Room mic: only when addressed as "Robin" (stop exempt) |
+| When the robot acts | Buds: every command. Room mic: only when addressed as "Robin" (stop, direct follow-ups and face requests exempt; driving/following/exploring always need the name unless a follow-up) |
 | How the mic is chosen in code | PipeWire's default input, set by the robot at every session start. `ROBOT_AUDIO_INPUT_DEVICE` stays blank |
 | Mic change mid-session | The main session ends cleanly, the robot brakes, and it reconnects with the right mic and rules |
 | Cancel listener during tasks | Uses the same mic choice; its prompt is unchanged ("stop" never needs the name) |
@@ -92,6 +92,10 @@ def poll_interval() -> float   # 30 s for 5 min after start, then 120 s
   > can be anywhere in the sentence. Without your name, do nothing at all: no
   > move, no gesture, no task. The one exception is stop: call stop() for any
   > "stop", "wait" or "hold on", with or without your name.
+
+  (Paraphrase of the Dec 31 wording; `robot_core/settings.py` is the source. It
+  now also accepts sound-alikes of "Robin", a direct follow-up to the last
+  request, and face requests without the name; moving still needs the name.)
 
 ### 1.4 `robot_core/live/agent.py` (≈25 lines)
 
@@ -315,7 +319,7 @@ bash
    sudo systemctl stop robot-voice
    cd ~/Robot-RPi-Core && python -m robot_core.sensors.gimbal home
 Set up: the robot facing a flat wall, camera square to it, with the lens exactly 1.50 m from the wall (measure from the lens). Tape a tape measure across the wall, level, at camera height.
-Take a photo at the size follow uses (1920×1080):
+Take a photo at the size follow uses (1920×1080 from the sensor; with `camera_rotate_deg` ±90 the robot's pictures are 1080×1920, so `hfov_deg` in robot.yaml is the FOV across the short side — 80° here gives 50.5°):
 bash
    v4l2-ctl -d /dev/video0 --set-fmt-video=width=1920,height=1080,pixelformat=MJPG \
      --stream-mmap --stream-count=1 --stream-to=fov.jpg

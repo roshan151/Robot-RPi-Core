@@ -23,7 +23,7 @@ see Part 0.
 | `slam_toolbox` on the Pi (Phase 7) | **Keyframe SLAM on the Mac** (`Vision-And-Planning/vision_service/slam.py`) | A single-beam scan takes ~20 s; that is batch SLAM, not a streaming problem. The Mac has the CPU, keeps the map next to the plant register, and renders it |
 | Pan limited to ±90° (VISION-DESIGN 4.5) | **Pan ±90°, tilt ±45°**, clamped in the driver, parked at the start position on every shutdown | Final mechanical limits |
 | Frontier explorer on the Pi from `/map` | Frontiers and paths come back from the Mac with every keyframe; the Pi follows them with the existing `/drive` and `/turn` actions | Keeps the Pi thin; paths are computed on the same map the scan was matched into |
-| Camera upright | Mounted **inverted**; rotated 180° in the ISP (`Transform(hflip, vflip)`) so every consumer sees an upright image for free | — |
+| Camera upright | Mounted **inverted**; rotated 180° in the ISP (`Transform(hflip, vflip)`) so every consumer sees an upright image for free. USB camera: the 180° is done in software, plus `camera_rotate_deg` (Dec 31: −90, the camera sits sideways in the new head, so frames are **1080×1920 portrait** and `hfov_deg` is the FOV across that picture, 50.5°) | — |
 
 | One level beam; one range per plant; plants placed in 2-D | With the 8x8 ToF fitted (`tof_fitted`): each keyframe carries wall rays, **free-space rays**, **low obstacles**, **drops** and **every reading as a 3-D point**; plants are placed in **3-D** (map x, y and pot height), so a plant stand holds several plants at one spot. See Part 4b | The ToF sees 64 directions at once, floor to above head height |
 
