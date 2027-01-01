@@ -6,7 +6,10 @@ Two streams, one capture (VISION-DESIGN rule "capture high, send low"):
 
 The mount is inverted, so the image is rotated 180° *in the ISP*
 (picamera2 `Transform(hflip=1, vflip=1)`): free, and every consumer — the
-detector, the photos, the motion check — sees an upright image. Note that
+detector, the photos, the motion check — sees an upright image. A camera also
+mounted on its side adds `rotate_deg` (robot.yaml camera_rotate_deg): a quarter
+turn makes the picture portrait, so hfov_deg must be the field of view across THAT
+picture. `main_size` stays the size asked of the sensor. Note that
 picamera2's "RGB888" is BGR in memory, which is exactly what OpenCV wants.
 
 Falls back to OpenCV's VideoCapture (with a software flip) on a laptop or with
@@ -30,6 +33,7 @@ from .. import debug_upload
 
 log = logging.getLogger(__name__)
 FRAME_TIMEOUT_S = 4.0       # no frame for this long: the sensor link stalled, so restart the camera once
+USB_READS = 5               # bad USB reads in a row before the camera is reopened (and again before giving up)
 
 
 @dataclass(frozen=True)
@@ -47,10 +51,13 @@ class Camera:
     def __init__(self, main_size: Tuple[int, int] = (1920, 1080),
                  lores_size: Tuple[int, int] = (320, 240),
                  inverted: bool = True, backend: str = "auto", index: int = 0,
-                 calib: Optional[dict] = None) -> None:
+                 calib: Optional[dict] = None, rotate_deg: int = 0) -> None:
         from ..lens import Undistorter
         self.undistort = Undistorter(calib)        # lens correction (robot_core/lens.py); None: frames as the lens gives them
         self.inverted = inverted
+        # Clockwise quarter turns still to do in software: the ISP already did the 180 on the ribbon camera.
+        self._turn_isp, self._turn_usb = rotate_deg % 360, (rotate_deg + (180 if inverted else 0)) % 360
+        self._closed = False
         self.lores_size, self.main_size = lores_size, main_size
         self._seq = 0
         self._lock = threading.Lock()
@@ -65,20 +72,44 @@ class Camera:
                     raise
                 log.warning("camera: picamera2 unavailable (%s); falling back to OpenCV", exc)
         if self._picam is None:
-            import cv2
-            params = [cv2.CAP_PROP_FOURCC, cv2.VideoWriter_fourcc(*"MJPG"),
-                      cv2.CAP_PROP_FRAME_WIDTH, main_size[0], cv2.CAP_PROP_FRAME_HEIGHT, main_size[1],
-                      cv2.CAP_PROP_BUFFERSIZE, 1]
-            # V4L2 by name, the format given at open so the stream is set up once. Left to
-            # choose, OpenCV on the Pi took GStreamer: ~9 s to open, and it ignored MJPG and
-            # the buffer size (so 1080p came as raw frames, ~0.4 s each).
-            self._cap = cv2.VideoCapture(index, cv2.CAP_V4L2, params)
-            if not self._cap.isOpened():                    # no V4L2 (a laptop): the default backend
-                self._cap = cv2.VideoCapture(index)
-                for prop, value in zip(params[::2], params[1::2]):
-                    self._cap.set(prop, value)
-            if not self._cap.isOpened():
-                raise RuntimeError(f"cannot open camera {index}")
+            self._index = index
+            self._open_usb()
+
+    def _open_usb(self) -> None:
+        import cv2
+        index, main_size = self._index, self.main_size
+        params = [cv2.CAP_PROP_FOURCC, cv2.VideoWriter_fourcc(*"MJPG"),
+                  cv2.CAP_PROP_FRAME_WIDTH, main_size[0], cv2.CAP_PROP_FRAME_HEIGHT, main_size[1],
+                  cv2.CAP_PROP_BUFFERSIZE, 1]
+        # V4L2 by name, the format given at open so the stream is set up once. Left to
+        # choose, OpenCV on the Pi took GStreamer: ~9 s to open, and it ignored MJPG and
+        # the buffer size (so 1080p came as raw frames, ~0.4 s each).
+        self._cap = cv2.VideoCapture(index, cv2.CAP_V4L2, params)
+        if not self._cap.isOpened():                    # no V4L2 (a laptop): the default backend
+            self._cap = cv2.VideoCapture(index)
+            for prop, value in zip(params[::2], params[1::2]):
+                self._cap.set(prop, value)
+        if not self._cap.isOpened():
+            raise RuntimeError(f"cannot open camera {index}")
+
+    def _read_usb(self, fresh: bool = False) -> np.ndarray:
+        """The next USB frame (`fresh`: not the one queued before this call). One bad read must not end a
+        task (Dec 31: enroll died on its first): try again briefly, then reopen the camera once, then raise."""
+        for attempt in range(2 * USB_READS):
+            if self._closed:
+                break
+            if attempt == USB_READS:
+                log.warning("camera: %d bad reads, reopening it", USB_READS)
+                self._cap.release()
+                time.sleep(0.3)
+                self._open_usb()
+            if fresh:
+                self._cap.grab()
+            ok, img = self._cap.read()
+            if ok and img is not None and img.size:
+                return img
+            time.sleep(0.1)
+        raise RuntimeError("camera read failed")
 
     def _start(self) -> None:
         from libcamera import Transform
@@ -124,15 +155,13 @@ class Camera:
                 finally:
                     req.release()
                 lores = np.ascontiguousarray(yuv[: self.lores_size[1], : self.lores_size[0]])
+                turn = self._turn_isp
             else:
-                self._cap.grab()                            # drop the frame queued before this call
-                ok, main = self._cap.read()
-                if not ok:
-                    raise RuntimeError("camera read failed")
-                if self.inverted:
-                    main = cv2.flip(main, -1)
+                main = self._read_usb(fresh=True)
                 small = cv2.resize(main, self.lores_size, interpolation=cv2.INTER_AREA)
                 lores = cv2.cvtColor(small, cv2.COLOR_BGR2GRAY)
+                turn = self._turn_usb
+            main, lores = _turned(main, turn), _turned(lores, turn)
             main = self.undistort(main)
             self._seq += 1
             frame = Frame(self._seq, time.monotonic(), main, lores, pan, tilt, settled)
@@ -150,24 +179,30 @@ class Camera:
                     yuv = req.make_array("lores")
                 finally:
                     req.release()
-                return time.monotonic(), np.ascontiguousarray(
-                    yuv[: self.lores_size[1], : self.lores_size[0]])
-            ok, main = self._cap.read()
-            if not ok:
-                raise RuntimeError("camera read failed")
-            # Downsample before color-convert and 180-deg flip: avoids processing 6 MB 1080p buffers on Pi 4B.
+                return time.monotonic(), _turned(np.ascontiguousarray(
+                    yuv[: self.lores_size[1], : self.lores_size[0]]), self._turn_isp)
+            main = self._read_usb()
+            # Downsample before color-convert and turning: avoids processing 6 MB 1080p buffers on Pi 4B.
             small = cv2.resize(main, self.lores_size, interpolation=cv2.INTER_NEAREST)
             grey = cv2.cvtColor(small, cv2.COLOR_BGR2GRAY)
-            if self.inverted:
-                grey = cv2.flip(grey, -1)
-            return time.monotonic(), grey
+            return time.monotonic(), _turned(grey, self._turn_usb)
 
     def close(self) -> None:
+        self._closed = True                                 # a capture still retrying must not reopen it
         if self._picam is not None:
             self._picam.stop()
             self._picam.close()
         if self._cap is not None:
-            self._cap.release()
+            with self._lock:                                # not under a read in progress
+                self._cap.release()
+
+
+def _turned(img: np.ndarray, deg: int) -> np.ndarray:
+    """`img` turned clockwise by deg (0, 90, 180 or 270)."""
+    if not deg:
+        return img
+    import cv2
+    return cv2.rotate(img, {90: cv2.ROTATE_90_CLOCKWISE, 180: cv2.ROTATE_180, 270: cv2.ROTATE_90_COUNTERCLOCKWISE}[deg])
 
 
 def jpeg(img: np.ndarray, long_edge: Optional[int] = 640, quality: int = 85) -> bytes:

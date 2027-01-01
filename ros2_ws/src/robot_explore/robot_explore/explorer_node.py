@@ -250,6 +250,7 @@ class ExplorerNode(Node):
         p("camera_dist", [0.0, 0.0, 0.0, 0.0, 0.0])
         p("camera_model", "pinhole")
         p("camera_inverted", True)
+        p("camera_rotate_deg", 0)
         p("camera_backend", "auto")
         p("camera_index", 0)
         p("head_height_m", 0.25)
@@ -289,6 +290,7 @@ class ExplorerNode(Node):
         else:
             self.lidar = TFLuna(v("tfluna_port"))
         self.camera = Camera(main_size=tuple(v("camera_main_size")), inverted=bool(v("camera_inverted")),
+                             rotate_deg=int(v("camera_rotate_deg")),
                              backend=v("camera_backend"), index=int(v("camera_index")),
                              calib=lens.from_params({n: v(n) for n in ("camera_calib_size", "camera_K", "camera_dist",
                                                                        "camera_model")}))

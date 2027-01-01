@@ -53,6 +53,8 @@ WALK_MPS = 0.6                  # how fast a tracked person may have moved, for 
 PERSON_CLEAR_M = 0.35           # round the person: their legs, not an obstacle
 RANGE_JUMP_M = 0.4              # a ToF range this much nearer than the tracked person is something in front of them
 TOF_PAIR_S = 0.35               # a ToF grid further than this in time from the camera frame does not range its boxes
+TURN_DONE_RAD = math.radians(15) # a search turn asked by the Mac ends this close to its heading...
+TURN_S = 10.0                   # ...or after this long (held by furniture, tracks slipping)
 WALK_MAX_MPS = 1.5              # nobody moves faster: a tracked jump beyond this (+0.5 m) is rule goal_jump
 
 Pose = Tuple[float, float, float]   # x, y (m), heading (rad, CCW) in the odometry frame
@@ -199,12 +201,24 @@ def follow(camera, vision: VisionClient, motion, name: str = "", head=None,
     lost_done = False                                     # went there already, this loss
     lost_xy = lost_dir = None                             # where to go when lost, and which way they walked
     lost_face: Optional[float] = None                     # when it began turning to face their way
+    turning: Optional[Tuple[float, Tuple[float, float], float]] = None   # a search turn: (heading, goal, give up at)
     t0, seq, last_frame = clock(), 0, 0
     watchdog = health.Watchdog(head, nav.pose)
     try:
         while clock() - t0 < seconds and not task_cancel.requested():
             frame, here = stream.latest(newer_than=last_frame)
             last_frame = frame.seq
+            if turning is not None:
+                # The Mac asks for a turn once and its next answer would cancel it (Dec 31: 4 to 14 deg of each 180).
+                # Finish it first; no steps meanwhile, or its head sweep would be over before the robot faces that way.
+                mode, reasons = watchdog.update()
+                if mode == "stop":
+                    raise RuntimeError("; ".join(reasons))
+                if clock() < turning[2] and not (here and abs(_wrap(turning[0] - here[2])) < TURN_DONE_RAD):
+                    nav.set_goal(turning[1], keep_m=1.0)   # renewed, or nav drops it
+                    continue
+                turning = None
+                nav.set_goal(None)
             seq += 1
             h, w = frame.main.shape[:2]
             grid = head.lidar.grid()
@@ -306,8 +320,11 @@ def follow(camera, vision: VisionClient, motion, name: str = "", head=None,
                 look = res.get("head") or [0, 0]          # the Mac's search sweep: the robot stands, the head looks
                 nav.set_goal(None)
                 if res.get("turn_deg") and here:          # they were behind it: turn that way (+ right)
-                    a = here[2] - math.radians(res["turn_deg"])
-                    nav.set_goal((here[0] + math.cos(a), here[1] + math.sin(a)), keep_m=1.0)
+                    # Never quite 180: there left and right are equally near and it could dither between them.
+                    a = _wrap(here[2] - math.radians(max(-170.0, min(170.0, res["turn_deg"]))))
+                    turning = (a, (here[0] + math.cos(a), here[1] + math.sin(a)), clock() + TURN_S)
+                    nav.set_goal(turning[1], keep_m=1.0)
+                    status.detail("turning to look")
                 nav.look(look[0], settings.FOLLOW_TILT_DEG + look[1])
             if mode == "degraded" and any(r.startswith("no ToF") for r in reasons):
                 nav.set_goal(None)                        # no obstacle sensing: stand rather than drive blind

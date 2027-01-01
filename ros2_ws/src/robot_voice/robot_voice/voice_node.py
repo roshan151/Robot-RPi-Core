@@ -121,7 +121,7 @@ def _run_task(task: str, name: str) -> bool:
     with open(os.path.join(get_package_share_directory("robot_bringup"), "config", "robot.yaml")) as f:
         p = yaml.safe_load(f)["/explorer"]["ros__parameters"]
     camera = Camera(main_size=tuple(p.get("face_camera_size", (640, 480))),
-                    inverted=bool(p.get("camera_inverted", True)),
+                    inverted=bool(p.get("camera_inverted", True)), rotate_deg=int(p.get("camera_rotate_deg", 0)),
                     backend=p.get("camera_backend", "auto"), index=int(p.get("camera_index", 0)),
                     calib=lens.from_params(p))
     gimbal = head = lidar = None

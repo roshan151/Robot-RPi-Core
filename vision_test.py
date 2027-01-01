@@ -45,7 +45,8 @@ def frames():
     cfg = params_from_robot_yaml()
     cam = Camera(main_size=(1280, 720), backend=cfg.get("camera_backend", "auto"),
                  index=a.camera if a.camera is not None else int(cfg.get("camera_index", 0)),
-                 inverted=bool(cfg.get("camera_inverted", True)))
+                 inverted=bool(cfg.get("camera_inverted", True)),
+                 rotate_deg=int(cfg.get("camera_rotate_deg", 0)))
     seq = 0
     while cv2.waitKey(1) & 0xFF != ord("q"):
         yield (seq := seq + 1), cam.capture().main

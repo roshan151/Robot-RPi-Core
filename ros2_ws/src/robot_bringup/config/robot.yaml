@@ -163,7 +163,7 @@
                                # ToF's serial port, best its fixed name from `ls /dev/serial/by-id/`
     tof_bus: 1                 # I2C bus (1 = GPIO2/3, shared with the IMU); not used on USB
     tof_addr: 51               # 0x33, both address switches as shipped; not used on USB
-    tof_tilt: 90               # board turned on its side: 90 = a quarter-turn clockwise seen from behind the head
+    tof_tilt: 180              # Dec 31 (new head; was 90): checked on people in recorded follow frames. Board turned on its side: 90 = a quarter-turn clockwise seen from behind the head
                                # (its top edge to the robot's right), -90 = anticlockwise, 0 = upright. Multiples of 90
     tof_range_scale: 1.0       # calibrate.py drive (Monitoring-Service): true = scale * reading + offset
     tof_range_offset_m: -0.0025
@@ -205,6 +205,8 @@
     camera_main_size: [1920, 1080]   # explore photos
     face_camera_size: [1920, 1080]   # enroll / match / follow (was [640, 480] for the V2)
     camera_inverted: true      # mounted upside down: rotated 180 deg (ISP on the ribbon camera, software on USB)
+    camera_rotate_deg: -90     # and then turned this much more to stand upright (+ clockwise; 0, 90, -90, 180).
+                               # Dec 31: the camera sits sideways in the new head, so pictures are 1080x1920
     head_tilt_offset_deg: 21.0 # the head (camera and ToF) looks this far UP at tilt 0, its straight position
     camera_tilt_offset_deg: 10.0   # the CAMERA looks this much further up than the head (the ToF keeps the head's);
                                # sent to the Mac with every frame. Re-measure (0 first) after the lens calibration
@@ -214,7 +216,8 @@
     tof_self_zones: "7,0:0.22 7,1:0.15 7,2:0.15 7,3:0.15 6,0:0.30"   # ToF zones (row,col: metres) that see the
                                # robot itself: nearer readings there are ignored. 2026-11-19 door run: (7,0) read
                                # 0.10-0.17, (6,0) 0.20-0.25, (7,1..3) 0.06-0.11 with nothing there; they braked it
-    hfov_deg: 80.0             # USB HD: measured 2026-11-10 (1 m of tape = 764 px at 1.5 m). The lens bends
+    hfov_deg: 50.5             # ACROSS the upright picture: the lens' 80 deg (measured 2026-11-10: 1 m of tape =
+                               # 764 px at 1.5 m) is now its height. Back to 80.0 if camera_rotate_deg is 0. The lens bends
                                # (fisheye-like): ~105 at the edges, but the angle maths uses the centre. V2 was 66
     camera_calib_size: [0, 0]  # lens calibration (Monitoring-Service calibrate_and_apply.py camera); zeros: none,
     camera_K: [0.0, 0.0, 0.0, 0.0]          # frames used as the lens gives them. Set: every frame is corrected to a

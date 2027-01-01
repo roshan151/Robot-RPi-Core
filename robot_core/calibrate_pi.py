@@ -219,7 +219,7 @@ class Rig:
         def camera():
             from robot_core.sensors.camera import Camera
             cam = Camera(main_size=tuple(self.ex.get("face_camera_size", (640, 480))),
-                         inverted=bool(self.ex.get("camera_inverted", True)),
+                         inverted=bool(self.ex.get("camera_inverted", True)), rotate_deg=int(self.ex.get("camera_rotate_deg", 0)),
                          backend=self.ex.get("camera_backend", "auto"), index=int(self.ex.get("camera_index", 0)))
             try:
                 f = cam.capture()
@@ -236,7 +236,7 @@ class Rig:
         if getattr(self, "_raw_cam", None) is None:
             self.look(0.0, 0.0)
             self._raw_cam = Camera(main_size=tuple(self.ex.get("camera_main_size", (1920, 1080))),
-                                   inverted=bool(self.ex.get("camera_inverted", True)),
+                                   inverted=bool(self.ex.get("camera_inverted", True)), rotate_deg=int(self.ex.get("camera_rotate_deg", 0)),
                                    backend=self.ex.get("camera_backend", "auto"), index=int(self.ex.get("camera_index", 0)))
         f = self._raw_cam.capture()
         return {"jpeg": base64.b64encode(jpeg(f.main, None, quality)).decode(),
@@ -255,7 +255,7 @@ class Rig:
         from robot_core.sensors.camera import Camera, jpeg
         self.look(0.0, 0.0)
         cam = Camera(main_size=tuple(self.ex.get("face_camera_size", (640, 480))),
-                     inverted=bool(self.ex.get("camera_inverted", True)),
+                     inverted=bool(self.ex.get("camera_inverted", True)), rotate_deg=int(self.ex.get("camera_rotate_deg", 0)),
                      backend=self.ex.get("camera_backend", "auto"), index=int(self.ex.get("camera_index", 0)),
                      calib=lens.from_params(self.ex))
         try:

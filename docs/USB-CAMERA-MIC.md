@@ -41,6 +41,7 @@ camera_index: 0                  # check with v4l2-ctl --list-devices (Part 3, s
 camera_main_size: [1920, 1080]   # unchanged
 face_camera_size: [1920, 1080]   # was [640, 480] for the V2
 camera_inverted: true            # as mounted: true = upside down (flipped in software on USB)
+camera_rotate_deg: -90           # as mounted: a quarter turn more after that (robot.yaml has the current value)
 hfov_deg: 105.0                  # MEASURE (Part 3, step 6); was 66.0
 ```
 

@@ -157,6 +157,7 @@ FACE_MIN_SHOTS = 5
 # full 1920 px ~55 px. A smaller camera frame is sent as it is (never upscaled).
 FACE_WIRE_LONG_EDGE = _env("ROBOT_FACE_WIRE_PX", "1920", int)
 FACE_ENROLL_TILT_DEG = _env("ROBOT_FACE_ENROLL_TILT", "20", float)  # enroll starts here, then frames the face
+FACE_LOST_S = 1.5               # enroll: a face it had, unseen this long: look for it again
 FACE_FRAME_DEADBAND = 0.12      # enroll re-aims when the face centre is this far (share of frame) off centre
 FACE_EDGE_MARGIN = 0.02         # a shot is kept only with the whole face this far inside the frame
 
@@ -237,11 +238,17 @@ Rules that matter:
 ROOM_MIC_RULE = os.environ.get("ROBOT_ROOM_MIC_PROMPT", """\
 Room microphone (this overrides the rules above): you are listening through a
 microphone on your own head and will hear people who are not talking to you,
-and the TV. Act only on a request that addresses you by name: "Robin, go
+and the TV. Act on a request that addresses you by name: "Robin, go
 forward", "follow me, Robin"; the name can be anywhere in the sentence.
-"Robot", or a name that sounds like Robin (Rabin, Robert), counts as your name,
-and if you hear your name alone, the next request is for you.
-Without your name, do nothing at all: no move, no gesture, no task, not even
+"Robot", or anything that sounds like Robin (Rabin, Raben, Robben, Ruben, Raven,
+Ramen, Robert), counts as your name when a request comes with it.
+If you hear your name alone, the next request is for you. Just after you did
+something you were asked, a direct follow-up to it ("now left", "a bit more",
+"go back") is for you too. A request only a robot could be asked, to remember,
+register or record a face, or whether you know someone, needs no name.
+Driving, turning, following or exploring always does, except as a follow-up.
+If you doubt it was meant for you, it was not.
+Otherwise, without your name, do nothing at all: no move, no gesture, no task, not even
 answer("unclear"). The one exception is stop: call stop() for any "stop",
 "wait" or "hold on", with or without your name.
 """)

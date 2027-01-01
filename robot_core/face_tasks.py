@@ -14,7 +14,8 @@ an unknown one is skipped from then on and the scan carries on. Without a head
 the camera just looks straight ahead. Enroll never searches (the person
 steps in front of the robot) but it does frame: the head starts at
 FACE_ENROLL_TILT_DEG and keeps re-aiming at the face whenever it drifts off
-centre, and only shots with the whole face inside the frame are kept.
+centre, and only shots with the whole face inside the frame are kept. A face it
+had and lost is looked for: back where it started, then a little to each side.
 """
 
 from __future__ import annotations
@@ -30,6 +31,12 @@ from robot_core.vision_client import VisionClient, VisionError
 log = logging.getLogger(__name__)
 
 SAME_FACE_DEG = 10.0     # a face within this many degrees of one already matched is that face
+
+
+def _lost_looks():
+    """(pan, tilt) to try, in turn, when enroll has lost the face."""
+    t = settings.FACE_ENROLL_TILT_DEG
+    return (0.0, t), (30.0, t), (-30.0, t), (0.0, t + 20.0), (0.0, t - 20.0)
 
 
 class _Eyes:
@@ -101,6 +108,7 @@ def enroll(camera, vision: VisionClient, name: str, seconds: float = settings.FA
         head.gimbal.wait_settled()
     status.timer(f"search {name}", settings.FACE_SEARCH_SECONDS)
     shots, t0, t_face, last = [], clock(), None, float("-inf")
+    seen, hop = None, 0                                # when a face was last in view; looks tried since
     try:
         while True:
             if task_cancel.requested():
@@ -112,6 +120,14 @@ def enroll(camera, vision: VisionClient, name: str, seconds: float = settings.FA
             if t_face is not None and now - t_face >= seconds:
                 break
             face = eyes.look()
+            if face:
+                seen, hop = clock(), 0
+            elif head and seen is not None and clock() - seen >= settings.FACE_LOST_S:
+                status.detail("looking for your face")
+                looks = _lost_looks()
+                head.gimbal.move_to(*looks[hop % len(looks)], wait=True)
+                head.gimbal.wait_settled()
+                seen, hop = clock(), hop + 1
             if face and t_face is None:
                 t_face = clock()
                 status.timer(f"enroll {name}", seconds)
