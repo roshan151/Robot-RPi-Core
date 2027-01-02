@@ -11,7 +11,7 @@ speech recognition on the Pi.
 
 | Way | How | Needs | Idle cost on the Pi |
 |---|---|---|---|
-| **Say it** | "stop", "Robin stop", "that's enough", "quit following me", "come back"… heard by the **cancel listener**, a second, cancel-only Live session that runs only while a task does | Internet (Gemini) | Audio upload only (~32 KB/s), no on-device model |
+| **Say it** | "Robin, stop", or "stop" / "cancel" with "follow mode" or "explore mode" (a bare "stop" does not cancel), heard by the **cancel listener**, a second, cancel-only Live session that runs only while a task does | Internet (Gemini) | Audio upload only (~32 KB/s), no on-device model |
 | **Call the service** | `ros2 service call /task/stop std_srvs/srv/Trigger` from an SSH session on the Pi, or any machine on the home network with ROS (later: a Stop button in the web app) | Home network only, no internet | None: it waits for a call |
 
 A physical button was considered and left out for now; it would be one more

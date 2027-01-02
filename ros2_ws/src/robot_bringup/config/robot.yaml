@@ -49,9 +49,9 @@
     imu_fitted: true           # set true once calibrate.py imu (Monitoring-Service) passes
     imu_bus: 1                 # I2C bus. 1 = GPIO2/3
     imu_gyro_addr: 105         # 0x69, the BMI323 with its address pad open (as shipped); 104 (0x68) if closed
-    imu_axes: ["-x", "-y", "z"]  # Mounted on the chassis: board -x = robot forward, -y = robot left, +z = up.
+    imu_axes: ["x", "y", "z"]  # Mounted on the chassis: board x = robot forward, y = robot left, z = up (Dec 31: pitch read inverted; was "-x", "-y")
                                # Re-verify with Monitoring-Service `calibrate_and_apply.py imu` (ramp self-climb + 90 deg turn) after remounting.
-    imu_pitch_offset_deg: 7.3  # Fallback flat-floor pitch offset before startup auto-tare completes (calibrate_and_apply.py imu).
+    imu_pitch_offset_deg: 0.0  # Jan 1: IMU lies flat now (was 7.3); recalibrate later. Fallback flat-floor pitch offset before startup auto-tare completes (calibrate_and_apply.py imu).
     imu_auto_tare: true        # Auto-zero pitch/roll on stationary startup on flat floor (within 12 deg).
     # Turns and straight drives are closed on the gyro (velocity mode, firmware -vel): turn_held,
     # drive_heading_hold. Encoder-counted moves are left for gestures only.
@@ -208,14 +208,15 @@
     camera_rotate_deg: -90     # and then turned this much more to stand upright (+ clockwise; 0, 90, -90, 180).
                                # Dec 31: the camera sits sideways in the new head, so pictures are 1080x1920
     head_tilt_offset_deg: 21.0 # the head (camera and ToF) looks this far UP at tilt 0, its straight position
-    camera_tilt_offset_deg: 10.0   # the CAMERA looks this much further up than the head (the ToF keeps the head's);
+    camera_tilt_offset_deg: 1.0   # the CAMERA looks this much further up than the head (the ToF keeps the head's);
                                # sent to the Mac with every frame. Re-measure (0 first) after the lens calibration
     head_height_m: 0.245       # MEASURED 2026-11-18: ToF height above the floor, head level
     tof_from_right_m: 0.10     # MEASURED 2026-11-18: ToF centre from the robot's right side (centre = robot_width_m / 2)
     pan_axis_x_m: 0.0          # 2026-11-19: the gimbal pan axis is at the robot centre
-    tof_self_zones: "7,0:0.22 7,1:0.15 7,2:0.15 7,3:0.15 6,0:0.30"   # ToF zones (row,col: metres) that see the
+    tof_self_zones: "4,1:0.24 4,2:0.24 4,3:0.24 4,4:0.24 4,5:0.24 4,6:0.24 5,0:0.24 5,1:0.24 5,2:0.24 5,3:0.24 5,4:0.24 5,5:0.24 5,6:0.24 6,0:0.30 6,1:0.24 6,2:0.24 6,3:0.24 6,4:0.24 6,5:0.24 6,6:0.24 7,0:0.24 7,1:0.24 7,2:0.24 7,3:0.24 7,4:0.24 7,5:0.24 7,6:0.24 7,7:0.24"   # ToF zones (row,col: metres) that see the
                                # robot itself: nearer readings there are ignored. 2026-11-19 door run: (7,0) read
                                # 0.10-0.17, (6,0) 0.20-0.25, (7,1..3) 0.06-0.11 with nothing there; they braked it
+                               # Dec 31, new case: it reads 0.07-0.23 across the bottom rows; 35 of 39 stops were for it
     hfov_deg: 50.5             # ACROSS the upright picture: the lens' 80 deg (measured 2026-11-10: 1 m of tape =
                                # 764 px at 1.5 m) is now its height. Back to 80.0 if camera_rotate_deg is 0. The lens bends
                                # (fisheye-like): ~105 at the edges, but the angle maths uses the centre. V2 was 66
@@ -227,7 +228,7 @@
     pan_channel: 1             # GPIO13
     tilt_channel: 0            # GPIO12
     pan_center_us: 1608.0        # calibrate.py head (Monitoring-Service): head points straight ahead
-    tilt_center_us: 1326.0       # calibrate.py head: head is level
+    tilt_center_us: 1259.0       # calibrate.py head: head is level
     pan_us_per_deg: 11.111     # pulse change per degree (2000/180); the servo's spec; calibrate.py head checks the result
     tilt_us_per_deg: 11.111
     pan_invert: false          # +pan must turn the head LEFT

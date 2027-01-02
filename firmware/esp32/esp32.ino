@@ -30,7 +30,7 @@
  *   GPIO16 (RX2) <- [1k] <- Pi GPIO14 (pin 8,  TXD /dev/serial0, 115200 baud)
  *   GPIO17 (TX2) -> [1k] -> Pi GPIO15 (pin 10, RXD /dev/serial0, 115200 baud)
  *   GPIO23       <- [1k] <- Pi GPIO24 (pin 18, config.txt: gpio=24=op,dh; drops LOW when 3.3V halts) + 10k PD
- *   GPIO36 (VP)  <- VBAT_SW -> [100k] -> GPIO36 -> [27k] -> GND (+ 100nF)  (3S LiPo sense)
+ *   GPIO36 (VP)  <- VBAT_SW -> [100k] -> GPIO36 -> [25k] -> GND (+ 100nF)  (3S LiPo sense)
  *
  * Never use GPIO0, 2, 5, 12, 15 (boot straps) or GPIO6-11 (internal SPI flash).
  *
@@ -124,15 +124,15 @@ portMUX_TYPE enc_mux = portMUX_INITIALIZER_UNLOCKED;
 #define PIN_PI_RX      16  // UART2 RX <- 1k <- Pi GPIO14 (TXD)
 #define PIN_PI_TX      17  // UART2 TX -> 1k -> Pi GPIO15 (RXD)
 #define PIN_PI_ALIVE   23  // <- 1k <- Pi GPIO24 (config.txt: gpio=24=op,dh; HIGH=running, LOW=3.3V halted)
-#define PIN_VBAT_ADC   36  // VP (ADC1_CH0): 100k / 27k divider from VBAT_SW
+#define PIN_VBAT_ADC   36  // VP (ADC1_CH0): 100k / 25k divider from VBAT_SW
 
 // ------------------- Power / Mode Tunables ----------------------- //
 // Light sleep when Pi is halted & motors stopped (preserves RAM, wakes on ANY toggle flip or timer).
 #define ENABLE_LIGHT_SLEEP    1
 
-// 3S LiPo divider: 100k top / 27k bottom -> ratio = (100 + 27) / 27 = 4.7037
-#define VBAT_DIV_NUM          127UL
-#define VBAT_DIV_DEN          27UL
+// 3S LiPo divider: 100k top / 25k bottom -> ratio = (100 + 25) / 25 = 5.0
+#define VBAT_DIV_NUM          125UL
+#define VBAT_DIV_DEN          25UL
 #define VBAT_FITTED_MIN_MV    5000     // Below 5 V = divider not fitted on bench (ignore LVC)
 #define VBAT_BOOT_MIN_MV      10500    // 3.50 V/cell: minimum voltage to boot the Pi
 #define VBAT_LOW_HALT_MV      10200    // 3.40 V/cell: trigger graceful Pi shutdown
@@ -932,7 +932,7 @@ void setup() {
   pinMode(PIN_SW_MODE_B, INPUT_PULLUP);
   pinMode(PIN_PI_ALIVE,  INPUT);      // external 10k pull-down
   analogReadResolution(12);
-  analogSetAttenuation(ADC_11db);     // ~0.1–2.8 V linear range for 100k/27k divider
+  analogSetAttenuation(ADC_11db);     // ~0.1–2.8 V linear range for 100k/25k divider
 
   Serial.begin(115200);
 

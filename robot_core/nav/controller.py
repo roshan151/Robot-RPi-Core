@@ -366,6 +366,7 @@ class LocalNav:
             self._odo += math.hypot(here[0] - self._last_pose[0], here[1] - self._last_pose[1])
         self._last_pose = here
         if self._trips_seen != self.reflex.trips:         # the brake holds /cmd_vel off until a zero command: send
+            self._recover = None                          # backing off ends here too (Dec 31: it kept reversing at 30 deg)
             hits, self.reflex.hits = self.reflex.hits, []
             if hits and self.reflex.why.startswith("the drivetrain") and self._sill(here):
                 # A door sill jolted it (Nov 20: a 5 deg rise at a threshold marked a 0.5 m wall across the

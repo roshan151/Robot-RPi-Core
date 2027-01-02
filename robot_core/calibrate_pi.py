@@ -148,7 +148,7 @@ class Rig:
         keys_ex = ("pan_center_us", "tilt_center_us", "pan_us_per_deg", "tilt_us_per_deg", "pan_invert", "tilt_invert",
                    "head_height_m", "head_tilt_offset_deg", "hfov_deg", "tof_range_scale", "tof_range_offset_m",
                    "tof_tilt", "tof_flip_rows", "tof_flip_cols", "tof_perpendicular", "tof_fitted", "head_backlash_deg",
-                   "robot_width_m", "tof_pan_offset_deg", "pan_axis_x_m", "imu_on_gimbal",
+                   "robot_width_m", "tof_pan_offset_deg", "tof_tilt_offset_deg", "camera_tilt_offset_deg", "pan_axis_x_m", "imu_on_gimbal",
                    "camera_calib_size", "camera_K", "camera_dist", "camera_model")
         keys_dt = ("ticks_per_cm", "ticks_per_degree", "odom_swap_sides", "imu_fitted", "imu_axes",
                    "imu_on_gimbal", "imu_pitch_offset_deg", "tfluna_floor_cm", "drop_guard")

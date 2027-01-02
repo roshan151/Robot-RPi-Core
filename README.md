@@ -40,7 +40,7 @@ A tracked Raspberry Pi 4B robot that listens (Gemini Live voice), sees (USB HDR 
                                                        ├── 16 AWG ──→ DRV8871 Right VM (+ 1000µF ≥25V, 100nF)
                                                        ├── 18 AWG ──→ Buck #2 IN+ ──→ 5.05V 5A OUT+ (+ 1000µF 10V) → Pi 4B
                                                        ├── 18 AWG ──→ Buck #1 IN+ ──→ 5.0V ≥3A OUT+ (+ 1000µF 10V) → ESP32 VIN, TF-Luna +5V, Servos +5V
-                                                       └── 24 AWG ──→ [100kΩ] → ESP32 GPIO36 (VP) → [27kΩ] → GND  (VBAT_SENSE)
+                                                       └── 24 AWG ──→ [100kΩ] → ESP32 GPIO36 (VP) → [25kΩ] → GND  (VBAT_SENSE)
 ```
 
 *(Future Phase 2 auto-docking: splice a `3S 20A BMS` + `SB1045` blocking Schottky + `12.6 V` CC/CV dock charger between the LiPo and the `10 A` fuse, and wire `DOCK+` via a `100 kΩ / 27 kΩ` divider to reserved ESP32 `GPIO39 (VN)`.)*

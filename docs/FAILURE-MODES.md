@@ -45,6 +45,7 @@ in follow's debug note; the scorecard reads both.
 | Odometry stops (Arduino reset / hang / serial drop) | Nov 19 (twice) | `reading.Latest` age in voice_node; drivetrain "odometry telemetry stopped"; `Watchdog` | pose is None after 1 s → nav stops; task ends after 3 s; preflight refuses to start | `health`, rule `pose_stale`, scorecard `no_pose_steps` |
 | Arduino brown-out / RESET noise mid-move | Nov 19 | bridge "Arduino reset mid-command" | move fails; odometry gap handled as above | hardware: power wiring (open) |
 | Head servo supply off | Nov 19 | `gimbal.powered()` (GPIO4 sense) | preflight fail; `Watchdog` stop | `health` |
+| New case or head: the ToF sees the robot, the head's tilt is off, the IMU is turned | Dec 31 (35 of 39 stops for its own case; floor "not seen" in 79 steps; pitch inverted) | Monitoring-Service `triage.py` | recalibrate imu, head, align; `tof_self_zones` | triage body, tilt, pitch |
 | ToF grids stop | expected | grid age in `Watchdog` | degraded: stand still | rule `tof_stale` |
 | ToF grid paired with the wrong camera frame | Nov 19 | `grid.t - frame.t_capture` > 0.35 s | grid not used to range that frame's boxes | rule `grid_unpaired` |
 | ToF on the gimbal looks at the person, not the path | Nov 19 (root of several) | `AHEAD_STALE_S`, `seen_free` | speed capped where unseen; glance ahead; unknown never counted as free for straight-line decisions | test_scenarios lookaway, doorway; option: a fixed forward ToF |
@@ -65,6 +66,7 @@ in follow's debug note; the scorecard reads both.
 | ToF zones on the floor in front of the feet | Nov 19 | zone height < 8 cm | zone skipped | Mac range_in_box `floor` count |
 | Range under 0.4 m on a box that does not fill the frame | Nov 18 | Mac `_refuse` | refused | test_replay `near_ranges_used` |
 | Pi's range_m read on the previous frame's box | Nov 19 | Mac `_refuse` on the Pi range | refused if implausible | test_replay |
+| ToF reads the wall beside them; tracked there, every true range is then "in front of them" | Dec 31 (41 of 92 steps too far) | Mac `_refuse`: further than a 2.1 m person would be to fill their box (`tallest_m`); feet capped the same way | range refused | test_replay |
 | A false box (slippers, a coat) taken as the person | Nov 19 | clothes similarity | lone-person reacquire needs ≥ 0.5 (was 0.35) | (add a replay scenario when seen again) |
 | Tracked person jumps further than anyone walks | Nov 19 | `WALK_MAX_MPS · dt + 0.5 m` | logged; tracker gate rejects one wild reading | rule `goal_jump`, test_replay |
 | Lost for good too soon ("gone") | Nov 19 | Mac search timing | head sweep dwells 0.8 s per position; gone after 20 s | |
@@ -82,6 +84,7 @@ in follow's debug note; the scorecard reads both.
 | Steering target flips sides: left-right-left on the spot | Nov 19 | rule `pivot_flip` | (a 1 s turn commitment and a keep-the-longer-plan rule were tried and removed: no test needed them, and doorway2 and the replay were better without) | test_replay, test_scenarios (every room checks it) |
 | Fallback turn always to the left when DWA will not advance | Nov 19 (simulator) | | turns toward the target's side | test_scenarios box |
 | Brakes again for the same thing | Nov 19 (4 times in 8 s) | reflex hit marked in the costmap | replan at once | rule `trip_repeat` |
+| Backs into something it cannot see, tips up on it, keeps reversing through the trips | Dec 31 (to 34°) | drivetrain trip while v < 0 | backing off ends; marked just behind the tail, so there is no room behind | **no test yet** |
 | No safe arc for a long time | expected | `blocked_long` | backs off / turns toward the way | rule `blocked_long` |
 | Stands still "the way round is long" while the person walks on | Nov 19 | | only for a person standing still | scorecard `stood_way_round_long` |
 | Too tight to turn on the spot, no room behind by the radius test: spins into the walls | Nov 20 (simulator) | `_room_behind`: also room when narrower but seen free and wide enough for the body | backs out along seen-free ground in 5 cm steps, then turns | test_scenarios nook |

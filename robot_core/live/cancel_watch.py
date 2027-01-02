@@ -21,11 +21,13 @@ from typing import Any, Callable, Dict
 
 from robot_core import robot_log, settings, task_cancel
 
-# The fixed phrase that cancels: "Robin, cancel explore mode" / "Robin, cancel follow mode".
+# The phrases that cancel: "Robin, stop", "stop / cancel follow mode", "stop / cancel explore mode".
 # Matched on the transcript here, not left to the model: it called cancel_task for noise it
-# heard as "Chup" (Nov 25). "Robin" is not required — the transcript garbles it (Raven, Joven).
-CANCEL_PHRASE = re.compile(r"\bcancel\w*\b.*\b(explor|follow)", re.I | re.S)
-NOT_CANCEL = re.compile(r"\b(don'?t|do not|never)\s+cancel", re.I)
+# heard as "Chup" (Nov 25). The transcript garbles "Robin" (Raven, Joven); a bare "stop" is not enough.
+# Dec 31: only "cancel" worked, and "Robin stop follow mode" was ignored 5 times in one run.
+CANCEL_PHRASE = re.compile(r"\b(robin|robyn|raven|joven)\W+(please\W+)?stop\b"
+                           r"|\b(stop\b|cancel\w*\b).*\b(explor|follow)", re.I | re.S)
+NOT_CANCEL = re.compile(r"\b(don['\u2019]?t|do not|never)\s+(cancel|stop)", re.I)
 HEARD_WINDOW_S = 6.0      # the phrase may come in several transcript pieces
 
 
@@ -68,7 +70,7 @@ class CancelTools:
             return {"ok": True, "note": "task cancelled"}
         # The model's call alone does not cancel; the phrase in the transcript does (heard()).
         robot_log.event("task.cancel_ignored", heard=" ".join(x for _, x in self._heard)[-200:])
-        return {"ok": False, "note": "not cancelled: say 'Robin, cancel explore mode' or 'Robin, cancel follow mode'"}
+        return {"ok": False, "note": "not cancelled: say 'Robin, stop'"}
 
     def _cancel(self) -> None:
         self._done = True
